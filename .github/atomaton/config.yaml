@@ -132,9 +132,6 @@ merge:
 # noticing every release, set this to `all`.
 update:
   on_new_release: pr-agent
-<<<<<<< config.yaml (ours)
-  detection_scope: all
-=======
   detection_scope:
     # One of `marked` or `all`.
     #
@@ -150,8 +147,7 @@ update:
     # cannot be read stops the run with an error rather than reading as "nothing is
     # marked" -- a watch that silently stopped for as long as the API was blipping
     # would say nothing about having done so.
-    marked
->>>>>>> config.yaml (theirs)
+    all
 
 
 # When a chain of runs stops and asks a person.
