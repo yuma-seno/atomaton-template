@@ -223,20 +223,26 @@
   {
     "path": "sessions/pr-7/atomaton.json",
     "agent": "atomaton",
-    "messages": 21,
-    "calls": 8,
-    "failed": 0,
+    "messages": 55,
+    "calls": 23,
+    "failed": 3,
     "refused": 0,
-    "skills": [],
+    "skills": [
+      "japanese"
+    ],
     "reported": true,
     "tools": {
-      "bash": 4,
+      "bash": 13,
       "read": 2,
-      "edit": 1,
-      "commit_and_push": 1
+      "edit": 2,
+      "commit_and_push": 2,
+      "fetch": 2,
+      "create_root_issue": 1,
+      "load_skill": 1
     },
     "acts": {
-      "other": 4
+      "other": 12,
+      "edit": 1
     },
     "runs": [
       {
@@ -260,6 +266,31 @@
           }
         },
         "started": "2026-11-29T06:31:25Z"
+      },
+      {
+        "compactions": 0,
+        "ended": "2026-11-29T07:12:59Z",
+        "ended_because": "completed",
+        "iterations": 14,
+        "loop_recoveries": 0,
+        "messages": 55,
+        "seconds": 745,
+        "server_calls": {
+          "files": {
+            "edit": 1
+          },
+          "github": {
+            "commit_and_push": 1,
+            "create_root_issue": 1
+          },
+          "shell": {
+            "bash": 9
+          },
+          "web": {
+            "fetch": 2
+          }
+        },
+        "started": "2026-11-29T07:00:34Z"
       }
     ]
   }
