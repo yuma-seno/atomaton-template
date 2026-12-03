@@ -12,6 +12,10 @@ atomaton（GitHub Actions で動くエージェント配布物）を導入済み
 2. **リポジトリ設定を合わせる**（テンプレートからは引き継がれません）
    - Pull Requests: マージ方法は Merge commit のみ、Automatically delete head branches を有効化
    - Actions → Workflow permissions: Read and write permissions ＋ Allow GitHub Actions to create and approve pull requests を有効化
+   - Actions → Actions policies: Enforcement を Active にして新しいポリシーを作る
+     - GitHub は 2026-12-02 から、public リポジトリで `pull_request_target` を既定でブロックします。設定しないと PR の入口ワークフローが起動しません
+     - 許可するイベント: `pull_request_target` のみ
+     - 対象ワークフロー: `.github/workflows/atomaton-pr-entry.yml` と `.github/workflows/atomaton-pr-closed.yml` の 2 ファイル。**全ワークフローへの許可にはしない**
    - Rules → Rulesets → New ruleset → Import a ruleset で、同梱の `.github/atomaton/rulesets/main.json` を取り込む
 3. **エージェントに初期設定を頼む**
    - 新しい Issue を作り、本文の先頭行に単独で `/atomaton` と書き、続けて「このプロジェクトに合わせて `environment.setup_commands` を設定して」など、やってほしいことを書く。エージェントが config を整えます
