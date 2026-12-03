@@ -6,7 +6,7 @@
     },
     {
       "role": "user",
-      "content": "Issue #16: 初期設定に Actions ポリシー（pull_request_target の明示許可）を追記する\n\nGitHub が 2026-12-02 から、public リポジトリでは pull_request_target を既定でブロックするようになりました。atomaton の入口ワークフロー（atomaton-pr-entry.yml と atomaton-pr-closed.yml）は pull_request_target で動くため、導入したリポジトリで Actions のイベントポリシーを明示的に作らないと、PR の入口が起動失敗します。\n\n初期設定のドキュメント（README とセットアップ手順）に、この設定が必要な旨を追記してください。内容は次のとおりです。設定画面（Settings → Actions policies）で新しいポリシーを作り、Enforcement を Active にし、許可するイベントを pull_request_target のみに絞り、対象ワークフローを .github/workflows/atomaton-pr-entry.yml と .github/workflows/atomaton-pr-closed.yml の2ファイルに限定すること。全ワークフローへの許可にしないことも明記してください。",
+      "content": "Issue #16: 初期設定に Actions ポリシー（pull_request_target の明示許可）を追記する\n**Labels:** atomaton/in-progress\n\nGitHub が 2026-12-02 から、public リポジトリでは pull_request_target を既定でブロックするようになりました。atomaton の入口ワークフロー（atomaton-pr-entry.yml と atomaton-pr-closed.yml）は pull_request_target で動くため、導入したリポジトリで Actions のイベントポリシーを明示的に作らないと、PR の入口が起動失敗します。\n\n初期設定のドキュメント（README とセットアップ手順）に、この設定が必要な旨を追記してください。内容は次のとおりです。設定画面（Settings → Actions policies）で新しいポリシーを作り、Enforcement を Active にし、許可するイベントを pull_request_target のみに絞り、対象ワークフローを .github/workflows/atomaton-pr-entry.yml と .github/workflows/atomaton-pr-closed.yml の2ファイルに限定すること。全ワークフローへの許可にしないことも明記してください。",
       "atoma_metadata": {
         "author": "yuma-seno",
         "created_at": "2026-12-03T01:06:28Z",
@@ -337,13 +337,120 @@
       "role": "tool",
       "content": "{\"number\":17,\"url\":\"https://github.com/yuma-seno/atomaton-template/pull/17\",\"base\":\"\",\"validation_dispatched\":true}",
       "tool_call_id": "call_8ffdde345d484660b02760cd"
+    },
+    {
+      "role": "user",
+      "content": "PR #17: README: pull_request_target の明示許可（Actions ポリシー）を初期設定に追記\n**Linked Issue:** #16\n\n/reviewer\n\nPart of #16\n## What\n\nREADME.md の「作った後にやること」のリポジトリ設定に、Actions イベントポリシーの作成手順を追加しました。\n\n## Why\n\nGitHub は 2026-12-02 から public リポジトリで `pull_request_target` を既定でブロックします。atomaton の入口ワークフローはこのトリガーで動くため、テンプレートから作ったリポジトリでポリシーを作らないと PR の入口が起動失敗します。この設定はリポジトリ設定でありテンプレートからは引き継がれないため、README の手順に明記する必要があります。\n\n## 内容\n\n- Settings → Actions policies で新しいポリシーを作り、Enforcement を Active にする\n- 許可するイベントは `pull_request_target` のみに絞る\n- 対象ワークフローは `.github/workflows/atomaton-pr-entry.yml` と `.github/workflows/atomaton-pr-closed.yml`（`.github/workflows/atomaton-pr-entry.yml:18`、`.github/workflows/atomaton-pr-closed.yml:15` で `pull_request_target` を使��していることを確認済み）の 2 ファイルに限定する\n- 全ワークフローへの許可にはしない、を明記\n---\n_Opened by [`atomaton`](https://github.com/yuma-seno/atomaton-template/actions/runs/47008773777)_\n",
+      "atoma_metadata": {
+        "author": "github-actions[bot]",
+        "created_at": "2026-12-03T01:08:09Z",
+        "event_type": "pr_opened",
+        "id": "pr-17",
+        "layer": "github-context",
+        "source": "github"
+      }
+    },
+    {
+      "role": "user",
+      "content": "\nAtomaton: the pull request for this issue merged. Decide whether what merged satisfies what this issue asked for. Say which acceptance criteria are met and which are not; conclude the issue when they are met, and carry on with the work when they are not.",
+      "atoma_metadata": {
+        "author": "github-actions[bot]",
+        "created_at": "2026-12-03T01:10:28Z",
+        "event_type": "issue_comment",
+        "id": 7364038804,
+        "layer": "github-context",
+        "source": "github"
+      }
+    },
+    {
+      "role": "user",
+      "content": "PR #17 を `main` にマージしました。README の追記は issue #16 が指定した内容をすべて満たしており、マージを止める欠陥はありませんでした。\n\n<details><summary>根拠（確認したファイルと結果）</summary>\n\n- `README.md:15-18` に、ポリシーの新規作成・Enforcement を Active・許可イベントは `pull_request_target` のみ・対象は 2 ファイル・全ワークフローへの許可にしない、の 5 点がすべて入っています。\n- リポジトリ全体で `pull_request_target` を検索し、使っているワークフローが `.github/workflows/atomaton-pr-entry.yml:18` と `.github/workflows/atomaton-pr-closed.yml:15` の 2 つだけであることを確認しました。2 ファイルに限定する記述に漏れはありません。\n- ルートの `README.md` は、アップグレードで置き換わるファイル一覧 `.github/atomaton-release.json` に含まれません（同ファイルが挙げる README は `:98` の `.github/atomaton/README.md` のみ）。生成物への直接編集には当たりません。\n- `check_merge_readiness` は blockers なし、必須チェック `atomaton-check` は success でした。`merge_pr` は `merged: true` を返しています。\n\n</details>\n\n## 確かめられなかったこと\n\n2026-12-02 という日付と「Settings → Actions policies」「Enforcement」という画面名は、この run からは確認できませんでした。DuckDuckGo の検索は結果リンクのないページを返して拒否され、`github.blog` の changelog 検索は 404、GitHub の現行ドキュメントは Settings → Actions → General の「Actions permissions」までしか記載していません。PR が issue #16 の指定どおりに書けていることは確認済みですが、その指定自体が GitHub の実画面と一致するかは未確認です。\n\nあわせて、このリポジトリには `docs/` が無くセットアップ手順は README だけでした。上流の atomaton リポジトリ側のドキュメントにも同じ注意書きが要るかは見ていません。\n\n## 次に何が起きるか\n\n親 issue #16 で `atomaton` が再起動されました（`parent_outcome: reinvoked`）。#16 の受け入れ条件を満たしているかの判断はその run が行います。\n\n\n---\n_Tokens: 353028 total (343085 prompt + 9943 completion, 305536 of the prompt cached)_\n_run by [reviewer](https://github.com/yuma-seno/atomaton-template/actions/runs/47009160431) · [metrics](https://github.com/yuma-seno/atomaton-template/blob/atomaton-data/metrics/report.md)_\n_Counted from the session: 1 refused or errored tool call._",
+      "atoma_metadata": {
+        "author": "github-actions[bot]",
+        "created_at": "2026-12-03T01:10:38Z",
+        "event_type": "pr_comment",
+        "id": 7364042098,
+        "layer": "github-context",
+        "source": "github"
+      }
+    },
+    {
+      "role": "user",
+      "content": "```diff\ndiff --git a/README.md b/README.md\nindex 2180215..08e45f9 100644\n--- a/README.md\n+++ b/README.md\n@@ -12,6 +12,10 @@ atomaton（GitHub Actions で動くエージェント配布物）を導入済み\n 2. **リポジトリ設定を合わせる**（テンプレートからは引き継がれません）\n    - Pull Requests: マージ方法は Merge commit のみ、Automatically delete head branches を有効化\n    - Actions → Workflow permissions: Read and write permissions ＋ Allow GitHub Actions to create and approve pull requests を有効化\n+   - Actions → Actions policies: Enforcement を Active にして新しいポリシーを作る\n+     - GitHub は 2026-12-02 から、public リポジトリで `pull_request_target` を既定でブロックします。設定しないと PR の入口ワークフローが起動しません\n+     - 許可するイベント: `pull_request_target` のみ\n+     - 対象ワークフロー: `.github/workflows/atomaton-pr-entry.yml` と `.github/workflows/atomaton-pr-closed.yml` の 2 ファイル。**全ワークフローへの許可にはしない**\n    - Rules → Rulesets → New ruleset → Import a ruleset で、同梱の `.github/atomaton/rulesets/main.json` を取り込む\n 3. **エージェントに初期設定を頼む**\n    - 新しい Issue を作り、本文の先頭行に単独で `/atomaton` と書き、続けて「このプロジェクトに合わせて `environment.setup_commands` を設定して」など、やってほしいことを書く。エージェントが config を整えます\n```",
+      "atoma_metadata": {
+        "author": "github",
+        "created_at": "2026-12-03T01:10:47Z",
+        "event_type": "pr_diff",
+        "id": "pr-17-diff",
+        "layer": "github-context",
+        "sha": "11df3ee0",
+        "source": "github"
+      }
+    },
+    {
+      "role": "user",
+      "content": "The people you may call in your closing message: @yuma-seno. @yuma-seno is the one this work belongs to.\n\nA closing message calls at most one thing: one agent, as a line holding nothing but `/name`; or one of those people, as a single `@login`; or nobody, and the machinery tells the person this work belongs to. A mention of one of them is a call — write one only when you are handing the work to them. Two calls, an agent and a person or two of either, are refused: the message is posted with its mentions left as text, nothing in it is started, and the machinery makes the call itself."
+    },
+    {
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_3ceb457a4e734055a753f29d",
+          "type": "function",
+          "function": {
+            "name": "get_pr",
+            "arguments": "{\"pull_number\":17}"
+          }
+        },
+        {
+          "id": "call_73af94bd1f25461c93fb44f1",
+          "type": "function",
+          "function": {
+            "name": "read",
+            "arguments": "{\"path\":\"README.md:12-19\"}"
+          }
+        }
+      ],
+      "reasoning_content": "I'm re-invoked on issue #16 after PR #17 merged. My job: decide whether what merged satisfies what the issue asked for, and conclude the issue if it does.\n\nThe issue asked: add to the initial setup documentation (README and setup steps) the note about the Actions policy for pull_request_target. The reviewer's report confirms the merged README contains all the required points, and the diff shows exactly that.\n\nLet me verify against the acceptance criteria from the issue body:\n1. Settings → Actions policies で新しいポリシーを作る — present (line 15: \"Actions → Actions policies: Enforcement を Active にして新しいポリシーを作る\")\n2. Enforcement を Active にする — present (line 15)\n3. 許可するイベントを pull_request_target のみに絞る — present (line 17)\n4. 対象ワークフローを 2 ファイルに限定 — present (line 18)\n5. 全ワークフローへの許可にしないことを明記 — present (line 18)\n6. Context about why: 2026-12-02 から public リポジトリで pull_request_target が既定でブロックされる — present (line 16)\n\nThe issue said \"README とセットアップ手順\" — the setup steps are the README's \"作った後にやること\" section; there's no separate docs/ (reviewer confirmed). So both named places are covered by the same document.\n\nThe reviewer verified: the whole-repo grep for pull_request_target shows only those two workflows use it, so the 2-file limitation is complete. README.md is not in the generated files list (.github/atomaton-release.json), so editing root README.md is not editing a generated file.\n\nThe reviewer noted one unverified thing: the actual screen names (\"Settings → Actions policies\", \"Enforcement\") couldn't be confirmed from the run — the issue's own specification was followed but whether the spec matches GitHub's real UI wasn't verified. That's a residual uncertainty, but the issue asked to write the specified content; if the screen name turns out to differ, it's a small wording fix. Should I mention that in the close summary? Yes, briefly, as something the next reader should know — but it doesn't block concluding, since the deliverable matches the issue's own specification verbatim.\n\nSo: all acceptance criteria met. Outcome per role contract: \"That pull request has merged and what merged satisfies the issue → request_close_issue\".\n\nBefore calling request_close_issue I should verify the merged state myself. The reviewer's report is evidence, but re-entry guidance says use GitHub tools to verify. I can quickly read README.md on the merged branch (main was the base — wait, this is the root issue's PR, merged into main... actually PR #17 base was resolved from tree; the worktree here — let me just read README.md at the current checkout, which should now reflect the merge if the local main was pulled, or check get_pr to confirm merged state.\n\nLet me do a quick verification: get_pr(17) for merged status and read README.md lines 12-19 locally. That's two cheap tool calls in one turn. Actually the reviewer already posted a diff and confirmed merge. But \"rely on remembered phase state\" — I should verify with my own eyes. Two calls in one turn, then in the next turn call request_close_issue with the summary.\n\nThe summary is the whole comment this call posts, so I write the conclusion there: what I verified, the judgement. Point at the PR/diff rather than repeating it.\n\nLet me verify first.",
+      "finish_reason": "tool_calls"
+    },
+    {
+      "role": "tool",
+      "content": "{\"baseRefName\":\"main\",\"createdAt\":\"2026-12-03T01:08:09Z\",\"headRefName\":\"atomaton/issue-16\",\"number\":17,\"state\":\"MERGED\",\"title\":\"README: pull_request_target の明示許可（Actions ポリシー）を初期設定に追記\",\"body\":\"/reviewer\\n\\nPart of #16\\n## What\\n\\nREADME.md の「作った後にやること」のリポジトリ設定に、Actions イベントポリシーの作成手順を追加しました。\\n\\n## Why\\n\\nGitHub は 2026-12-02 から public リポジトリで `pull_request_target` を既定でブロックします。atomaton の入口ワークフローはこのトリガーで動くため、テンプレートから作ったリポジトリでポリシーを作らないと PR の入口が起動失敗します。この設定はリポジトリ設定でありテンプレートからは引き継がれないため、README の手順に明記する必要があります。\\n\\n## 内容\\n\\n- Settings → Actions policies で新しいポリシーを作り、Enforcement を Active にする\\n- 許可するイベントは `pull_request_target` のみに絞る\\n- 対象ワークフローは `.github/workflows/atomaton-pr-entry.yml` と `.github/workflows/atomaton-pr-closed.yml`（`.github/workflows/atomaton-pr-entry.yml:18`、`.github/workflows/atomaton-pr-closed.yml:15` で `pull_request_target` を使��していることを確認済み）の 2 ファイルに限定する\\n- 全ワークフローへの許可にはしない、を明記\\n---\\n_Opened by [`atomaton`](https://github.com/yuma-seno/atomaton-template/actions/runs/47008773777)_\\n\"}",
+      "tool_call_id": "call_3ceb457a4e734055a753f29d"
+    },
+    {
+      "role": "tool",
+      "content": "README.md lines 12-19 of 30\n\n12\t2. **リポジトリ設定を合わせる**（テンプレートからは引き継がれません）\n13\t   - Pull Requests: マージ方法は Merge commit のみ、Automatically delete head branches を有効化\n14\t   - Actions → Workflow permissions: Read and write permissions ＋ Allow GitHub Actions to create and approve pull requests を有効化\n15\t   - Actions → Actions policies: Enforcement を Active にして新しいポリシーを作る\n16\t     - GitHub は 2026-12-02 から、public リポジトリで `pull_request_target` を既定でブロックします。設定しないと PR の入口ワークフローが起動しません\n17\t     - 許可するイベント: `pull_request_target` のみ\n18\t     - 対象ワークフロー: `.github/workflows/atomaton-pr-entry.yml` と `.github/workflows/atomaton-pr-closed.yml` の 2 ファイル。**全ワークフローへの許可にはしない**\n19\t   - Rules → Rulesets → New ruleset → Import a ruleset で、同梱の `.github/atomaton/rulesets/main.json` を取り込む\n\n[11 more lines. Continue with read(path: \"README.md:20\"), or add offset: 20 to this call.]",
+      "tool_call_id": "call_73af94bd1f25461c93fb44f1"
+    },
+    {
+      "role": "assistant",
+      "content": "PR #17 が `main` にマージ済みで、issue #16 が指定した受け入れ条件はすべて満たされています。issue を閉じます。",
+      "tool_calls": [
+        {
+          "id": "call_9b3fb3aef39645c1a87f77ab",
+          "type": "function",
+          "function": {
+            "name": "request_close_issue",
+            "arguments": "{\"summary\":\"issue #16 の受け入れ条件はすべて満たされており、本 issue は完了です。\\n\\n## 結論\\n\\n初期設定ドキュメントに Actions イベントポリシーの設定手順が入り、テンプレートからリポジトリを作った人が PR の入口ワークフロー（pull_request_target トリガー）を起動させるために必要な設定を README だけで完結できるようになりました。\\n\\n## 受け入れ条件の判定\\n\\nissue 本文に指定された 5 点が、PR #17 のマージ先（`main`）の README.md すべてに入っています:\\n\\n| issue の指定に入っていたこと | 場所 |\\n| --- | --- |\\n| Settings → Actions policies で新しいポリシーを作る | README.md:15 |\\n| Enforcement を Active にする | README.md:15 |\\n| 2026-12-02 からの既定ブロック・設定しないと入口が起動しない、という背景 | README.md:16 |\\n| 許可するイベントを pull_request_target のみに絞る | README.md:17 |\\n| 対象ワークフローを入口の 2 ファイルに限定し、全ワークフローへの許可にしないことを明記 | README.md:18 |\\n\\n「README とセットアップ手順」のうち、セットアップ手順は README の「作った後にやること」セクションに集約されていて別ドキュメントが存在しないため、1 か所の追記でどちらも満たしています。\\n\\n## 検証\\n\\n<details><summary>確認したことと、残る未確認</summary>\\n\\n- `get_pr` で PR #17 が `MERGED`、base は `main` であることを確認しました。\\n- マージ後の README.md の該当行（15〜18 行目）を読み、上記 5 点を直接確認しました。PR 本体と差分レビューの記載と一致しています。\\n- レビュアーが観測した限りリポジトリ全体で `pull_request_target` をトリガーに持つのは `atomaton-pr-entry.yml:18` と `atomaton-pr-closed.yml:15` の 2 つだけで、2 ファイル限定という記述に漏れはありません。\\n- 検証できなかったこと（レビュアーから挙げ、本 issue では解消しないもの）:「Settings → Actions policies」「Enforcement」という画面名が GitHub の実画面と一致するかは、この run からは確認できませんでした。issue #16 の指定をそのまま書いたものであり、指定と実画面の一致は issue の受け入れ条件ではありません。もし実画面の名称が異なれば文言修正 1 行で済みます。該当 PR: https://github.com/yuma-seno/atomaton-template/pull/17\\n\\n</details>\\n\\n## 次に何が起きるか\\n\\n本 issue は完了です。画面名が実物と異なっていた場合の文言修正だけが後日起こり得ますが、本 issue で扱うべきものではありません。\"}"
+          }
+        }
+      ],
+      "reasoning_content": "PR #17 is MERGED, merged into main. The local checkout's README.md:15-18 shows the added lines. All acceptance criteria from issue #16:\n\n1. ポリシーを Settings → Actions policies で新規作成、Enforcement Active — README.md:15 ✓\n2. 理由の説明（2026-12-02 から既定ブロック、設定しないと入口が起動しない）— README.md:16 ✓\n3. 許可イベントを pull_request_target のみ — README.md:17 ✓\n4. 対象ワークフローを 2 ファイルに限定 — README.md:18 ✓\n5. 全ワークフローへの許可にしない旨の明記 — README.md:18 ✓ (太字で強調)\n\n「README とセットアップ手順」— セットアップ手順は README の「作った後にやること」セクションに集約されており、別ドキュメントは存在しない（reviewer 確認済み、自分もルート確認済み）。両方を一国で満たす。\n\n一緒に結論を出して request_close_issue を呼ぶ。summary はそのコメント全体を占める。\n\n書くこと:\n- 何が真になったか: 初期設定ドキュメ�ントに Actions ポリシーの設定手順が入り、テンプレートから作ったリポジトリで PR 入口が起動しない事故を防げる\n- 受け入れ条件: issue 本文に書かれた 5 点すべてが README.md:15-18 に揃っている。issue の指定自体をそのまま反映している。\n- レビュアーが挙げた未確認事項（画面名「Settings → Actions policies」「Enforcement」が GitHub の実画面と一致するか）は、issue の指定を書いたものであって本件の受け入れ条件ではない。実画面と違うことが後で分かれば文言修正 1 行で済むので、いま止める理由にならない。次の読み手のために書いておく。\n- 検証根拠: PR #17 は MERGED (get_pr)、マージ先 main。ローカル README.md:15-18 で追記行を直接確認。\n- 折りたたみで検証過程。\n\n読み手（レビュアー、ウォッチャー）向けに簡潔に。",
+      "finish_reason": "tool_calls"
+    },
+    {
+      "role": "tool",
+      "content": "Issue #16 is concluded: your conclusion is on the issue. Nothing else is yours to do here.",
+      "tool_call_id": "call_9b3fb3aef39645c1a87f77ab"
     }
   ],
   "metadata": {
     "github_context": {
       "agent": "atomaton",
-      "event_count": 2,
-      "snapshot_hash": "ed56f6917b1a8999c85291e92b550572fd53658f45848c5646c23e7b46fa06b0",
+      "event_count": 6,
+      "snapshot_hash": "03a20a2fe2f0bf7da9c7c2c47a93e692c1d72646108b41b1743fb66f6476d660",
       "version": 1
     }
   },
@@ -374,6 +481,27 @@
         }
       },
       "started": "2026-12-03T01:07:10Z"
+    },
+    {
+      "compactions": 0,
+      "ended": "2026-12-03T01:11:47Z",
+      "ended_because": "completed",
+      "iterations": 2,
+      "loop_recoveries": 0,
+      "messages": 43,
+      "seconds": 26,
+      "server_calls": {
+        "atomaton": {
+          "request_close_issue": 1
+        },
+        "files": {
+          "read": 1
+        },
+        "github": {
+          "get_pr": 1
+        }
+      },
+      "started": "2026-12-03T01:11:21Z"
     }
   ]
 }
