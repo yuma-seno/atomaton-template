@@ -1,8 +1,22 @@
 {
   "schemaVersion": 1,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2026-12-17T11:01:57.497Z",
+  "generatedAt": "2026-12-17T22:01:00.768Z",
   "issues": [
+    {
+      "number": 56,
+      "title": "Restore the local changes v0.45.3 overwrote",
+      "url": "https://github.com/yuma-seno/atomaton-template/issues/56",
+      "state": "done",
+      "parent": null,
+      "children": [],
+      "progress": {
+        "done": 0,
+        "total": 0
+      },
+      "updatedAt": "2026-12-17T22:00:51Z",
+      "prs": []
+    },
     {
       "number": 53,
       "title": "フォルダ整理：一時ファイルの削除と、構成の見直し",
