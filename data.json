@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2026-12-17T10:55:30.789Z",
+  "generatedAt": "2026-12-17T10:56:02.550Z",
   "runNumber": "23",
   "issues": [
     {
       "number": 53,
       "title": "フォルダ整理：一時ファイルの削除と、構成の見直し",
       "url": "https://github.com/yuma-seno/atomaton-template/issues/53",
-      "state": "running",
+      "state": "needs",
       "parent": null,
       "children": [],
       "progress": {
         "done": 0,
         "total": 0
       },
-      "updatedAt": "2026-12-17T10:55:30Z",
+      "updatedAt": "2026-12-17T10:56:01Z",
       "prs": [
         {
           "number": 54,
