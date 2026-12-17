@@ -2,7 +2,13 @@
 
 atomaton（GitHub Actions で動くエージェント配布物）を導入済みのテンプレートリポジトリです。「Use this template」からリポジトリを作ると、atomaton が入った状態で始められます。
 
-- 導入バージョン: v0.27.0
+- 導入バージョン: `.github/atomaton-release.json` の `version` を見てください（自動更新のたびに変わるため、ここには数字を書きません）
+
+## フォルダの置き場所
+
+- `.github/atomaton/` — このプロジェクトが編集してよい設定（config、agent-definitions、skills、rulesets など）
+- `.github/atomaton-runtime/`、`.github/workflows/`、`.github/atomaton-release.json` — 更新で丸ごと上書きされるので編集しません
+- プロジェクト自身のコードや文書はルート直下に置きます
 
 ## 作った後にやること
 
