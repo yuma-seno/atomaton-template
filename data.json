@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "repo": "yuma-seno/atomaton-template",
+  "generatedAt": "2026-12-17T03:02:30.891Z",
+  "runNumber": "20",
+  "issues": [
+    {
+      "number": 50,
+      "title": "Restore the local changes v0.45.1 overwrote",
+      "url": "https://github.com/yuma-seno/atomaton-template/issues/50",
+      "state": "open",
+      "parent": null,
+      "children": [],
+      "progress": {
+        "done": 0,
+        "total": 0
+      },
+      "updatedAt": "2026-12-17T02:17:06Z",
+      "prs": []
+    },
+    {
+      "number": 48,
+      "title": "Restore the local changes v0.45.0 overwrote",
+      "url": "https://github.com/yuma-seno/atomaton-template/issues/48",
+      "state": "open",
+      "parent": null,
+      "children": [],
+      "progress": {
+        "done": 0,
+        "total": 0
+      },
+      "updatedAt": "2026-12-17T01:12:32Z",
+      "prs": []
+    },
+    {
+      "number": 45,
+      "title": "Restore the local changes v0.44.1 overwrote",
+      "url": "https://github.com/yuma-seno/atomaton-template/issues/45",
+      "state": "done",
+      "parent": null,
+      "children": [],
+      "progress": {
+        "done": 0,
+        "total": 0
+      },
+      "updatedAt": "2026-12-16T14:48:06Z",
+      "prs": []
+    },
+    {
+      "number": 42,
+      "title": "Restore the local changes v0.44.0 overwrote",
+      "url": "https://github.com/yuma-seno/atomaton-template/issues/42",
+      "state": "done",
+      "parent": null,
+      "children": [],
+      "progress": {
+        "done": 0,
+        "total": 0
+      },
+      "updatedAt": "2026-12-15T01:46:27Z",
+      "prs": []
+    },
+    {
+      "number": 16,
+      "title": "初期設定に Actions ポリシー（pull_request_target の明示許可）を追記する",
+      "url": "https://github.com/yuma-seno/atomaton-template/issues/16",
+      "state": "done",
+      "parent": null,
+      "children": [],
+      "progress": {
+        "done": 0,
+        "total": 0
+      },
+      "updatedAt": "2026-12-03T01:24:57Z",
+      "prs": [
+        {
+          "number": 17,
+          "title": "README: pull_request_target の明示許可（Actions ポリシー）を初期設定に追記",
+          "url": "https://github.com/yuma-seno/atomaton-template/pull/17",
+          "state": "MERGED",
+          "draft": false,
+          "checks": "PENDING",
+          "updatedAt": "2026-12-03T01:10:47Z"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "After PR #7 merges: migrate config.yaml to the v0.31.1 syntax (checks.jobs, agents.on_agent_issue)",
+      "url": "https://github.com/yuma-seno/atomaton-template/issues/8",
+      "state": "done",
+      "parent": null,
+      "children": [],
+      "progress": {
+        "done": 0,
+        "total": 0
+      },
+      "updatedAt": "2026-11-29T08:27:46Z",
+      "prs": [
+        {
+          "number": 9,
+          "title": "Migrate config.yaml to the v0.31.1 syntax (checks.jobs, agents.on_agent_issue)",
+          "url": "https://github.com/yuma-seno/atomaton-template/pull/9",
+          "state": "MERGED",
+          "draft": false,
+          "checks": "FAILURE",
+          "updatedAt": "2026-11-29T08:24:30Z"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Atomaton release v0.31.1 is available; .github/ is on v0.28.0",
+      "url": "https://github.com/yuma-seno/atomaton-template/issues/6",
+      "state": "done",
+      "parent": null,
+      "children": [],
+      "progress": {
+        "done": 0,
+        "total": 0
+      },
+      "updatedAt": "2026-11-29T08:14:10Z",
+      "prs": []
+    },
+    {
+      "number": 3,
+      "title": "Atomaton release v0.28.0 is available; .github/ is on v0.27.0",
+      "url": "https://github.com/yuma-seno/atomaton-template/issues/3",
+      "state": "done",
+      "parent": null,
+      "children": [],
+      "progress": {
+        "done": 0,
+        "total": 0
+      },
+      "updatedAt": "2026-11-28T11:29:03Z",
+      "prs": [
+        {
+          "number": 4,
+          "title": "Take Atomaton v0.28.0 onto .github/ (runner.yml held out — workflows credential)",
+          "url": "https://github.com/yuma-seno/atomaton-template/pull/4",
+          "state": "MERGED",
+          "draft": false,
+          "checks": "PENDING",
+          "updatedAt": "2026-11-28T11:27:16Z"
+        }
+      ]
+    }
+  ]
+}
