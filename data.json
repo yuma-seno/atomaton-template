@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2026-12-17T10:45:26.685Z",
+  "generatedAt": "2026-12-17T10:46:16.572Z",
   "runNumber": "21",
   "issues": [
     {
@@ -15,8 +15,18 @@
         "done": 0,
         "total": 0
       },
-      "updatedAt": "2026-12-17T10:45:25Z",
-      "prs": []
+      "updatedAt": "2026-12-17T10:46:14Z",
+      "prs": [
+        {
+          "number": 54,
+          "title": "README: バージョン表記の修正とフォルダの置き場所の追加",
+          "url": "https://github.com/yuma-seno/atomaton-template/pull/54",
+          "state": "OPEN",
+          "draft": false,
+          "checks": "PENDING",
+          "updatedAt": "2026-12-17T10:45:52Z"
+        }
+      ]
     },
     {
       "number": 52,
