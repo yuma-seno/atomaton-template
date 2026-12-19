@@ -1,8 +1,23 @@
 {
   "schemaVersion": 1,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2026-12-17T22:01:00.768Z",
+  "generatedAt": "2026-12-19T15:18:07.204Z",
+  "runNumber": "3",
   "issues": [
+    {
+      "number": 62,
+      "title": "Atomaton 動作確認（全リポ入れ替え後）",
+      "url": "https://github.com/yuma-seno/atomaton-template/issues/62",
+      "state": "running",
+      "parent": null,
+      "children": [],
+      "progress": {
+        "done": 0,
+        "total": 0
+      },
+      "updatedAt": "2026-12-19T15:18:06Z",
+      "prs": []
+    },
     {
       "number": 56,
       "title": "Restore the local changes v0.45.3 overwrote",
