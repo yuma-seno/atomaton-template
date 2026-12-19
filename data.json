@@ -1,21 +1,20 @@
 {
   "schemaVersion": 1,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2026-12-19T17:49:16.784Z",
-  "runNumber": "4",
+  "generatedAt": "2026-12-19T17:55:08.601Z",
   "issues": [
     {
       "number": 64,
       "title": "Atomaton 動作確認（v0.45.10 入れ替え後）",
       "url": "https://github.com/yuma-seno/atomaton-template/issues/64",
-      "state": "needs",
+      "state": "done",
       "parent": null,
       "children": [],
       "progress": {
         "done": 0,
         "total": 0
       },
-      "updatedAt": "2026-12-19T17:49:15Z",
+      "updatedAt": "2026-12-19T17:54:00Z",
       "prs": []
     },
     {
