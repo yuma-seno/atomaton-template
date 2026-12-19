@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2026-12-19T15:21:19.764Z",
-  "runNumber": "24",
+  "generatedAt": "2026-12-19T15:22:44.278Z",
+  "runNumber": "25",
   "issues": [
     {
       "number": 62,
@@ -15,16 +15,16 @@
         "done": 0,
         "total": 0
       },
-      "updatedAt": "2026-12-19T15:19:21Z",
+      "updatedAt": "2026-12-19T15:22:43Z",
       "prs": [
         {
           "number": 63,
           "title": "README.md にリポジトリ名を追記（Issue #62）",
           "url": "https://github.com/yuma-seno/atomaton-template/pull/63",
-          "state": "OPEN",
+          "state": "MERGED",
           "draft": false,
           "checks": "PENDING",
-          "updatedAt": "2026-12-19T15:21:17Z"
+          "updatedAt": "2026-12-19T15:22:29Z"
         }
       ]
     },
