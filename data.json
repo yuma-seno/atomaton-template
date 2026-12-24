@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2026-12-24T09:02:16.545Z",
-  "fullReadAt": "2026-12-24T09:02:16.545Z",
+  "generatedAt": "2026-12-24T10:01:59.979Z",
+  "fullReadAt": "2026-12-24T10:01:59.979Z",
   "truncated": [],
   "issues": [
     {
@@ -22,6 +22,10 @@
           "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
         }
       ],
+      "lastHumanComment": {
+        "login": "yuma-seno",
+        "at": "2026-12-19T23:02:00Z"
+      },
       "agent": "atomaton",
       "parent": null,
       "children": [],
@@ -49,6 +53,10 @@
           "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
         }
       ],
+      "lastHumanComment": {
+        "login": "yuma-seno",
+        "at": "2026-12-19T17:54:00Z"
+      },
       "agent": "atomaton",
       "parent": null,
       "children": [],
@@ -76,6 +84,10 @@
           "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
         }
       ],
+      "lastHumanComment": {
+        "login": "yuma-seno",
+        "at": "2026-12-19T16:05:08Z"
+      },
       "agent": "atomaton",
       "parent": null,
       "children": [],
@@ -124,6 +136,10 @@
           "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
         }
       ],
+      "lastHumanComment": {
+        "login": "yuma-seno",
+        "at": "2026-12-17T22:00:51Z"
+      },
       "parent": null,
       "children": [],
       "progress": {
@@ -150,6 +166,10 @@
           "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
         }
       ],
+      "lastHumanComment": {
+        "login": "yuma-seno",
+        "at": "2026-12-17T10:56:05Z"
+      },
       "agent": "atomaton",
       "parent": null,
       "children": [],
@@ -198,6 +218,10 @@
           "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
         }
       ],
+      "lastHumanComment": {
+        "login": "yuma-seno",
+        "at": "2026-12-17T09:00:47Z"
+      },
       "parent": null,
       "children": [],
       "progress": {
@@ -224,6 +248,10 @@
           "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
         }
       ],
+      "lastHumanComment": {
+        "login": "yuma-seno",
+        "at": "2026-12-17T04:38:14Z"
+      },
       "parent": null,
       "children": [],
       "progress": {
@@ -250,6 +278,10 @@
           "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
         }
       ],
+      "lastHumanComment": {
+        "login": "yuma-seno",
+        "at": "2026-12-17T04:38:12Z"
+      },
       "parent": null,
       "children": [],
       "progress": {
@@ -276,6 +308,10 @@
           "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
         }
       ],
+      "lastHumanComment": {
+        "login": "yuma-seno",
+        "at": "2026-12-16T14:47:42Z"
+      },
       "agent": "atomaton",
       "parent": null,
       "children": [],
@@ -298,6 +334,7 @@
         "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
       },
       "commenters": [],
+      "lastHumanComment": null,
       "parent": null,
       "children": [],
       "progress": {
@@ -324,6 +361,10 @@
           "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
         }
       ],
+      "lastHumanComment": {
+        "login": "yuma-seno",
+        "at": "2026-12-03T01:06:32Z"
+      },
       "agent": "atomaton",
       "parent": null,
       "children": [],
@@ -367,6 +408,10 @@
         "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
       },
       "commenters": [],
+      "lastHumanComment": {
+        "login": "yuma-seno",
+        "at": "2026-11-29T07:54:42Z"
+      },
       "agent": "atomaton",
       "parent": null,
       "children": [],
@@ -415,6 +460,10 @@
           "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
         }
       ],
+      "lastHumanComment": {
+        "login": "yuma-seno",
+        "at": "2026-11-29T06:27:35Z"
+      },
       "parent": null,
       "children": [],
       "progress": {
@@ -436,6 +485,10 @@
         "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
       },
       "commenters": [],
+      "lastHumanComment": {
+        "login": "yuma-seno",
+        "at": "2026-11-28T10:20:56Z"
+      },
       "agent": "atomaton",
       "parent": null,
       "children": [],
@@ -469,6 +522,45 @@
     }
   ],
   "unlinkedPrs": [
+    {
+      "number": 90,
+      "title": "定義の複製を配布版 v0.45.35 にそろえる（atomaton・designer・engineer・reviewer）",
+      "url": "https://github.com/yuma-seno/atomaton-template/pull/90",
+      "state": "OPEN",
+      "turnState": "open",
+      "draft": false,
+      "checks": "SUCCESS",
+      "labels": [],
+      "updatedAt": "2026-12-24T10:01:39Z",
+      "author": {
+        "login": "yuma-seno",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
+      },
+      "commenters": [
+        {
+          "login": "github-actions",
+          "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "number": 89,
+      "title": "Take Atomaton v0.45.35 onto this tree",
+      "url": "https://github.com/yuma-seno/atomaton-template/pull/89",
+      "state": "MERGED",
+      "turnState": "done",
+      "draft": false,
+      "checks": "SUCCESS",
+      "labels": [],
+      "updatedAt": "2026-12-24T09:12:21Z",
+      "author": {
+        "login": "github-actions",
+        "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
+      },
+      "commenters": [],
+      "issues": []
+    },
     {
       "number": 88,
       "title": "Take Atomaton v0.45.34 onto this tree",
