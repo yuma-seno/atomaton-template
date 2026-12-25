@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2026-12-25T22:01:54.508Z",
-  "fullReadAt": "2026-12-25T22:01:54.508Z",
+  "generatedAt": "2026-12-25T23:02:12.297Z",
+  "fullReadAt": "2026-12-25T23:02:12.297Z",
   "truncated": [],
   "issues": [
     {
@@ -527,6 +527,24 @@
     }
   ],
   "unlinkedPrs": [
+    {
+      "number": 102,
+      "title": "Take Atomaton v0.45.46 onto this tree",
+      "url": "https://github.com/yuma-seno/atomaton-template/pull/102",
+      "state": "MERGED",
+      "turnState": "done",
+      "draft": false,
+      "checks": "SUCCESS",
+      "labels": [],
+      "updatedAt": "2026-12-25T22:48:01Z",
+      "author": {
+        "login": "github-actions",
+        "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
+      },
+      "commenters": [],
+      "lastHumanComment": null,
+      "issues": []
+    },
     {
       "number": 101,
       "title": "models.yaml：delegate も vision を有効にする",
