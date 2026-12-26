@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2026-12-26T03:02:18.153Z",
-  "fullReadAt": "2026-12-26T03:02:18.153Z",
+  "generatedAt": "2026-12-26T04:02:29.283Z",
+  "fullReadAt": "2026-12-26T04:02:29.283Z",
   "truncated": [],
   "issues": [
     {
@@ -527,6 +527,50 @@
     }
   ],
   "unlinkedPrs": [
+    {
+      "number": 104,
+      "title": "reviewer と engineer を Claude 先頭にする",
+      "url": "https://github.com/yuma-seno/atomaton-template/pull/104",
+      "state": "CLOSED",
+      "turnState": "done",
+      "draft": false,
+      "checks": "SUCCESS",
+      "labels": [],
+      "updatedAt": "2026-12-26T03:53:59Z",
+      "author": {
+        "login": "yuma-seno",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
+      },
+      "commenters": [],
+      "lastHumanComment": {
+        "login": "yuma-seno",
+        "at": "2026-12-26T03:53:58Z"
+      },
+      "issues": []
+    },
+    {
+      "number": 103,
+      "title": "models.yaml の context_limit を全行 200000 にそろえる",
+      "url": "https://github.com/yuma-seno/atomaton-template/pull/103",
+      "state": "MERGED",
+      "turnState": "done",
+      "draft": false,
+      "checks": "SUCCESS",
+      "labels": [],
+      "updatedAt": "2026-12-26T03:46:27Z",
+      "author": {
+        "login": "yuma-seno",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
+      },
+      "commenters": [
+        {
+          "login": "github-actions",
+          "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
+        }
+      ],
+      "lastHumanComment": null,
+      "issues": []
+    },
     {
       "number": 102,
       "title": "Take Atomaton v0.45.46 onto this tree",
