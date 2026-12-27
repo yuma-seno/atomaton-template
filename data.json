@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2026-12-27T00:02:20.044Z",
-  "fullReadAt": "2026-12-27T00:02:20.044Z",
+  "generatedAt": "2026-12-27T01:01:49.090Z",
+  "fullReadAt": "2026-12-27T01:01:49.090Z",
   "truncated": [],
   "issues": [
     {
@@ -347,59 +347,6 @@
       "prs": []
     },
     {
-      "number": 16,
-      "title": "初期設定に Actions ポリシー（pull_request_target の明示許可）を追記する",
-      "url": "https://github.com/yuma-seno/atomaton-template/issues/16",
-      "state": "done",
-      "subtreeState": "done",
-      "labels": [],
-      "author": {
-        "login": "yuma-seno",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
-      },
-      "commenters": [
-        {
-          "login": "github-actions",
-          "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
-        }
-      ],
-      "lastHumanComment": {
-        "login": "yuma-seno",
-        "at": "2026-12-03T01:06:32Z"
-      },
-      "agent": "atomaton",
-      "parent": null,
-      "children": [],
-      "progress": {
-        "done": 0,
-        "total": 0
-      },
-      "updatedAt": "2026-12-03T01:24:57Z",
-      "prs": [
-        {
-          "number": 17,
-          "title": "README: pull_request_target の明示許可（Actions ポリシー）を初期設定に追記",
-          "url": "https://github.com/yuma-seno/atomaton-template/pull/17",
-          "state": "MERGED",
-          "turnState": "done",
-          "draft": false,
-          "checks": "SUCCESS",
-          "labels": [],
-          "updatedAt": "2026-12-03T01:10:47Z",
-          "author": {
-            "login": "github-actions",
-            "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
-          },
-          "commenters": [],
-          "lastHumanComment": null,
-          "agent": "reviewer",
-          "issues": [
-            16
-          ]
-        }
-      ]
-    },
-    {
       "number": 8,
       "title": "After PR #7 merges: migrate config.yaml to the v0.31.1 syntax (checks.jobs, agents.on_agent_issue)",
       "url": "https://github.com/yuma-seno/atomaton-template/issues/8",
@@ -446,36 +393,6 @@
           ]
         }
       ]
-    },
-    {
-      "number": 6,
-      "title": "Atomaton release v0.31.1 is available; .github/ is on v0.28.0",
-      "url": "https://github.com/yuma-seno/atomaton-template/issues/6",
-      "state": "done",
-      "subtreeState": "done",
-      "labels": [],
-      "author": {
-        "login": "github-actions",
-        "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
-      },
-      "commenters": [
-        {
-          "login": "yuma-seno",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
-        }
-      ],
-      "lastHumanComment": {
-        "login": "yuma-seno",
-        "at": "2026-11-29T06:27:35Z"
-      },
-      "parent": null,
-      "children": [],
-      "progress": {
-        "done": 0,
-        "total": 0
-      },
-      "updatedAt": "2026-11-29T08:14:10Z",
-      "prs": []
     },
     {
       "number": 3,
@@ -527,6 +444,24 @@
     }
   ],
   "unlinkedPrs": [
+    {
+      "number": 109,
+      "title": "Take Atomaton v0.45.51 onto this tree",
+      "url": "https://github.com/yuma-seno/atomaton-template/pull/109",
+      "state": "MERGED",
+      "turnState": "done",
+      "draft": false,
+      "checks": "SUCCESS",
+      "labels": [],
+      "updatedAt": "2026-12-27T00:23:22Z",
+      "author": {
+        "login": "github-actions",
+        "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
+      },
+      "commenters": [],
+      "lastHumanComment": null,
+      "issues": []
+    },
     {
       "number": 108,
       "title": "Take Atomaton v0.45.50 onto this tree",
@@ -2092,373 +2027,6 @@
           "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
         }
       ],
-      "lastHumanComment": null,
-      "issues": []
-    },
-    {
-      "number": 37,
-      "title": "Take Atomaton v0.41.0 onto this tree",
-      "url": "https://github.com/yuma-seno/atomaton-template/pull/37",
-      "state": "MERGED",
-      "turnState": "done",
-      "draft": false,
-      "checks": "SUCCESS",
-      "labels": [],
-      "updatedAt": "2026-12-12T20:13:41Z",
-      "author": {
-        "login": "yuma-seno",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
-      },
-      "commenters": [
-        {
-          "login": "github-actions",
-          "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
-        }
-      ],
-      "lastHumanComment": null,
-      "issues": []
-    },
-    {
-      "number": 36,
-      "title": "Take Atomaton v0.40.2 onto this tree",
-      "url": "https://github.com/yuma-seno/atomaton-template/pull/36",
-      "state": "MERGED",
-      "turnState": "done",
-      "draft": false,
-      "checks": "SUCCESS",
-      "labels": [],
-      "updatedAt": "2026-12-12T08:17:42Z",
-      "author": {
-        "login": "yuma-seno",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
-      },
-      "commenters": [
-        {
-          "login": "github-actions",
-          "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
-        }
-      ],
-      "lastHumanComment": null,
-      "issues": []
-    },
-    {
-      "number": 35,
-      "title": "Take Atomaton v0.40.1 onto this tree",
-      "url": "https://github.com/yuma-seno/atomaton-template/pull/35",
-      "state": "MERGED",
-      "turnState": "done",
-      "draft": false,
-      "checks": "SUCCESS",
-      "labels": [],
-      "updatedAt": "2026-12-11T18:17:22Z",
-      "author": {
-        "login": "yuma-seno",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
-      },
-      "commenters": [
-        {
-          "login": "github-actions",
-          "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
-        }
-      ],
-      "lastHumanComment": null,
-      "issues": []
-    },
-    {
-      "number": 34,
-      "title": "Take Atomaton v0.40.0 onto this tree",
-      "url": "https://github.com/yuma-seno/atomaton-template/pull/34",
-      "state": "MERGED",
-      "turnState": "done",
-      "draft": false,
-      "checks": "SUCCESS",
-      "labels": [],
-      "updatedAt": "2026-12-11T16:16:10Z",
-      "author": {
-        "login": "yuma-seno",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
-      },
-      "commenters": [
-        {
-          "login": "github-actions",
-          "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
-        }
-      ],
-      "lastHumanComment": null,
-      "issues": []
-    },
-    {
-      "number": 33,
-      "title": "Take Atomaton v0.39.0 onto this tree",
-      "url": "https://github.com/yuma-seno/atomaton-template/pull/33",
-      "state": "MERGED",
-      "turnState": "done",
-      "draft": false,
-      "checks": "SUCCESS",
-      "labels": [],
-      "updatedAt": "2026-12-11T02:20:51Z",
-      "author": {
-        "login": "yuma-seno",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
-      },
-      "commenters": [
-        {
-          "login": "github-actions",
-          "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
-        }
-      ],
-      "lastHumanComment": null,
-      "issues": []
-    },
-    {
-      "number": 32,
-      "title": "Take Atomaton v0.38.4 onto this tree",
-      "url": "https://github.com/yuma-seno/atomaton-template/pull/32",
-      "state": "MERGED",
-      "turnState": "done",
-      "draft": false,
-      "checks": "SUCCESS",
-      "labels": [],
-      "updatedAt": "2026-12-10T14:16:44Z",
-      "author": {
-        "login": "yuma-seno",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
-      },
-      "commenters": [
-        {
-          "login": "github-actions",
-          "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
-        }
-      ],
-      "lastHumanComment": null,
-      "issues": []
-    },
-    {
-      "number": 29,
-      "title": "Take Atomaton v0.38.1 onto this tree",
-      "url": "https://github.com/yuma-seno/atomaton-template/pull/29",
-      "state": "CLOSED",
-      "turnState": "done",
-      "draft": false,
-      "checks": "FAILURE",
-      "labels": [],
-      "updatedAt": "2026-12-10T13:57:46Z",
-      "author": {
-        "login": "yuma-seno",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
-      },
-      "commenters": [
-        {
-          "login": "github-actions",
-          "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
-        }
-      ],
-      "lastHumanComment": {
-        "login": "yuma-seno",
-        "at": "2026-12-10T13:57:44Z"
-      },
-      "issues": []
-    },
-    {
-      "number": 28,
-      "title": "Take Atomaton v0.38.0 onto this tree",
-      "url": "https://github.com/yuma-seno/atomaton-template/pull/28",
-      "state": "CLOSED",
-      "turnState": "done",
-      "draft": false,
-      "checks": "FAILURE",
-      "labels": [],
-      "updatedAt": "2026-12-10T13:57:41Z",
-      "author": {
-        "login": "yuma-seno",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
-      },
-      "commenters": [
-        {
-          "login": "github-actions",
-          "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
-        }
-      ],
-      "lastHumanComment": {
-        "login": "yuma-seno",
-        "at": "2026-12-10T13:57:39Z"
-      },
-      "issues": []
-    },
-    {
-      "number": 31,
-      "title": "Take Atomaton v0.38.3 onto this tree",
-      "url": "https://github.com/yuma-seno/atomaton-template/pull/31",
-      "state": "MERGED",
-      "turnState": "done",
-      "draft": false,
-      "checks": "SUCCESS",
-      "labels": [],
-      "updatedAt": "2026-12-10T12:21:22Z",
-      "author": {
-        "login": "yuma-seno",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
-      },
-      "commenters": [
-        {
-          "login": "github-actions",
-          "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
-        }
-      ],
-      "lastHumanComment": null,
-      "issues": []
-    },
-    {
-      "number": 30,
-      "title": "Take Atomaton v0.38.2 onto this tree",
-      "url": "https://github.com/yuma-seno/atomaton-template/pull/30",
-      "state": "MERGED",
-      "turnState": "done",
-      "draft": false,
-      "checks": "FAILURE",
-      "labels": [],
-      "updatedAt": "2026-12-10T10:21:35Z",
-      "author": {
-        "login": "yuma-seno",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
-      },
-      "commenters": [
-        {
-          "login": "github-actions",
-          "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
-        }
-      ],
-      "lastHumanComment": null,
-      "issues": []
-    },
-    {
-      "number": 12,
-      "title": "Take Atomaton v0.32.1 onto this tree",
-      "url": "https://github.com/yuma-seno/atomaton-template/pull/12",
-      "state": "CLOSED",
-      "turnState": "done",
-      "draft": false,
-      "checks": "FAILURE",
-      "labels": [],
-      "updatedAt": "2026-12-08T12:22:47Z",
-      "author": {
-        "login": "yuma-seno",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
-      },
-      "commenters": [],
-      "lastHumanComment": null,
-      "issues": []
-    },
-    {
-      "number": 18,
-      "title": "Take Atomaton v0.35.0 onto this tree",
-      "url": "https://github.com/yuma-seno/atomaton-template/pull/18",
-      "state": "MERGED",
-      "turnState": "done",
-      "draft": false,
-      "checks": "SUCCESS",
-      "labels": [],
-      "updatedAt": "2026-12-04T01:33:18Z",
-      "author": {
-        "login": "yuma-seno",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
-      },
-      "commenters": [
-        {
-          "login": "github-actions",
-          "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
-        }
-      ],
-      "lastHumanComment": null,
-      "issues": []
-    },
-    {
-      "number": 15,
-      "title": "Take Atomaton v0.34.0 onto this tree",
-      "url": "https://github.com/yuma-seno/atomaton-template/pull/15",
-      "state": "MERGED",
-      "turnState": "done",
-      "draft": false,
-      "checks": "SUCCESS",
-      "labels": [],
-      "updatedAt": "2026-12-02T20:17:39Z",
-      "author": {
-        "login": "yuma-seno",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
-      },
-      "commenters": [],
-      "lastHumanComment": null,
-      "issues": []
-    },
-    {
-      "number": 11,
-      "title": "Take Atomaton v0.32.0 onto this tree",
-      "url": "https://github.com/yuma-seno/atomaton-template/pull/11",
-      "state": "MERGED",
-      "turnState": "done",
-      "draft": false,
-      "checks": "SUCCESS",
-      "labels": [],
-      "updatedAt": "2026-12-01T01:26:51Z",
-      "author": {
-        "login": "yuma-seno",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
-      },
-      "commenters": [],
-      "lastHumanComment": null,
-      "issues": []
-    },
-    {
-      "number": 10,
-      "title": "Take Atomaton v0.31.2 onto this tree",
-      "url": "https://github.com/yuma-seno/atomaton-template/pull/10",
-      "state": "MERGED",
-      "turnState": "done",
-      "draft": false,
-      "checks": "SUCCESS",
-      "labels": [],
-      "updatedAt": "2026-11-30T00:31:48Z",
-      "author": {
-        "login": "yuma-seno",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
-      },
-      "commenters": [],
-      "lastHumanComment": null,
-      "issues": []
-    },
-    {
-      "number": 2,
-      "title": "config: detection_scope を all に明示設定",
-      "url": "https://github.com/yuma-seno/atomaton-template/pull/2",
-      "state": "MERGED",
-      "turnState": "done",
-      "draft": false,
-      "checks": "SUCCESS",
-      "labels": [],
-      "updatedAt": "2026-11-28T01:38:07Z",
-      "author": {
-        "login": "yuma-seno",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
-      },
-      "commenters": [],
-      "lastHumanComment": null,
-      "issues": []
-    },
-    {
-      "number": 1,
-      "title": "READMEを利用者向けに書き直す",
-      "url": "https://github.com/yuma-seno/atomaton-template/pull/1",
-      "state": "MERGED",
-      "turnState": "done",
-      "draft": false,
-      "checks": "SUCCESS",
-      "labels": [],
-      "updatedAt": "2026-11-27T16:34:00Z",
-      "author": {
-        "login": "yuma-seno",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
-      },
-      "commenters": [],
       "lastHumanComment": null,
       "issues": []
     }
