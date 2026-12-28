@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2026-12-28T02:02:32.449Z",
-  "fullReadAt": "2026-12-28T02:02:32.449Z",
+  "generatedAt": "2026-12-28T03:02:21.004Z",
+  "fullReadAt": "2026-12-28T03:02:21.004Z",
   "truncated": [],
   "issues": [
     {
@@ -1971,29 +1971,6 @@
       "checks": "SUCCESS",
       "labels": [],
       "updatedAt": "2026-12-14T19:14:41Z",
-      "author": {
-        "login": "yuma-seno",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
-      },
-      "commenters": [
-        {
-          "login": "github-actions",
-          "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
-        }
-      ],
-      "lastHumanComment": null,
-      "issues": []
-    },
-    {
-      "number": 39,
-      "title": "Take Atomaton v0.42.1 onto this tree",
-      "url": "https://github.com/yuma-seno/atomaton-template/pull/39",
-      "state": "MERGED",
-      "turnState": "done",
-      "draft": false,
-      "checks": "FAILURE",
-      "labels": [],
-      "updatedAt": "2026-12-14T02:13:10Z",
       "author": {
         "login": "yuma-seno",
         "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
