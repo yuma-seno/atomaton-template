@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2026-12-29T01:40:11.462Z",
-  "fullReadAt": "2026-12-29T01:40:11.462Z",
+  "generatedAt": "2026-12-29T02:43:21.553Z",
+  "fullReadAt": "2026-12-29T02:43:21.553Z",
   "truncated": [],
   "issues": [
     {
@@ -322,28 +322,6 @@
         "total": 0
       },
       "updatedAt": "2026-12-16T14:48:06Z",
-      "prs": []
-    },
-    {
-      "number": 42,
-      "title": "Restore the local changes v0.44.0 overwrote",
-      "url": "https://github.com/yuma-seno/atomaton-template/issues/42",
-      "state": "done",
-      "subtreeState": "done",
-      "labels": [],
-      "author": {
-        "login": "github-actions",
-        "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
-      },
-      "commenters": [],
-      "lastHumanComment": null,
-      "parent": null,
-      "children": [],
-      "progress": {
-        "done": 0,
-        "total": 0
-      },
-      "updatedAt": "2026-12-15T01:46:27Z",
       "prs": []
     },
     {
