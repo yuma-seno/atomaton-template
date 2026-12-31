@@ -1,77 +1,17 @@
 {
   "schemaVersion": 2,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2026-12-31T08:48:01.125Z",
+  "generatedAt": "2026-12-31T08:48:25.449Z",
   "fullReadAt": "2026-12-31T08:32:00.701Z",
-  "runNumber": "42",
   "truncated": [],
   "issues": [
-    {
-      "number": 119,
-      "title": "【試し】!freeze/!unfreeze の動作確認（#2148）",
-      "url": "https://github.com/yuma-seno/atomaton-template/issues/119",
-      "state": "done",
-      "subtreeState": "done",
-      "labels": [],
-      "author": {
-        "login": "yuma-seno",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
-      },
-      "commenters": [
-        {
-          "login": "github-actions",
-          "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
-        }
-      ],
-      "lastHumanComment": {
-        "login": "yuma-seno",
-        "at": "2026-12-31T08:43:13Z"
-      },
-      "parent": null,
-      "children": [
-        {
-          "number": 120,
-          "title": "【試し・子】設定ファイルの調べもの",
-          "url": "https://github.com/yuma-seno/atomaton-template/issues/120",
-          "state": "done",
-          "subtreeState": "done",
-          "labels": [
-            "atomaton/sub-issue",
-            "atomaton/launched"
-          ],
-          "author": {
-            "login": "github-actions",
-            "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
-          },
-          "commenters": [],
-          "lastHumanComment": null,
-          "agent": "engineer",
-          "parent": 119,
-          "children": [],
-          "progress": {
-            "done": 0,
-            "total": 0
-          },
-          "updatedAt": "2026-12-31T08:47:39Z",
-          "prs": []
-        }
-      ],
-      "progress": {
-        "done": 1,
-        "total": 1
-      },
-      "updatedAt": "2026-12-31T08:46:57Z",
-      "prs": []
-    },
     {
       "number": 113,
       "title": "【試し】親子 Issue の動作確認（#2146/#2148）",
       "url": "https://github.com/yuma-seno/atomaton-template/issues/113",
       "state": "done",
       "subtreeState": "done",
-      "labels": [
-        "atomaton/waiting-for-person"
-      ],
+      "labels": [],
       "author": {
         "login": "yuma-seno",
         "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
@@ -142,7 +82,7 @@
         "done": 1,
         "total": 1
       },
-      "updatedAt": "2026-12-31T08:46:00Z",
+      "updatedAt": "2026-12-31T08:48:07Z",
       "prs": [
         {
           "number": 116,
@@ -173,9 +113,7 @@
       "url": "https://github.com/yuma-seno/atomaton-template/issues/117",
       "state": "done",
       "subtreeState": "done",
-      "labels": [
-        "atomaton/waiting-for-person"
-      ],
+      "labels": [],
       "author": {
         "login": "yuma-seno",
         "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
@@ -222,7 +160,64 @@
         "done": 1,
         "total": 1
       },
-      "updatedAt": "2026-12-31T08:45:58Z",
+      "updatedAt": "2026-12-31T08:48:02Z",
+      "prs": []
+    },
+    {
+      "number": 119,
+      "title": "【試し】!freeze/!unfreeze の動作確認（#2148）",
+      "url": "https://github.com/yuma-seno/atomaton-template/issues/119",
+      "state": "done",
+      "subtreeState": "done",
+      "labels": [],
+      "author": {
+        "login": "yuma-seno",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
+      },
+      "commenters": [
+        {
+          "login": "github-actions",
+          "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
+        }
+      ],
+      "lastHumanComment": {
+        "login": "yuma-seno",
+        "at": "2026-12-31T08:43:13Z"
+      },
+      "parent": null,
+      "children": [
+        {
+          "number": 120,
+          "title": "【試し・子】設定ファイルの調べもの",
+          "url": "https://github.com/yuma-seno/atomaton-template/issues/120",
+          "state": "done",
+          "subtreeState": "done",
+          "labels": [
+            "atomaton/sub-issue",
+            "atomaton/launched"
+          ],
+          "author": {
+            "login": "github-actions",
+            "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
+          },
+          "commenters": [],
+          "lastHumanComment": null,
+          "agent": "engineer",
+          "parent": 119,
+          "children": [],
+          "progress": {
+            "done": 0,
+            "total": 0
+          },
+          "updatedAt": "2026-12-31T08:47:39Z",
+          "prs": []
+        }
+      ],
+      "progress": {
+        "done": 1,
+        "total": 1
+      },
+      "updatedAt": "2026-12-31T08:46:57Z",
       "prs": []
     },
     {
