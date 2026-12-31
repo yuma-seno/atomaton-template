@@ -2569,7 +2569,10 @@
       "readAt": "2026-12-31T09:18:42.212Z"
     },
     {
-      "lastHumanComment": null,
+      "lastHumanComment": {
+        "login": "yuma-seno",
+        "at": "2026-12-31T09:24:24Z"
+      },
       "number": 124,
       "title": "【試し】#121 ブランチの続きの動作確認（docs/step1.md と docs/step2.md）",
       "state": "OPEN",
