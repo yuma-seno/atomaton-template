@@ -1,8 +1,9 @@
 {
   "schemaVersion": 2,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2026-12-31T08:32:00.701Z",
+  "generatedAt": "2026-12-31T08:34:54.726Z",
   "fullReadAt": "2026-12-31T08:32:00.701Z",
+  "runNumber": "36",
   "truncated": [],
   "issues": [
     {
@@ -108,6 +109,38 @@
           ]
         }
       ]
+    },
+    {
+      "number": 117,
+      "title": "【試し】!stop の動作確認（#2148）",
+      "url": "https://github.com/yuma-seno/atomaton-template/issues/117",
+      "state": "running",
+      "subtreeState": "running",
+      "labels": [
+        "atomaton/in-progress"
+      ],
+      "author": {
+        "login": "yuma-seno",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
+      },
+      "commenters": [
+        {
+          "login": "github-actions",
+          "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
+        }
+      ],
+      "lastHumanComment": {
+        "login": "yuma-seno",
+        "at": "2026-12-31T08:33:58Z"
+      },
+      "parent": null,
+      "children": [],
+      "progress": {
+        "done": 0,
+        "total": 0
+      },
+      "updatedAt": "2026-12-31T08:34:53Z",
+      "prs": []
     },
     {
       "number": 65,
