@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2026-12-31T08:41:27.394Z",
+  "generatedAt": "2026-12-31T08:42:21.132Z",
   "fullReadAt": "2026-12-31T08:32:00.701Z",
-  "runNumber": "38",
+  "runNumber": "41",
   "truncated": [],
   "issues": [
     {
@@ -198,9 +198,10 @@
           "number": 120,
           "title": "【試し・子】設定ファイルの調べもの",
           "url": "https://github.com/yuma-seno/atomaton-template/issues/120",
-          "state": "open",
-          "subtreeState": "open",
+          "state": "running",
+          "subtreeState": "running",
           "labels": [
+            "atomaton/in-progress",
             "atomaton/sub-issue",
             "atomaton/launched"
           ],
@@ -216,7 +217,7 @@
             "done": 0,
             "total": 0
           },
-          "updatedAt": "2026-12-31T08:41:03Z",
+          "updatedAt": "2026-12-31T08:42:19Z",
           "prs": []
         }
       ],
