@@ -1,19 +1,19 @@
 {
   "schemaVersion": 2,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2026-12-31T08:02:24.080Z",
+  "generatedAt": "2026-12-31T08:03:24.087Z",
   "fullReadAt": "2026-12-31T07:31:48.128Z",
-  "runNumber": "38",
+  "runNumber": "39",
   "truncated": [],
   "issues": [
     {
       "number": 113,
       "title": "【試し】親子 Issue の動作確認（#2146/#2148）",
       "url": "https://github.com/yuma-seno/atomaton-template/issues/113",
-      "state": "running",
-      "subtreeState": "running",
+      "state": "needs",
+      "subtreeState": "needs",
       "labels": [
-        "atomaton/in-progress"
+        "atomaton/waiting-for-person"
       ],
       "author": {
         "login": "yuma-seno",
@@ -85,7 +85,7 @@
         "done": 1,
         "total": 1
       },
-      "updatedAt": "2026-12-31T08:02:17Z",
+      "updatedAt": "2026-12-31T08:03:22Z",
       "prs": [
         {
           "number": 116,
