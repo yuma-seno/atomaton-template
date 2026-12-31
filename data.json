@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2026-12-31T09:25:00.688Z",
+  "generatedAt": "2026-12-31T09:25:16.782Z",
   "fullReadAt": "2026-12-31T08:32:00.701Z",
   "truncated": [],
   "issues": [
@@ -9,11 +9,9 @@
       "number": 121,
       "title": "【試し】ブランチの続きの動作確認（#2146）",
       "url": "https://github.com/yuma-seno/atomaton-template/issues/121",
-      "state": "running",
-      "subtreeState": "needs",
-      "labels": [
-        "atomaton/in-progress"
-      ],
+      "state": "done",
+      "subtreeState": "done",
+      "labels": [],
       "author": {
         "login": "yuma-seno",
         "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
@@ -84,25 +82,30 @@
         "done": 1,
         "total": 1
       },
-      "updatedAt": "2026-12-31T09:13:02Z",
+      "updatedAt": "2026-12-31T09:25:14Z",
       "prs": [
         {
           "number": 124,
           "title": "【試し】#121 ブランチの続きの動作確認（docs/step1.md と docs/step2.md）",
           "url": "https://github.com/yuma-seno/atomaton-template/pull/124",
-          "state": "OPEN",
-          "turnState": "needs",
+          "state": "CLOSED",
+          "turnState": "done",
           "draft": false,
-          "checks": "SUCCESS",
+          "checks": "PENDING",
           "labels": [
             "atomaton/waiting-for-person"
           ],
-          "updatedAt": "2026-12-31T09:18:37Z",
+          "updatedAt": "2026-12-31T09:24:27Z",
           "author": {
             "login": "github-actions",
             "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
           },
-          "commenters": [],
+          "commenters": [
+            {
+              "login": "yuma-seno",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
+            }
+          ],
           "lastHumanComment": {
             "login": "yuma-seno",
             "at": "2026-12-31T09:24:24Z"
