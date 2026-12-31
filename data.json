@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2026-12-31T07:49:40.703Z",
+  "generatedAt": "2026-12-31T07:52:21.763Z",
   "fullReadAt": "2026-12-31T07:31:48.128Z",
-  "runNumber": "34",
+  "runNumber": "35",
   "truncated": [],
   "issues": [
     {
@@ -63,11 +63,13 @@
               "title": "README の末尾に動作確認の 1 行を足す",
               "url": "https://github.com/yuma-seno/atomaton-template/pull/115",
               "state": "OPEN",
-              "turnState": "open",
+              "turnState": "running",
               "draft": false,
-              "checks": "PENDING",
-              "labels": [],
-              "updatedAt": "2026-12-31T07:49:15Z",
+              "checks": "SUCCESS",
+              "labels": [
+                "atomaton/in-progress"
+              ],
+              "updatedAt": "2026-12-31T07:52:19Z",
               "author": {
                 "login": "github-actions",
                 "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
