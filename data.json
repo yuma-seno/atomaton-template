@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2026-12-31T08:55:37.519Z",
+  "generatedAt": "2026-12-31T08:55:48.771Z",
   "fullReadAt": "2026-12-31T08:32:00.701Z",
-  "runNumber": "45",
+  "runNumber": "43",
   "truncated": [],
   "issues": [
     {
@@ -36,9 +36,10 @@
           "number": 122,
           "title": "【試し・子】2 段の作業",
           "url": "https://github.com/yuma-seno/atomaton-template/issues/122",
-          "state": "open",
-          "subtreeState": "open",
+          "state": "running",
+          "subtreeState": "running",
           "labels": [
+            "atomaton/in-progress",
             "atomaton/sub-issue",
             "atomaton/launched"
           ],
@@ -54,7 +55,7 @@
             "done": 0,
             "total": 0
           },
-          "updatedAt": "2026-12-31T08:55:11Z",
+          "updatedAt": "2026-12-31T08:55:46Z",
           "prs": []
         }
       ],
