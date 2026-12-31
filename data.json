@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2026-12-31T09:00:56.152Z",
+  "generatedAt": "2026-12-31T09:02:49.101Z",
   "fullReadAt": "2026-12-31T08:32:00.701Z",
   "runNumber": "45",
   "truncated": [],
@@ -56,8 +56,29 @@
             "done": 0,
             "total": 0
           },
-          "updatedAt": "2026-12-31T09:00:54Z",
-          "prs": []
+          "updatedAt": "2026-12-31T09:02:25Z",
+          "prs": [
+            {
+              "number": 123,
+              "title": "【試し】docs/step1.md と docs/step2.md を追加（2 段の作業）",
+              "url": "https://github.com/yuma-seno/atomaton-template/pull/123",
+              "state": "OPEN",
+              "turnState": "open",
+              "draft": false,
+              "checks": "NONE",
+              "labels": [],
+              "updatedAt": "2026-12-31T09:02:22Z",
+              "author": {
+                "login": "github-actions",
+                "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
+              },
+              "commenters": [],
+              "lastHumanComment": null,
+              "issues": [
+                122
+              ]
+            }
+          ]
         }
       ],
       "progress": {
