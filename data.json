@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2026-12-31T09:11:41.113Z",
+  "generatedAt": "2026-12-31T09:13:22.832Z",
   "fullReadAt": "2026-12-31T08:32:00.701Z",
   "runNumber": "48",
   "truncated": [],
@@ -29,6 +29,7 @@
         "login": "yuma-seno",
         "at": "2026-12-31T08:52:43Z"
       },
+      "agent": "atomaton",
       "parent": null,
       "children": [
         {
@@ -84,8 +85,29 @@
         "done": 1,
         "total": 1
       },
-      "updatedAt": "2026-12-31T09:11:33Z",
-      "prs": []
+      "updatedAt": "2026-12-31T09:13:02Z",
+      "prs": [
+        {
+          "number": 124,
+          "title": "【試し】#121 ブランチの続きの動作確認（docs/step1.md と docs/step2.md）",
+          "url": "https://github.com/yuma-seno/atomaton-template/pull/124",
+          "state": "OPEN",
+          "turnState": "open",
+          "draft": false,
+          "checks": "NONE",
+          "labels": [],
+          "updatedAt": "2026-12-31T09:12:59Z",
+          "author": {
+            "login": "github-actions",
+            "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
+          },
+          "commenters": [],
+          "lastHumanComment": null,
+          "issues": [
+            121
+          ]
+        }
+      ]
     },
     {
       "number": 119,
