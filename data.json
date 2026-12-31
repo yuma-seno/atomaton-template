@@ -1,19 +1,17 @@
 {
   "schemaVersion": 2,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2026-12-31T08:46:29.606Z",
+  "generatedAt": "2026-12-31T08:47:05.899Z",
   "fullReadAt": "2026-12-31T08:32:00.701Z",
   "truncated": [],
   "issues": [
     {
-      "number": 117,
-      "title": "【試し】!stop の動作確認（#2148）",
-      "url": "https://github.com/yuma-seno/atomaton-template/issues/117",
-      "state": "needs",
-      "subtreeState": "needs",
-      "labels": [
-        "atomaton/waiting-for-person"
-      ],
+      "number": 119,
+      "title": "【試し】!freeze/!unfreeze の動作確認（#2148）",
+      "url": "https://github.com/yuma-seno/atomaton-template/issues/119",
+      "state": "done",
+      "subtreeState": "done",
+      "labels": [],
       "author": {
         "login": "yuma-seno",
         "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
@@ -26,17 +24,18 @@
       ],
       "lastHumanComment": {
         "login": "yuma-seno",
-        "at": "2026-12-31T08:45:57Z"
+        "at": "2026-12-31T08:43:13Z"
       },
       "parent": null,
       "children": [
         {
-          "number": 118,
+          "number": 120,
           "title": "【試し・子】設定ファイルの調べもの",
-          "url": "https://github.com/yuma-seno/atomaton-template/issues/118",
+          "url": "https://github.com/yuma-seno/atomaton-template/issues/120",
           "state": "done",
           "subtreeState": "done",
           "labels": [
+            "atomaton/in-progress",
             "atomaton/sub-issue",
             "atomaton/launched"
           ],
@@ -46,13 +45,13 @@
           },
           "commenters": [],
           "lastHumanComment": null,
-          "parent": 117,
+          "parent": 119,
           "children": [],
           "progress": {
             "done": 0,
             "total": 0
           },
-          "updatedAt": "2026-12-31T08:36:54Z",
+          "updatedAt": "2026-12-31T08:46:57Z",
           "prs": []
         }
       ],
@@ -60,15 +59,15 @@
         "done": 1,
         "total": 1
       },
-      "updatedAt": "2026-12-31T08:37:07Z",
+      "updatedAt": "2026-12-31T08:46:57Z",
       "prs": []
     },
     {
       "number": 113,
       "title": "【試し】親子 Issue の動作確認（#2146/#2148）",
       "url": "https://github.com/yuma-seno/atomaton-template/issues/113",
-      "state": "needs",
-      "subtreeState": "needs",
+      "state": "done",
+      "subtreeState": "done",
       "labels": [
         "atomaton/waiting-for-person"
       ],
@@ -142,7 +141,7 @@
         "done": 1,
         "total": 1
       },
-      "updatedAt": "2026-12-31T08:03:22Z",
+      "updatedAt": "2026-12-31T08:46:00Z",
       "prs": [
         {
           "number": 116,
@@ -168,13 +167,13 @@
       ]
     },
     {
-      "number": 119,
-      "title": "【試し】!freeze/!unfreeze の動作確認（#2148）",
-      "url": "https://github.com/yuma-seno/atomaton-template/issues/119",
-      "state": "running",
-      "subtreeState": "running",
+      "number": 117,
+      "title": "【試し】!stop の動作確認（#2148）",
+      "url": "https://github.com/yuma-seno/atomaton-template/issues/117",
+      "state": "done",
+      "subtreeState": "done",
       "labels": [
-        "atomaton/in-progress"
+        "atomaton/waiting-for-person"
       ],
       "author": {
         "login": "yuma-seno",
@@ -188,18 +187,17 @@
       ],
       "lastHumanComment": {
         "login": "yuma-seno",
-        "at": "2026-12-31T08:43:13Z"
+        "at": "2026-12-31T08:45:57Z"
       },
       "parent": null,
       "children": [
         {
-          "number": 120,
+          "number": 118,
           "title": "【試し・子】設定ファイルの調べもの",
-          "url": "https://github.com/yuma-seno/atomaton-template/issues/120",
-          "state": "running",
-          "subtreeState": "running",
+          "url": "https://github.com/yuma-seno/atomaton-template/issues/118",
+          "state": "done",
+          "subtreeState": "done",
           "labels": [
-            "atomaton/in-progress",
             "atomaton/sub-issue",
             "atomaton/launched"
           ],
@@ -209,21 +207,21 @@
           },
           "commenters": [],
           "lastHumanComment": null,
-          "parent": 119,
+          "parent": 117,
           "children": [],
           "progress": {
             "done": 0,
             "total": 0
           },
-          "updatedAt": "2026-12-31T08:44:54Z",
+          "updatedAt": "2026-12-31T08:36:54Z",
           "prs": []
         }
       ],
       "progress": {
-        "done": 0,
+        "done": 1,
         "total": 1
       },
-      "updatedAt": "2026-12-31T08:43:58Z",
+      "updatedAt": "2026-12-31T08:45:58Z",
       "prs": []
     },
     {
