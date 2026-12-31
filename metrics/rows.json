@@ -46,6 +46,40 @@
       ]
     },
     {
+      "path": "sessions/issue-114/engineer.json",
+      "agent": "engineer",
+      "messages": 8,
+      "calls": 2,
+      "failed": 0,
+      "refused": 0,
+      "skills": [
+        "japanese"
+      ],
+      "reported": false,
+      "tools": {
+        "load_skill": 1,
+        "return_to_parent": 1
+      },
+      "acts": {},
+      "runs": [
+        {
+          "started": "2026-12-31T07:44:26Z",
+          "ended": "2026-12-31T07:44:53Z",
+          "seconds": 27,
+          "ended_because": "completed",
+          "messages": 8,
+          "compactions": 0,
+          "iterations": 3,
+          "server_calls": {
+            "github": {
+              "return_to_parent": 1
+            }
+          },
+          "loop_recoveries": 0
+        }
+      ]
+    },
+    {
       "path": "sessions/issue-16/atomaton.json",
       "agent": "atomaton",
       "messages": 43,
