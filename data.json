@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2026-12-31T07:47:02.612Z",
+  "generatedAt": "2026-12-31T07:47:26.543Z",
   "fullReadAt": "2026-12-31T07:31:48.128Z",
-  "runNumber": "33",
+  "runNumber": "34",
   "truncated": [],
   "issues": [
     {
@@ -36,9 +36,10 @@
           "number": 114,
           "title": "【試し・子】README に 1 行足す",
           "url": "https://github.com/yuma-seno/atomaton-template/issues/114",
-          "state": "open",
-          "subtreeState": "open",
+          "state": "running",
+          "subtreeState": "running",
           "labels": [
+            "atomaton/in-progress",
             "atomaton/sub-issue",
             "atomaton/launched"
           ],
@@ -55,7 +56,7 @@
             "done": 0,
             "total": 0
           },
-          "updatedAt": "2026-12-31T07:46:42Z",
+          "updatedAt": "2026-12-31T07:47:24Z",
           "prs": []
         }
       ],
