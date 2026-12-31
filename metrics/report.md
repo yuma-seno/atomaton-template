@@ -435,27 +435,31 @@ A `@untrusted` row is counted from a file the run's shell commands can write.
 | Atomaton Runner | `api repos/:repo/issues/:n/labels/atomaton%2Fwaiting-for-person` | 1 |
 | Atomaton Runner | `issue edit` | 1 |
 | Atomaton Runner | `issue reopen` | 1 |
-| **Atomaton Manual Comment** | (all) | 155 |
-| Atomaton Manual Comment | `api graphql` | 40 |
-| Atomaton Manual Comment | `api repos/:repo/issues/:n/comments` | 34 |
-| Atomaton Manual Comment | `api repos/:repo/issues/:n` | 24 |
-| Atomaton Manual Comment | `run list` | 17 |
-| Atomaton Manual Comment | `api repos/:repo/collaborators/yuma-seno/permission` | 14 |
-| Atomaton Manual Comment | `api repos/:repo/issues/comments/:n` | 4 |
-| Atomaton Manual Comment | `label create` | 3 |
+| **Atomaton Manual Comment** | (all) | 238 |
+| Atomaton Manual Comment | `api graphql` | 61 |
+| Atomaton Manual Comment | `api repos/:repo/issues/:n/comments` | 54 |
+| Atomaton Manual Comment | `api repos/:repo/issues/:n` | 39 |
+| Atomaton Manual Comment | `run list` | 21 |
+| Atomaton Manual Comment | `api repos/:repo/collaborators/yuma-seno/permission` | 17 |
+| Atomaton Manual Comment | `api repos/:repo/issues/comments/:n` | 7 |
+| Atomaton Manual Comment | `issue comment` | 5 |
+| Atomaton Manual Comment | `label create` | 5 |
+| Atomaton Manual Comment | `pr list` | 5 |
+| Atomaton Manual Comment | `api repos/:repo/issues/:n/labels` | 3 |
 | Atomaton Manual Comment | `api rate_limit` | 2 |
 | Atomaton Manual Comment | `api repos/:repo/actions/runs/:n` | 2 |
 | Atomaton Manual Comment | `api repos/:repo/collaborators` | 2 |
+| Atomaton Manual Comment | `api repos/:repo/issues/:n/labels/atomaton%2Fin-progress` | 2 |
 | Atomaton Manual Comment | `issue list` | 2 |
 | Atomaton Manual Comment | `issue view` | 2 |
 | Atomaton Manual Comment | `workflow run` | 2 |
 | Atomaton Manual Comment | `api repos/:repo/git/matching-refs/heads/atomaton/issue-113` | 1 |
 | Atomaton Manual Comment | `api repos/:repo/git/ref/heads/atomaton/issue-113` | 1 |
-| Atomaton Manual Comment | `api repos/:repo/issues/:n/labels` | 1 |
-| Atomaton Manual Comment | `issue comment` | 1 |
+| Atomaton Manual Comment | `api repos/:repo/issues/:n/labels/atomaton%2Fwaiting-for-person` | 1 |
+| Atomaton Manual Comment | `issue close` | 1 |
 | Atomaton Manual Comment | `issue create` | 1 |
 | Atomaton Manual Comment | `issue edit` | 1 |
-| Atomaton Manual Comment | `pr list` | 1 |
+| Atomaton Manual Comment | `run cancel` | 1 |
 | **Atomaton Patrol** | (all) | 133 |
 | Atomaton Patrol | `api repos/:repo/issues/:n/comments` | 27 |
 | Atomaton Patrol | `api repos/:repo/actions/artifacts/:n/zip` | 26 |
@@ -513,7 +517,7 @@ A `@untrusted` row is counted from a file the run's shell commands can write.
 | Atomaton New Release | `api repos/:repo/releases/latest` | 1 |
 | Atomaton New Release | `issue list` | 1 |
 
-Total: 1490 calls.
+Total: 1573 calls.
 
 ### By hour
 
@@ -524,7 +528,7 @@ Total: 1490 calls.
 | 2026-12-31 05:00 | 3 | 45 | 0 | Atomaton Patrol: 43, Atomaton New Release: 2 |
 | 2026-12-31 06:00 | 10 | 156 | 7 | Atomaton Patrol: 56, Atomaton Validate PR: 57, Atomaton PR Closed: 13, Atomaton Check: 7, Atomaton Deploy Entry: 0, Atomaton Update: 19, Atomaton New Release: 4 |
 | 2026-12-31 07:00 | 17 | 1137 | 184 | Atomaton Patrol: 44, Atomaton New Release: 2, Atomaton Entry: 1, Atomaton Manual Comment: 141, Atomaton Validate PR: 98, Atomaton Check: 32, Atomaton Runner: 819 |
-| 2026-12-31 08:00 | 7 | 399 | 98 | Atomaton Patrol: 133, Atomaton Runner: 249, Atomaton New Release: 2, Atomaton Entry: 1, Atomaton Manual Comment: 14 |
+| 2026-12-31 08:00 | 8 | 482 | 115 | Atomaton Patrol: 133, Atomaton Runner: 249, Atomaton New Release: 2, Atomaton Entry: 1, Atomaton Manual Comment: 97 |
 
 ### Quotas by hour
 
@@ -543,33 +547,6 @@ Lowest `remaining` / `limit` GitHub returned in the hour. Jobs read it now and t
 
 | run | workflow / job | endpoint | calls | 304 | core.used Δ | graphql.used Δ |
 | --- | --- | --- | --- | --- | --- | --- |
-| **52925205855#1** |  |  | 141 | 28 | 26 | 37 |
-| 52925205855 | Atomaton Manual Comment / parse | `run list` | 4 |  |  |  |
-| 52925205855 | Atomaton Manual Comment / parse | `api repos/:repo/collaborators/yuma-seno/permission` | 3 |  |  |  |
-| 52925205855 | Atomaton Manual Comment / parse | `api repos/:repo/issues/:n/comments` | 3 |  |  |  |
-| 52925205855 | Atomaton Manual Comment / parse | `api repos/:repo/issues/:n` | 2 |  |  |  |
-| 52925205855 | Atomaton Manual Comment / parse | `api graphql` | 1 |  |  |  |
-| 52925205855 | Atomaton Manual Comment / parse | `api repos/:repo/issues/comments/:n` | 1 |  |  |  |
-| 52925205855 | Atomaton Manual Comment / run | `api graphql` | 38 |  |  |  |
-| 52925205855 | Atomaton Manual Comment / run | `api repos/:repo/issues/:n/comments` | 28 |  |  |  |
-| 52925205855 | Atomaton Manual Comment / run | `api repos/:repo/issues/:n` | 20 |  |  |  |
-| 52925205855 | Atomaton Manual Comment / run | `run list` | 9 |  |  |  |
-| 52925205855 | Atomaton Manual Comment / run | `api repos/:repo/collaborators/yuma-seno/permission` | 8 |  |  |  |
-| 52925205855 | Atomaton Manual Comment / run | `label create` | 3 |  |  |  |
-| 52925205855 | Atomaton Manual Comment / run | `api rate_limit` | 2 |  |  |  |
-| 52925205855 | Atomaton Manual Comment / run | `api repos/:repo/actions/runs/:n` | 2 |  |  |  |
-| 52925205855 | Atomaton Manual Comment / run | `api repos/:repo/collaborators` | 2 |  |  |  |
-| 52925205855 | Atomaton Manual Comment / run | `api repos/:repo/issues/comments/:n` | 2 |  |  |  |
-| 52925205855 | Atomaton Manual Comment / run | `issue list` | 2 |  |  |  |
-| 52925205855 | Atomaton Manual Comment / run | `issue view` | 2 |  |  |  |
-| 52925205855 | Atomaton Manual Comment / run | `workflow run` | 2 |  |  |  |
-| 52925205855 | Atomaton Manual Comment / run | `api repos/:repo/git/matching-refs/heads/atomaton/issue-113` | 1 |  |  |  |
-| 52925205855 | Atomaton Manual Comment / run | `api repos/:repo/git/ref/heads/atomaton/issue-113` | 1 |  |  |  |
-| 52925205855 | Atomaton Manual Comment / run | `api repos/:repo/issues/:n/labels` | 1 |  |  |  |
-| 52925205855 | Atomaton Manual Comment / run | `issue comment` | 1 |  |  |  |
-| 52925205855 | Atomaton Manual Comment / run | `issue create` | 1 |  |  |  |
-| 52925205855 | Atomaton Manual Comment / run | `issue edit` | 1 |  |  |  |
-| 52925205855 | Atomaton Manual Comment / run | `pr list` | 1 |  |  |  |
 | **52925543843#1** |  |  | 139 | 19 | 21 | 34 |
 | 52925543843 | Atomaton Runner / run | `api graphql` | 60 |  |  |  |
 | 52925543843 | Atomaton Runner / run | `api repos/:repo/issues/:n/comments` | 30 |  |  |  |
@@ -851,3 +828,18 @@ Lowest `remaining` / `limit` GitHub returned in the hour. Jobs read it now and t
 | 52932261347 | Atomaton Manual Comment / parse | `api repos/:repo/issues/:n` | 2 |  |  |  |
 | 52932261347 | Atomaton Manual Comment / parse | `api graphql` | 1 |  |  |  |
 | 52932261347 | Atomaton Manual Comment / parse | `api repos/:repo/issues/comments/:n` | 1 |  |  |  |
+| **52932552243#1** |  |  | 83 | 17 |  |  |
+| 52932552243 | Atomaton Manual Comment / parse | `api graphql` | 21 |  |  |  |
+| 52932552243 | Atomaton Manual Comment / parse | `api repos/:repo/issues/:n/comments` | 20 |  |  |  |
+| 52932552243 | Atomaton Manual Comment / parse | `api repos/:repo/issues/:n` | 15 |  |  |  |
+| 52932552243 | Atomaton Manual Comment / parse | `issue comment` | 4 |  |  |  |
+| 52932552243 | Atomaton Manual Comment / parse | `pr list` | 4 |  |  |  |
+| 52932552243 | Atomaton Manual Comment / parse | `run list` | 4 |  |  |  |
+| 52932552243 | Atomaton Manual Comment / parse | `api repos/:repo/collaborators/yuma-seno/permission` | 3 |  |  |  |
+| 52932552243 | Atomaton Manual Comment / parse | `api repos/:repo/issues/comments/:n` | 3 |  |  |  |
+| 52932552243 | Atomaton Manual Comment / parse | `api repos/:repo/issues/:n/labels` | 2 |  |  |  |
+| 52932552243 | Atomaton Manual Comment / parse | `api repos/:repo/issues/:n/labels/atomaton%2Fin-progress` | 2 |  |  |  |
+| 52932552243 | Atomaton Manual Comment / parse | `label create` | 2 |  |  |  |
+| 52932552243 | Atomaton Manual Comment / parse | `api repos/:repo/issues/:n/labels/atomaton%2Fwaiting-for-person` | 1 |  |  |  |
+| 52932552243 | Atomaton Manual Comment / parse | `issue close` | 1 |  |  |  |
+| 52932552243 | Atomaton Manual Comment / parse | `run cancel` | 1 |  |  |  |
