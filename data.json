@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2026-12-31T08:59:10.877Z",
+  "generatedAt": "2026-12-31T09:00:56.152Z",
   "fullReadAt": "2026-12-31T08:32:00.701Z",
-  "runNumber": "44",
+  "runNumber": "45",
   "truncated": [],
   "issues": [
     {
@@ -36,9 +36,10 @@
           "number": 122,
           "title": "【試し・子】2 段の作業",
           "url": "https://github.com/yuma-seno/atomaton-template/issues/122",
-          "state": "done",
-          "subtreeState": "done",
+          "state": "running",
+          "subtreeState": "running",
           "labels": [
+            "atomaton/in-progress",
             "atomaton/sub-issue",
             "atomaton/launched"
           ],
@@ -55,15 +56,15 @@
             "done": 0,
             "total": 0
           },
-          "updatedAt": "2026-12-31T08:57:36Z",
+          "updatedAt": "2026-12-31T09:00:54Z",
           "prs": []
         }
       ],
       "progress": {
-        "done": 1,
+        "done": 0,
         "total": 1
       },
-      "updatedAt": "2026-12-31T08:58:54Z",
+      "updatedAt": "2026-12-31T09:00:17Z",
       "prs": []
     },
     {
@@ -478,36 +479,6 @@
           ]
         }
       ]
-    },
-    {
-      "number": 52,
-      "title": "Restore the local changes v0.45.2 overwrote",
-      "url": "https://github.com/yuma-seno/atomaton-template/issues/52",
-      "state": "done",
-      "subtreeState": "done",
-      "labels": [],
-      "author": {
-        "login": "github-actions",
-        "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
-      },
-      "commenters": [
-        {
-          "login": "yuma-seno",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
-        }
-      ],
-      "lastHumanComment": {
-        "login": "yuma-seno",
-        "at": "2026-12-17T09:00:47Z"
-      },
-      "parent": null,
-      "children": [],
-      "progress": {
-        "done": 0,
-        "total": 0
-      },
-      "updatedAt": "2026-12-17T09:00:47Z",
-      "prs": []
     },
     {
       "number": 8,
