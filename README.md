@@ -36,3 +36,4 @@ atomaton（GitHub Actions で動くエージェント配布物）を導入済み
 - atomaton の新リリースは毎日自動で検知され、通知 Issue が立ちます（シークレット未設定でも検知は動きます）
 
 このリポジトリの名前は `atomaton-template` です。
+動作確認：親子の試し
