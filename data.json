@@ -1,11 +1,69 @@
 {
   "schemaVersion": 2,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2026-12-31T08:36:25.389Z",
+  "generatedAt": "2026-12-31T08:37:28.615Z",
   "fullReadAt": "2026-12-31T08:32:00.701Z",
-  "runNumber": "36",
+  "runNumber": "40",
   "truncated": [],
   "issues": [
+    {
+      "number": 117,
+      "title": "【試し】!stop の動作確認（#2148）",
+      "url": "https://github.com/yuma-seno/atomaton-template/issues/117",
+      "state": "needs",
+      "subtreeState": "needs",
+      "labels": [
+        "atomaton/waiting-for-person"
+      ],
+      "author": {
+        "login": "yuma-seno",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
+      },
+      "commenters": [
+        {
+          "login": "github-actions",
+          "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
+        }
+      ],
+      "lastHumanComment": {
+        "login": "yuma-seno",
+        "at": "2026-12-31T08:36:05Z"
+      },
+      "parent": null,
+      "children": [
+        {
+          "number": 118,
+          "title": "【試し・子】設定ファイルの調べもの",
+          "url": "https://github.com/yuma-seno/atomaton-template/issues/118",
+          "state": "done",
+          "subtreeState": "done",
+          "labels": [
+            "atomaton/sub-issue",
+            "atomaton/launched"
+          ],
+          "author": {
+            "login": "github-actions",
+            "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
+          },
+          "commenters": [],
+          "lastHumanComment": null,
+          "parent": 117,
+          "children": [],
+          "progress": {
+            "done": 0,
+            "total": 0
+          },
+          "updatedAt": "2026-12-31T08:36:54Z",
+          "prs": []
+        }
+      ],
+      "progress": {
+        "done": 1,
+        "total": 1
+      },
+      "updatedAt": "2026-12-31T08:37:07Z",
+      "prs": []
+    },
     {
       "number": 113,
       "title": "【試し】親子 Issue の動作確認（#2146/#2148）",
@@ -109,65 +167,6 @@
           ]
         }
       ]
-    },
-    {
-      "number": 117,
-      "title": "【試し】!stop の動作確認（#2148）",
-      "url": "https://github.com/yuma-seno/atomaton-template/issues/117",
-      "state": "running",
-      "subtreeState": "running",
-      "labels": [
-        "atomaton/in-progress"
-      ],
-      "author": {
-        "login": "yuma-seno",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
-      },
-      "commenters": [
-        {
-          "login": "github-actions",
-          "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
-        }
-      ],
-      "lastHumanComment": {
-        "login": "yuma-seno",
-        "at": "2026-12-31T08:36:05Z"
-      },
-      "agent": "atomaton",
-      "parent": null,
-      "children": [
-        {
-          "number": 118,
-          "title": "【試し・子】設定ファイルの調べもの",
-          "url": "https://github.com/yuma-seno/atomaton-template/issues/118",
-          "state": "open",
-          "subtreeState": "open",
-          "labels": [
-            "atomaton/sub-issue",
-            "atomaton/launched"
-          ],
-          "author": {
-            "login": "github-actions",
-            "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
-          },
-          "commenters": [],
-          "lastHumanComment": null,
-          "parent": 117,
-          "children": [],
-          "progress": {
-            "done": 0,
-            "total": 0
-          },
-          "updatedAt": "2026-12-31T08:36:02Z",
-          "prs": []
-        }
-      ],
-      "progress": {
-        "done": 0,
-        "total": 1
-      },
-      "updatedAt": "2026-12-31T08:36:06Z",
-      "prs": []
     },
     {
       "number": 65,
