@@ -1,0 +1,60 @@
+939:    log(`${context}: the dispatch was refused transiently (attempt ${attempt} of ${attempts}), waiting ${delay}ms and trying again`);
+1022:  let state = "waiting";
+1045:  return ended.to !== undefined || ended.verb === "handoff" || ended.verb === "waiting";
+1048:  return verb === "waiting" ? "subtree" : "agent";
+1070:var AWAITING_CHECKS_GRACE_MINUTES = 60;
+1071:var ASK_RUN_GRACE_MINUTES = AWAITING_CHECKS_GRACE_MINUTES;
+1074:function validationHoldStale(heldAtMs, nowMs) {
+1075:  return nowMs - heldAtMs >= VALIDATION_HOLD_STALE_MINUTES * 60000;
+1143:    const checkWait = args.awaitingChecks === true;
+1146:    const grace = checkWait ? args.openUnder > 0 ? VALIDATION_HOLD_STALE_MINUTES : args.awaitingChecksGraceMinutes ?? AWAITING_CHECKS_GRACE_MINUTES : PARK_COLLECTION_MINUTES;
+1194:  return newest === "asked" || newest === "handed-off" || newest === "waiting";
+1228:  if (answeredHere === "waiting")
+1229:    return "waiting";
+1296:    if (entry.isHuman && !lockReleased && (openClaim !== undefined || agentRequestWaiting(requests, ats, nowMs)))
+1310:        if (answered !== undefined && answered === openClaim && event !== "waiting")
+1317:  const waitingAsk = agentRequestWaiting(requests, ats, nowMs);
+1322:    agentTurn: openClaim !== undefined || waitingAsk !== undefined,
+1323:    waitingAsk,
+1327:function agentRequestWaiting(requests, ats, nowMs) {
+1329:  if (request === undefined || request.state !== "waiting" || request.to !== "agent")
+1381:    return newest === "waiting" ? { kind: "parked" } : { kind: "in-flight" };
+1385:  if (newest === "waiting")
+1635:var ENDED_TAG = makeCompoundTag("ended", String.raw`(stopped|limit|done|handoff|waiting|refused) answers=(\d+) run=(\d+)(?: to=(agent|person|subtree))?(?: when=checks@([0-9a-f]{7,64}))?`, (match)
+1683:var WAITING_ISSUE_TAG = numericTag("waiting-issue");
+1759:  return verb !== "waiting" || CHANGED_TAG.hasProse(body);
+2244:  const review = hold?.head !== undefined && hold.next !== undefined ? { verb: "waiting", answers: 0, to: "agent", checksSha: hold.head } : undefined;
+2612:    if (on !== undefined || verb === "waiting")
+2617:    } else if (!["waiting", "refused"].includes(verb ?? "waiting")) {
+3088:  return `the entries add up to ${work} minute(s) of ` + `\`timeout_minutes\` one wave after another, plus ${WAVE_QUEUE_MINUTES} minute(s) of ` + `queue for each of the ${Math.max(waves.length, 1
+3259:  where: "checks.jobs",
+3275:var NO_CHECKS = "This check verified nothing: `checks.jobs` in .github/atomaton/config.yaml is empty, " + "so a pull request satisfying it has not been tested. Add the commands that check this pr
+3280:  waiting_for_person: "atomaton/waiting-for-person",
+3281:  waiting_for_retry: "atomaton/waiting-for-retry",
+3370:  const conditionKeys = keys?.when ?? CONDITION_KEYS;
+3393:    if (!isRecord3(entry.when)) {
+3397:    const declared = entry.when;
+3404:      filesAdded: readPatterns(declared.files_added, `${where}.when.files_added`, problems),
+3405:      filesRemoved: readPatterns(declared.files_removed, `${where}.when.files_removed`, problems),
+3406:      filesModified: readPatterns(declared.files_modified, `${where}.when.files_modified`, problems),
+3407:      filesChanged: readPatterns(declared.files_changed, `${where}.when.files_changed`, problems),
+3408:      labels: readLabels(declared.labels, `${where}.when.labels`, problems),
+3409:      titleMatches: readTitleMatches(declared.title_matches, `${where}.when.title_matches`, problems)
+3723:  problems.push(...checks.problems);
+3727:  for (const job of checks.jobs) {
+3730:        problems.push(`\`checks.jobs\` entry '${job.name}' names extra '${name}', which \`environment.extras\` does not declare.`);
+3882:function awaitingChecksGraceMinutes() {
+3913:    if (ended === "waiting")
+3914:      return "waiting";
+3992:  const park = shaped.events[shaped.events.length - 1] === "waiting" ? newestWaiting(entries) : undefined;
+4013:function isCheckWait(body) {
+4016:function newestWaiting(entries) {
+4022:    if (ended?.verb === "waiting")
+4023:      return { at: entry.at ?? "", answers: ended.answers, awaitingChecks: isCheckWait(entry.body) };
+4028:  const neither = { parked: false, claimed: false, awaitingChecks: false };
+4029:  if (shaped.events[shaped.events.length - 1] !== "waiting")
+4037:    if (ENDED_TAG.readProse(entry.body)?.verb === "waiting")
+4043:  const awaitingChecks = isCheckWait(park.body);
+4049:      return { parked: false, claimed: true, awaitingChecks };
+4051:  return { parked: true, claimed: false, awaitingChecks };
+4064:  const { waitingAsk, events } = readThread(repo, number, excludeCommentId).shaped;

@@ -1,0 +1,124 @@
+323:` + `> ${names} ${one ? "was" : "were"} written as ${one ? "a mention" : "mentions"} ` + `and had the notification removed: this run could not confirm ${one ? "that account" : "those accounts"} ` + `as a participant in this repository or this thread. Nobody was notified. If the mention was meant, mention them yourself.`;
+785:  "pr checks",
+1145:var ENDED_TAG = makeCompoundTag("ended", String.raw`(stopped|limit|done|handoff|waiting|refused) answers=(\d+) run=(\d+)(?: to=(agent|person|subtree))?(?: when=checks@([0-9a-f]{7,64}))?`, (match) => {
+1152:  const checksSha = match[5];
+1158:    ...checksSha === undefined ? {} : { checksSha }
+1160:}, ({ verb, answers, run, to, checksSha }) => `${verb} answers=${answers} run=${run}${to === undefined ? "" : ` to=${to}`}${checksSha === undefined ? "" : ` when=checks@${checksSha}`}`, ({ verb }) => `atomaton:ended=${verb}`);
+1679:  const review = hold?.head !== undefined && hold.next !== undefined ? { verb: "waiting", answers: 0, to: "agent", checksSha: hold.head } : undefined;
+1690:        ...ended.checksSha === undefined ? {} : { checksSha: ended.checksSha }
+2547:  where: "checks.jobs",
+2563:var NO_CHECKS = "This check verified nothing: `checks.jobs` in .github/atomaton/config.yaml is empty, " + "so a pull request satisfying it has not been tested. Add the commands that check this project, " + "or point `checks.your_workflow` at a workflow of your own.";
+2870:    checks: {
+2984:      checks: jobKeys(CHECKS),
+3014:  const checks = resolveChecks(config.checks, declaration.entryKeys.checks);
+3015:  problems.push(...checks.problems);
+3019:  for (const job of checks.jobs) {
+3022:        problems.push(`\`checks.jobs\` entry '${job.name}' names extra '${name}', which \`environment.extras\` does not declare.`);
+3056:      ["checks", DEFAULT_CI_WORKFLOW],
+3166:  const section = kind === "ci" ? loadConfig().checks : loadConfig().deploy;
+3177:function validationHoldStale(heldAtMs, nowMs) {
+3178:  return nowMs - heldAtMs >= VALIDATION_HOLD_STALE_MINUTES * 60000;
+3217:    when: ended?.checksSha === undefined ? { kind: "none" } : { kind: "checks", sha: ended.checksSha },
+3404:  return isResultComment(body) || ENDED_TAG.readProse(body)?.checksSha !== undefined;
+3500:      return `the same calls, starting with ${call}, came round in a circle ${count}`;
+3636:var NO_CALLEES = { humans: [], participants: [], notify: "" };
+3645:      participants: logins(parsed.participants),
+3802:    case "awaiting-checks":
+3803:      return ending.next !== undefined && headSha !== undefined ? { to: "agent", checksSha: headSha } : { to: "subtree" };
+3821:    case "awaiting-checks":
+3859:  if (signals.ending.ended === "awaiting-checks")
+3927:  const checks = readOrUndefined(reads.checks);
+3929:    return { readable: false, nodeClosed, checks };
+3940:    checks,
+4077:  const held = workOpenUnder(signals) ? { openUnder: true } : {};
+4080:    return { ended: "failed", ...held };
+4082:    return { ended: "looped", ...held };
+4084:    return { ended: "stopped", ...held };
+4086:    return { ended: "spent", ...held };
+4088:    return { ended: "chain-over", ...next ? { next } : {}, ...held };
+4089:  if (next && signals.heldForChecks === true && !signals.merged)
+4090:    return { ended: "awaiting-checks", next, ...stillComing ? { continues: true } : {} };
+4096:  if (!signals.merged && (signals.checksUnread === true || signals.checksNotLanded === true))
+4097:    return { ended: "awaiting-checks", ...continues };
+4119:function checksStanding(standing, isPullRequest) {
+4129:  return checksOf(merge.signals);
+4132:  return signals.requiredChecks.map((context) => standingFor(signals.checks, context));
+4137:function checksOf(signals) {
+4145:function standingFor(checks, context) {
+4146:  return checks.find((check) => check.name === context) ?? { name: context, standing: "absent" };
+4151:  const checks = checksStanding(standing, word.isPullRequest);
+4162:      heldForChecks: word.heldForChecks ?? (word.selfCall === true && checks === "waiting"),
+4164:      checksNotLanded: checks === "waiting",
+4165:      checksUnread: checks === "unread",
+4168:    heldByOpenWork: workOpenUnder(openUnder)
+4496:      contexts: rules.filter((rule) => rule.type === "required_status_checks").flatMap((rule) => rule.parameters?.required_status_checks ?? []).map((check) => check.context),
+4531:  if (state.checksScope === "passing" && standing.checks !== undefined && standing.checks.length > 0) {
+4532:    if (standing.checks.every((verdict) => verdict.standing === "passing")) {
+4535:        why: "the head's required checks have concluded passing, so the verdict that wrote them owns the hand-off"
+4641:function ciRunJudged(ci) {
+4642:  const conclusion = (ci.conclusion ?? "").trim().toLowerCase();
+4643:  return ci.status === COMPLETED && (conclusionPassed(conclusion) || conclusion === "failure" || conclusion === "timed_out");
+---HEAD---
+323:` + `> ${names} ${one ? "was" : "were"} written as ${one ? "a mention" : "mentions"} ` + `and had the notification removed: this run could not confirm ${one ? "that account" : "those accounts"} ` + `as a participant in this repository or this thread. Nobody was notified. If the mention was meant, mention them yourself.`;
+785:  "pr checks",
+1145:var ENDED_TAG = makeCompoundTag("ended", String.raw`(stopped|limit|done|handoff|waiting|refused) answers=(\d+) run=(\d+)(?: to=(agent|person|subtree))?(?: when=checks@([0-9a-f]{7,64}))?`, (match) => {
+1152:  const checksSha = match[5];
+1158:    ...checksSha === undefined ? {} : { checksSha }
+1160:}, ({ verb, answers, run, to, checksSha }) => `${verb} answers=${answers} run=${run}${to === undefined ? "" : ` to=${to}`}${checksSha === undefined ? "" : ` when=checks@${checksSha}`}`, ({ verb }) => `atomaton:ended=${verb}`);
+1681:  const review = hold?.head !== undefined && hold.next !== undefined ? { verb: "waiting", answers: 0, to: "agent", checksSha: hold.head } : undefined;
+1693:        ...ended.checksSha === undefined ? {} : { checksSha: ended.checksSha }
+2550:  where: "checks.jobs",
+2566:var NO_CHECKS = "This check verified nothing: `checks.jobs` in .github/atomaton/config.yaml is empty, " + "so a pull request satisfying it has not been tested. Add the commands that check this project, " + "or point `checks.your_workflow` at a workflow of your own.";
+2873:    checks: {
+2987:      checks: jobKeys(CHECKS),
+3017:  const checks = resolveChecks(config.checks, declaration.entryKeys.checks);
+3018:  problems.push(...checks.problems);
+3022:  for (const job of checks.jobs) {
+3025:        problems.push(`\`checks.jobs\` entry '${job.name}' names extra '${name}', which \`environment.extras\` does not declare.`);
+3059:      ["checks", DEFAULT_CI_WORKFLOW],
+3169:  const section = kind === "ci" ? loadConfig().checks : loadConfig().deploy;
+3180:function validationHoldStale(heldAtMs, nowMs) {
+3181:  return nowMs - heldAtMs >= VALIDATION_HOLD_STALE_MINUTES * 60000;
+3221:    when: ended?.checksSha === undefined ? { kind: "none" } : { kind: "checks", sha: ended.checksSha },
+3408:  return isResultComment(body) || ENDED_TAG.readProse(body)?.checksSha !== undefined;
+3504:      return `the same calls, starting with ${call}, came round in a circle ${count}`;
+3640:var NO_CALLEES = { humans: [], participants: [], notify: "" };
+3649:      participants: logins(parsed.participants),
+3806:    case "awaiting-checks":
+3807:      return ending.next !== undefined && headSha !== undefined ? { to: "agent", checksSha: headSha } : { to: "subtree" };
+3825:    case "awaiting-checks":
+3863:  if (signals.ending.ended === "awaiting-checks")
+3931:  const checks = readOrUndefined(reads.checks);
+3933:    return { readable: false, nodeClosed, checks };
+3944:    checks,
+4081:  const held = workOpenUnder(signals) ? { openUnder: true } : {};
+4084:    return { ended: "failed", ...held };
+4086:    return { ended: "looped", ...held };
+4088:    return { ended: "stopped", ...held };
+4090:    return { ended: "spent", ...held };
+4092:    return { ended: "chain-over", ...next ? { next } : {}, ...held };
+4093:  if (next && signals.heldForChecks === true && !signals.merged)
+4094:    return { ended: "awaiting-checks", next, ...stillComing ? { continues: true } : {} };
+4100:  if (!signals.merged && (signals.checksUnread === true || signals.checksNotLanded === true))
+4101:    return { ended: "awaiting-checks", ...continues };
+4123:function checksStanding(standing, isPullRequest) {
+4133:  return checksOf(merge.signals);
+4136:  return signals.requiredChecks.map((context) => standingFor(signals.checks, context));
+4141:function checksOf(signals) {
+4149:function standingFor(checks, context) {
+4150:  return checks.find((check) => check.name === context) ?? { name: context, standing: "absent" };
+4155:  const checks = checksStanding(standing, word.isPullRequest);
+4166:      heldForChecks: word.heldForChecks ?? (word.selfCall === true && checks === "waiting"),
+4168:      checksNotLanded: checks === "waiting",
+4169:      checksUnread: checks === "unread",
+4172:    heldByOpenWork: workOpenUnder(openUnder)
+4500:      contexts: rules.filter((rule) => rule.type === "required_status_checks").flatMap((rule) => rule.parameters?.required_status_checks ?? []).map((check) => check.context),
+4535:  if (state.checksScope === "passing" && standing.checks !== undefined && standing.checks.length > 0) {
+4536:    if (standing.checks.every((verdict) => verdict.standing === "passing")) {
+4539:        why: "the head's required checks have concluded passing, so the verdict that wrote them owns the hand-off"
+4645:function ciRunJudged(ci) {
+4646:  const conclusion = (ci.conclusion ?? "").trim().toLowerCase();
+4647:  return ci.status === COMPLETED && (conclusionPassed(conclusion) || conclusion === "failure" || conclusion === "timed_out");
+---
+870d809 Merge pull request #125 from yuma-seno/atomaton/update-v0.45.55
+9be7522 Take Atomaton v0.45.56 onto this tree

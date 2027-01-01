@@ -1,0 +1,21 @@
+CONFIG_SCHEMA children
+CONFIG_SCHEMA const agents = isRecord5(config.agents) ? config.agents 
+CONFIG_SCHEMA const chain = isRecord5(config.chain) ? config.chain 
+CONFIG_SCHEMA const config = isRecord5(read.config) ? read.config 
+CONFIG_SCHEMA const environment = isRecord5(config.environment) ? config.environment 
+CONFIG_SCHEMA const merge = isRecord5(config.merge) ? config.merge 
+CONFIG_SCHEMA const name = code === 0 ? stdout.trim() 
+CONFIG_SCHEMA const tools = isRecord5(config.tools) ? config.tools 
+CONFIG_SCHEMA return /^ref
+CONFIG_SCHEMA return isLocalBranch(name) ? name 
+CONFIG_SCHEMA return quoted.length === 2 ? quoted.join(" or ") 
+CONFIG_SCHEMA return root ? `${root}/${relative}` 
+CONFIG_SCHEMA return { env
+CONFIG_SCHEMA return { known
+DRAFT_FILE_SCHEMA path
+DRAFT_FILE_SCHEMA target
+FETCH_ATTACHMENT_SCHEMA dir
+FETCH_ATTACHMENT_SCHEMA filename
+FETCH_ATTACHMENT_SCHEMA url
+PUBLISH_DRAFT_SCHEMA files
+PUBLISH_DRAFT_SCHEMA message

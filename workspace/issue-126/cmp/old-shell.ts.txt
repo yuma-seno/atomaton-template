@@ -1,0 +1,6 @@
+SHELL_EXECUTE_SCHEMA command
+SHELL_EXECUTE_SCHEMA environment_variables
+SHELL_EXECUTE_SCHEMA execution_mode
+SHELL_EXECUTE_SCHEMA input_data
+SHELL_EXECUTE_SCHEMA timeout_seconds
+SHELL_EXECUTE_SCHEMA working_directory

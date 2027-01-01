@@ -1,0 +1,46 @@
+681:  "pr checks",
+1010:var ENDED_TAG = makeCompoundTag("ended", String.raw`(stopped|limit|done|handoff|waiting|refused) answers=(\d+) run=(\d+)(?: to=(agent|person|subtree))?(?: when=checks@([0-9a-f]{7,64}))?`, (match)
+1017:  const checksSha = match[5];
+1023:    ...checksSha === undefined ? {} : { checksSha }
+1025:}, ({ verb, answers, run, to, checksSha }) => `${verb} answers=${answers} run=${run}${to === undefined ? "" : ` to=${to}`}${checksSha === undefined ? "" : ` when=checks@${checksSha}`}`, ({ verb }
+1081:var HOLD_TAG = makeCompoundTag("hold", String.raw`validation(?: head=(\S+))?(?: ask=(\d+) run=(\d+))?(?: next=([\w.-]+)(?: from=([\w.-]+))?)?`, (match) => {
+1094:}, (hold) => [
+1096:  hold.head !== undefined ? `head=${hold.head}` : "",
+1097:  hold.ask !== undefined && hold.run !== undefined ? `ask=${hold.ask} run=${hold.run}` : "",
+1098:  hold.next !== undefined ? `next=${hold.next}` : "",
+1099:  hold.next !== undefined && hold.from !== undefined ? `from=${hold.from}` : ""
+1100:].filter((part) => part !== "").join(" "), () => "atomaton:hold=validation");
+1329:    promise: "The writing sub-run holds the whole file surface and a shell \u2014 the description its caller " + "chooses it by promises reading, searching and changing files and one command to a
+1337:    promise: "The paid writing sub-run holds the same surface as the free one: the tier is a property of " + "the model, not of the tools, and a task the free tier could not finish is not a small
+1342:    promise: "The read-only sub-run holds the four reading tools and nothing that writes. The mode its " + "tools file passes is the whole of what makes the delegate safe to hand to an agent that
+1347:    promise: "The paid read-only sub-run holds the same four reading tools as the free one, for the same " + "reason: nothing in this tier may write, whoever is paying for the reading."
+1452:  const hold = HOLD_TAG.readProse(body);
+1454:  const review = hold?.head !== undefined && hold.next !== undefined ? { verb: "waiting", answers: 0, to: "agent", checksSha: hold.head } : undefined;
+1455:  const sender = agent ?? hold?.from;
+1456:  const addressee = next ?? hold?.next;
+1466:        ...ended.checksSha === undefined ? {} : { checksSha: ended.checksSha }
+2599:var CHECKS = {
+2600:  where: "checks.jobs",
+2612:function resolveChecks(section, keys, defaultRunner) {
+2614:  return resolveDeclaredJobs(container.jobs, { ...CHECKS, keys, defaultRunner });
+---
+.github/atomaton-runtime/scripts/launch-gate.ts:1017:  const checksSha = match[5];
+.github/atomaton-runtime/scripts/launch-gate.ts:1023:    ...checksSha === undefined ? {} : { checksSha }
+.github/atomaton-runtime/scripts/launch-gate.ts:1025:}, ({ verb, answers, run, to, checksSha }) => `${verb} answers=${answers} run=${run}${to === undefined ? "" : ` to=${to}`}${checksSha === undefined
+.github/atomaton-runtime/scripts/launch-gate.ts:1114:}), (r) => `${r.id} sha=${r.sha} by=${r.by} reds=${r.reds} tasks=${r.tasks.map((t) => `${t.issue}:${t.agent}${t.reopenNote === undefined ? "" : `:$
+.github/atomaton-runtime/scripts/launch-gate.ts:1170:  const read = ghRead("api", `repos/${repo}/git/ref/heads/${branch}`, "--jq", ".object.sha");
+.github/atomaton-runtime/scripts/launch-gate.ts:1454:  const review = hold?.head !== undefined && hold.next !== undefined ? { verb: "waiting", answers: 0, to: "agent", checksSha: hold.head } : undefin
+.github/atomaton-runtime/scripts/launch-gate.ts:1466:        ...ended.checksSha === undefined ? {} : { checksSha: ended.checksSha }
+.github/atomaton-runtime/scripts/launch-gate.ts:3307:    when: ended?.checksSha === undefined ? { kind: "none" } : { kind: "checks", sha: ended.checksSha },
+.github/atomaton-runtime/scripts/launch-gate.ts:3688:  return isResultComment(body) || ENDED_TAG.readProse(body)?.checksSha !== undefined;
+.github/atomaton-runtime/scripts/launch-gate.ts:4245:  if (standing.record.sha !== runSha)
+.github/atomaton-runtime/scripts/launch-gate.ts:4263:  return commitCiStranded(repo, standing.record.sha) ? [] : standing.record.tasks.map((task) => task.issue);
+.github/atomaton-runtime/scripts/launch-gate.ts:5329:      tip: entry.object?.sha ?? ""
+.github/atomaton-runtime/scripts/launch-gate.ts:5357:        head: pr.head?.sha ?? "",
+.github/atomaton-runtime/scripts/launch-gate.ts:5438:    const landed = read.present ? prs.merged.find((pr) => landingAt(pr, read.sha)) : prs.merged[0];
+.github/atomaton-runtime/scripts/launch-gate.ts:5859:    runSha: run.sha,
+.github/atomaton-runtime/scripts/launch-gate.ts:5873:    settle("no-conclusion", record.reds, `CI did not conclude for \`${run.sha.slice(0, 7)}\` (${run.conclusion || "no verdict"}): ${run.url}`);
+.github/atomaton-runtime/scripts/launch-gate.ts:5880:    const text = `CI is red on \`${run.sha.slice(0, 7)}\`, the head of the parent's branch, so no child was launched: ${run.url}
+.github/atomaton-runtime/scripts/launch-gate.ts:5906:    wakeOrRetry(`CI is green on \`${run.sha.slice(0, 7)}\`, but the launch was refused and nothing was started: ${reason}`);
+.github/atomaton-runtime/scripts/launch-gate.ts:5927:    const text = `CI is green on \`${run.sha.slice(0, 7)}\`, but ${reason} Launch the rest with \`launch_sub_agent\`.`;
+.github/atomaton-runtime/scripts/launch-gate.ts:5934:  settle("launched", record.reds, `CI is green on \`${run.sha.slice(0, 7)}\` (${run.url}). Launched: ${list(launched)}; already started: ${list(ski

@@ -1,0 +1,62 @@
+.github/atomaton-runtime/scripts/request-stop.ts:3488:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/decide-reask.ts:3300:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/post-result-comment.ts:3220:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/manage-turn-labels.ts:3278:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/validate-pull-request.ts:892:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/validate-pull-request.ts:1334:  const split = request !== undefined && "onRed" in request;
+.github/atomaton-runtime/scripts/validate-pull-request.ts:1335:  const chosen = split && !conclusionPassed(conclusion) ? request?.onRed : request?.addressee;
+.github/atomaton-runtime/scripts/validate-pull-request.ts:6988:    ...request.onRed === undefined ? {} : { onRed: addresseeOf(resolve(request.onRed)) }
+.github/atomaton-runtime/scripts/validate-pull-request.ts:6993:    return waitingForChecks(readRequest(repo, number), headSha)?.onRed !== undefined;
+.github/atomaton-runtime/scripts/unfreeze-tree.ts:1263:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/close-with-remove-branch.ts:2057:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/merge-queue.ts:3928:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/resume-waiting-issue.ts:3251:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/guard-comment-during-run.ts:1064:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/freeze-tree.ts:1936:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/patrol-turns.ts:4041:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/expire-checks-wait.ts:1174:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/report-pre-claim-failure.ts:3311:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/report-config-findings.ts:3233:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/resume-subtree.ts:1107:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/prune-rescue-branches.ts:1371:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/dispatch-pr-validation.ts:2085:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/dispatch-agent.ts:1031:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/notify-pr-rejected.ts:3179:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/stop-on-pr-close.ts:1851:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/notify-limit-reached.ts:2962:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/report-validation-failure.ts:866:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/report-cancelled-run.ts:3228:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/stop-on-close.ts:2110:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/freeze-guard.ts:1052:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+---
+}
+
+// src/domain/work/start-blocker.ts
+function startBlocker(chain, since) {
+  const read = chain.map((node) => node.read ? node : { number: node.number });
+  const hold = treeHold(read, since);
+  if (hold.kind === "frozen")
+    return { kind: "blocked", node: hold.node, reason: "frozen" };
+  let unreadable;
+  for (const node of chain) {
+    if (node.read && node.state === "closed") {
+      const toOpen = chain.flatMap((other) => other.read && other.state === "closed" ? [other.number] : []).reverse();
+      return { kind: "blocked", node: node.number, reason: "closed", toOpen };
+    }
+    if (node.read && node.state === "merged")
+      return { kind: "blocked", node: node.number, reason: "merged" };
+    if (hold.kind !== "none" && hold.node === node.number)
+      return { kind: "blocked", node: node.number, reason: hold.kind };
+    if (!node.read)
+      unreadable ??= { kind: "unreadable", node: node.number, of: node.of, why: node.why };
+  }
+  return unreadable ?? { kind: "clear" };
+}
+
+// src/domain/work/handover.ts
+function handoverOf(bodies, readers, ask) {
+  if (ask <= 0)
+    return { state: "unclaimed", ask: 0, run: 0 };
+  let settled = { state: "unclaimed", ask, run: 0 };
+  for (const body of bodies) {
+    if (readers.quoted(body))

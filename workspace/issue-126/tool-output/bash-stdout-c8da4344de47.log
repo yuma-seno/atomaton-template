@@ -1,0 +1,99 @@
+diff --git a/.github/atomaton-runtime/scripts/dispatch-agent.ts b/.github/atomaton-runtime/scripts/dispatch-agent.ts
+index 21d9492..1113ff0 100755
+--- a/.github/atomaton-runtime/scripts/dispatch-agent.ts
++++ b/.github/atomaton-runtime/scripts/dispatch-agent.ts
+@@ -829,15 +829,15 @@ function runDispatch(argv) {
+ }
+ function ghRead(...args) {
+   refuseWriteInRead(args);
+-  return retryRead(args, () => gh(...args));
++  return retryRead(`gh ${args.slice(0, 2).join(" ")}`, () => gh(...args), looksTransient);
+ }
+ var READ_RETRY_DELAY_MS = [2000, 6000];
+-function retryRead(argv, attempt) {
++function retryRead(what, attempt, transient) {
+   let result = attempt();
+   for (const delay of READ_RETRY_DELAY_MS) {
+-    if (result.code === 0 || !looksTransient(result))
++    if (result.code === 0 || !transient(result))
+       return result;
+-    console.error(`::warning::gh ${argv.slice(0, 2).join(" ")} failed transiently, retrying: ${result.stderr || result.stdout}`);
++    console.error(`::warning::${what} failed transiently, retrying: ${result.stderr || result.stdout}`);
+     pause(delay);
+     result = attempt();
+   }
+@@ -1028,6 +1028,7 @@ function requestOf(entries) {
+   return {
+     to,
+     ...to === "agent" && addressee !== undefined ? { addressee } : {},
++    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+     when: ended?.checksSha === undefined ? { kind: "none" } : { kind: "checks", sha: ended.checksSha },
+     state,
+     ...command === undefined ? {} : { command: true },
+@@ -1693,6 +1694,7 @@ var DISPATCH_TAG = stringTag("dispatch", AGENT_NAME_PATTERN);
+ var DISPATCHED_BY_TAG = stringTag("dispatched-by", AGENT_NAME_PATTERN);
+ var DISPATCHES_TAG = makeTag("dispatches", String.raw`\d+|self`, (raw) => raw === "self" ? { kind: "self" } : Number(raw) === 0 ? { kind: "body" } : { kind: "comment", id: Number(raw) }, (value) => value.kind === "self" ? "self" : value.kind === "body" ? "0" : String(value.id));
+ var NEXT_TAG = stringTag("next", AGENT_NAME_PATTERN);
++var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+ var AGENT_TAG = stringTag("agent", AGENT_NAME_PATTERN);
+ var EXPIRY_HEAD_TAG = stringTag("expiry-head", "[0-9a-f]{7,40}");
+ var REPORT_HEAD_TAG = stringTag("report-head", "[0-9a-f]{7,40}");
+@@ -2233,6 +2235,7 @@ function requestFieldsOf(body, author = { isHuman: false }, repo = process.env.G
+   const agent = AGENT_TAG.readProse(body);
+   const next = NEXT_TAG.readProse(body);
+   const ended = ENDED_TAG.readProse(body);
++  const nextOnRed = NEXT_ON_RED_TAG.readProse(body);
+   const dispatches = DISPATCHES_TAG.readProse(body);
+   const took = TOOK_TAG.readProse(body);
+   const frozenCommand = FROZEN_COMMAND_TAG.readProse(body);
+@@ -2244,6 +2247,7 @@ function requestFieldsOf(body, author = { isHuman: false }, repo = process.env.G
+   return {
+     ...sender === undefined ? {} : { agent: sender },
+     ...addressee === undefined ? {} : { next: addressee },
++    ...nextOnRed === undefined ? {} : { nextOnRed },
+     ...ended !== undefined ? {
+       ended: {
+         verb: ended.verb,
+---
+1031:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+1032:    when: ended?.checksSha === undefined ? { kind: "none" } : { kind: "checks", sha: ended.checksSha },
+1143:    const checkWait = args.awaitingChecks === true;
+1146:    const grace = checkWait ? args.openUnder > 0 ? VALIDATION_HOLD_STALE_MINUTES : args.awaitingChecksGraceMinutes ?? AWAITING_CHECKS_GRACE_MINUTES : PARK_COLLECTION_MINUTES;
+1642:  const checksSha = match[5];
+1648:    ...checksSha === undefined ? {} : { checksSha }
+1650:}, ({ verb, answers, run, to, checksSha }) => `${verb} answers=${answers} run=${run}${to === undefined ? "" : ` to=${to}`}${checksSha === undefined ? "" : ` when=checks@${checksSha}`}`, ({ verb }
+1726:var LAUNCH_GATE_TAG = makeCompoundTag("launch-gate", String.raw`([A-Za-z0-9]+) sha=([0-9a-f]{7,64}) by=([a-z0-9_-]+) reds=(\d+) tasks=(\d+:[a-z0-9_-]+(?::[A-Za-z0-9_-]+)?(?:,\d+:[a-z0-9_-]+(?::[A
+1728:  sha: m[2],
+1739:}), (r) => `${r.id} sha=${r.sha} by=${r.by} reds=${r.reds} tasks=${r.tasks.map((t) => `${t.issue}:${t.agent}${t.reopenNote === undefined ? "" : `:${Buffer.from(t.reopenNote, "utf8").toString("bas
+2238:  const nextOnRed = NEXT_ON_RED_TAG.readProse(body);
+2244:  const review = hold?.head !== undefined && hold.next !== undefined ? { verb: "waiting", answers: 0, to: "agent", checksSha: hold.head } : undefined;
+2250:    ...nextOnRed === undefined ? {} : { nextOnRed },
+2256:        ...ended.checksSha === undefined ? {} : { checksSha: ended.checksSha }
+2399:function commitCiStranded(repo, sha, nowMs = Date.now()) {
+2400:  const read = ghRead("api", `repos/${repo}/actions/runs?head_sha=${encodeURIComponent(sha)}&per_page=50`);
+3764:      ["checks", DEFAULT_CI_WORKFLOW],
+3882:function awaitingChecksGraceMinutes() {
+4014:  return isResultComment(body) || ENDED_TAG.readProse(body)?.checksSha !== undefined;
+4023:      return { at: entry.at ?? "", answers: ended.answers, awaitingChecks: isCheckWait(entry.body) };
+4028:  const neither = { parked: false, claimed: false, awaitingChecks: false };
+4043:  const awaitingChecks = isCheckWait(park.body);
+4049:      return { parked: false, claimed: true, awaitingChecks };
+4051:  return { parked: true, claimed: false, awaitingChecks };
+4143:    awaitingChecks: lock.park?.awaitingChecks === true,
+4144:    awaitingChecksGraceMinutes: awaitingChecksGraceMinutes(),
+4268:  return commitCiStranded(repo, standing.record.sha) ? [] : standing.record.tasks.map((task) => task.issue);
+5798:function readChecks(repo, sha) {
+5799:  const { code, stdout, stderr } = ghRead("api", `repos/${repo}/commits/${sha}/check-runs?filter=all&per_page=100`);
+5801:    log4(`WARN could not read the check runs on ${sha.slice(0, 7)}: ${stderr || stdout}`);
+5813:    log4(`WARN the check runs on ${sha.slice(0, 7)} were not JSON`);
+5818:  const sha = (pr.headRefOid ?? "").trim();
+5820:  if (!sha || !base)
+5826:  const checks = readChecks(repo, sha);
+6090:function readActiveRuns(repo, sha) {
+6091:  const { code, stdout, stderr } = ghRead("api", `repos/${repo}/actions/runs?head_sha=${sha}`);
+6093:    log5(`WARN could not list the workflow runs for ${sha}: ${stderr || stdout}`);
+6100:    log5(`WARN could not parse the workflow runs for ${sha}`);
+6109:function readCiRunsNamingHead(repo, sha) {
+6113:    log5(`WARN could not list the runs of ${workflow} that name ${sha}: ${stderr || stdout}`);
+
+6543 .github/atomaton-runtime/scripts/dispatch-agent.ts

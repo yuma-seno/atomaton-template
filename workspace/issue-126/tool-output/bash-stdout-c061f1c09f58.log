@@ -1,0 +1,62 @@
+ .github/atomaton-runtime/scripts/dispatch-agent.ts | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+693:  "pr checks",
+1032:    when: ended?.checksSha === undefined ? { kind: "none" } : { kind: "checks", sha: ended.checksSha },
+1074:function validationHoldStale(heldAtMs, nowMs) {
+1075:  return nowMs - heldAtMs >= VALIDATION_HOLD_STALE_MINUTES * 60000;
+1145:      return "hold";
+1149:      return "hold";
+1153:    return parkedClaim === "fresh" ? "hold" : parkedClaim === "unknown" ? "undetermined" : "release";
+1157:      return "hold";
+1159:    return freshness === "fresh" ? "hold" : freshness === "unknown" ? "undetermined" : "release";
+1164:  return freshness === "fresh" ? "hold" : "release";
+1321:    holder: openClaim !== undefined ? "agent" : runComing(events) ? "machine" : "person",
+1392:// src/domain/work/tree-hold.ts
+1411:function holdMarks(comments, reads) {
+1442:  const checks = readOrUndefined(reads.checks);
+1444:    return { readable: false, nodeClosed, checks };
+1455:    checks,
+1467:  const hold = newestHold(shaped.comments, readers);
+1473:    holder: shaped.holder,
+1476:    ...hold !== undefined ? { machineryHold: hold } : {},
+1510:  if (reads.hold === undefined)
+1512:  const { marks, stopId } = holdMarks(comments, reads.hold.reads);
+1513:  const own = { number: reads.hold.number, ...marks };
+1516:  if (treeHold([own, ...reads.hold.above()]).kind === "none")
+1635:var ENDED_TAG = makeCompoundTag("ended", String.raw`(stopped|limit|done|handoff|waiting|refused) answers=(\d+) run=(\d+)(?: to=(agent|person|subtree))?(?: when=checks@([0-9a-f]{7,64}))?`, (match) => {
+1642:  const checksSha = match[5];
+1648:    ...checksSha === undefined ? {} : { checksSha }
+1650:}, ({ verb, answers, run, to, checksSha }) => `${verb} answers=${answers} run=${run}${to === undefined ? "" : ` to=${to}`}${checksSha === undefined ? "" : ` when=checks@${checksSha}`}`, ({ verb }) => `atomaton:ended
+1706:var HOLD_TAG = makeCompoundTag("hold", String.raw`validation(?: head=(\S+))?(?: ask=(\d+) run=(\d+))?(?: next=([\w.-]+)(?: from=([\w.-]+))?)?`, (match) => {
+1719:}, (hold) => [
+1721:  hold.head !== undefined ? `head=${hold.head}` : "",
+1722:  hold.ask !== undefined && hold.run !== undefined ? `ask=${hold.ask} run=${hold.run}` : "",
+1723:  hold.next !== undefined ? `next=${hold.next}` : "",
+1724:  hold.next !== undefined && hold.from !== undefined ? `from=${hold.from}` : ""
+1725:].filter((part) => part !== "").join(" "), () => "atomaton:hold=validation");
+2001:// src/adapters/github/hold-reads.ts
+2002:var holdReads = {
+2130:    promise: "The writing sub-run holds the whole file surface and a shell \u2014 the description its caller " + "chooses it by promises reading, searching and changing files and one command to answer a " + "questio
+2138:    promise: "The paid writing sub-run holds the same surface as the free one: the tier is a property of " + "the model, not of the tools, and a task the free tier could not finish is not a smaller task."
+2143:    promise: "The read-only sub-run holds the four reading tools and nothing that writes. The mode its " + "tools file passes is the whole of what makes the delegate safe to hand to an agent that " + "must not chang
+2148:    promise: "The paid read-only sub-run holds the same four reading tools as the free one, for the same " + "reason: nothing in this tier may write, whoever is paying for the reading."
+2242:  const hold = HOLD_TAG.readProse(body);
+2244:  const review = hold?.head !== undefined && hold.next !== undefined ? { verb: "waiting", answers: 0, to: "agent", checksSha: hold.head } : undefined;
+2245:  const sender = agent ?? hold?.from;
+2246:  const addressee = next ?? hold?.next;
+2256:        ...ended.checksSha === undefined ? {} : { checksSha: ended.checksSha }
+3259:  where: "checks.jobs",
+3275:var NO_CHECKS = "This check verified nothing: `checks.jobs` in .github/atomaton/config.yaml is empty, " + "so a pull request satisfying it has not been tested. Add the commands that check this project, " + "or point
+3370:  const conditionKeys = keys?.when ?? CONDITION_KEYS;
+3393:    if (!isRecord3(entry.when)) {
+3397:    const declared = entry.when;
+3404:      filesAdded: readPatterns(declared.files_added, `${where}.when.files_added`, problems),
+3405:      filesRemoved: readPatterns(declared.files_removed, `${where}.when.files_removed`, problems),
+3406:      filesModified: readPatterns(declared.files_modified, `${where}.when.files_modified`, problems),
+3407:      filesChanged: readPatterns(declared.files_changed, `${where}.when.files_changed`, problems),
+3408:      labels: readLabels(declared.labels, `${where}.when.labels`, problems),
+3409:      titleMatches: readTitleMatches(declared.title_matches, `${where}.when.title_matches`, problems)
+3578:    checks: {
+3692:      checks: jobKeys(CHECKS),
+3722:  const checks = resolveChecks(config.checks, declaration.entryKeys.checks);
+3723:  problems.push(...checks.problems);

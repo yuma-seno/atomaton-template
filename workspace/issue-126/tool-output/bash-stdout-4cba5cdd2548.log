@@ -1,0 +1,47 @@
+./.github/atomaton-runtime/tools/mcp/github.ts
+---
+50:var DISPATCH_RE = new RegExp(`^<!--\\s*atomaton:dispatch\\s*=\\s*(${AGENT_NAME_PATTERN})\\s*-->`);
+89:  const dispatchMatch = DISPATCH_RE.exec(line);
+90:  if (dispatchMatch)
+91:    return { ...NOTHING, agent: dispatchMatch[1] };
+861:var REST_DISPATCH = /(?:^|\/)actions\/workflows\/[^/]+\/dispatches(?:[?#]|$)/;
+868:  throw new Error(`${shape} would start a workflow run behind dispatchWorkflow's back. Dispatch through ` + "`dispatchWorkflow` (adapters/github/gh.ts). Its callers are the stand-ins in " + "`adapters/actions/dispatch-targets.ts`, `disp
+1152:  const checksSha = match[5];
+1158:    ...checksSha === undefined ? {} : { checksSha }
+1160:}, ({ verb, answers, run, to, checksSha }) => `${verb} answers=${answers} run=${run}${to === undefined ? "" : ` to=${to}`}${checksSha === undefined ? "" : ` when=checks@${checksSha}`}`, ({ verb }) => `atomaton:ended=${verb}`);
+1203:var DISPATCH_TAG = stringTag("dispatch", AGENT_NAME_PATTERN);
+1204:var DISPATCHED_BY_TAG = stringTag("dispatched-by", AGENT_NAME_PATTERN);
+1205:var DISPATCHES_TAG = makeTag("dispatches", String.raw`\d+|self`, (raw) => raw === "self" ? { kind: "self" } : Number(raw) === 0 ? { kind: "body" } : { kind: "comment", id: Number(raw) }, (value) => value.kind === "self" ? "self" : valu
+1257:var PATROL_TAG = stringTag("patrol", "redispatched|escalated");
+1676:  const dispatches = DISPATCHES_TAG.readProse(body);
+1681:  const review = hold?.head !== undefined && hold.next !== undefined ? { verb: "waiting", answers: 0, to: "agent", checksSha: hold.head } : undefined;
+1693:        ...ended.checksSha === undefined ? {} : { checksSha: ended.checksSha }
+1696:    ...DISPATCH_TAG.readProse(body) === undefined ? {} : { dispatches: true },
+1697:    ...dispatches?.kind === "comment" ? { dispatchedFor: dispatches.id } : {},
+1741:function dispatchableWorkflow(name) {
+1744:    throw new Error("a workflow can only be dispatched by a name, and this one is empty");
+1748:var DEFAULT_CI_WORKFLOW = dispatchableWorkflow("atomaton-check.yml");
+1749:var DEFAULT_CD_WORKFLOW = dispatchableWorkflow("atomaton-deploy.yml");
+1750:var RUNNER_WORKFLOW = dispatchableWorkflow("atomaton-runner.yml");
+1751:var PR_VALIDATION_WORKFLOW = dispatchableWorkflow("atomaton-validate-pr.yml");
+1752:var ISSUE_CLOSED_WORKFLOW = dispatchableWorkflow("atomaton-sub-issue-closed.yml");
+1753:var MERGE_QUEUE_WORKFLOW = dispatchableWorkflow("atomaton-merge-queue.yml");
+1754:var UPDATE_WORKFLOW = dispatchableWorkflow("atomaton-update.yml");
+3012:    problems.push(`\`${section}\` sets ${named} and \`your_workflow\`. They are alternatives: \`your_workflow\` ` + `dispatches a workflow of your own and nothing reads ${named}. Remove whichever you did not mean.`);
+3172:    return dispatchableWorkflow(named);
+3213:    const next = to === "subtree" && later.dispatches ? "handed-over" : stateAfter(later, entry.id, ended?.answers ?? 0);
+3221:    when: ended?.checksSha === undefined ? { kind: "none" } : { kind: "checks", sha: ended.checksSha },
+3240:  if (entry.dispatchedFor === ask || entry.tookAsk === ask)
+3351:  dispatches: (body) => DISPATCHES_TAG.readProse(body),
+3408:  return isResultComment(body) || ENDED_TAG.readProse(body)?.checksSha !== undefined;
+3807:      return ending.next !== undefined && headSha !== undefined ? { to: "agent", checksSha: headSha } : { to: "subtree" };
+4093:  if (next && signals.heldForChecks === true && !signals.merged)
+4100:  if (!signals.merged && (signals.checksUnread === true || signals.checksNotLanded === true))
+4111:function dispatchComing(standing) {
+4153:  const dispatch = dispatchComing(standing);
+4157:    chainContinues: dispatch !== "gone",
+4162:      chainContinues: dispatch === "coming",
+4163:      chainContinuesUnread: dispatch === "unknown",
+4166:      heldForChecks: word.heldForChecks ?? (word.selfCall === true && checks === "waiting"),
+4168:      checksNotLanded: checks === "waiting",
+4275:    selfCall: word.directive !== undefined && addresseeName(word.directive) === word.agent,

@@ -1,0 +1,118 @@
+BASE_FILE_EDIT_SCHEMA content
+BASE_FILE_EDIT_SCHEMA new
+BASE_FILE_EDIT_SCHEMA old
+BASE_FILE_EDIT_SCHEMA path
+COMMIT_AND_PUSH_SCHEMA message
+COMMIT_AND_PUSH_SCHEMA resolved_paths
+CONFIG_SCHEMA answeredAsk
+CONFIG_SCHEMA children
+CONFIG_SCHEMA claim
+CONFIG_SCHEMA const agents = isRecord5(config.agents) ? config.agents 
+CONFIG_SCHEMA const asOf = data.fullReadAt ? `data last written ${data.generatedAt}, everything last read ${data.fullReadAt} (an item may be as old as that)` 
+CONFIG_SCHEMA const chain = isRecord5(config.chain) ? config.chain 
+CONFIG_SCHEMA const config = isRecord5(read.config) ? read.config 
+CONFIG_SCHEMA const d = ghGraphqlRead("query($owner
+CONFIG_SCHEMA const entries = comments.filter((comment) => String(comment.id) !== marker).map((comment) => ({ id
+CONFIG_SCHEMA const environment = isRecord5(config.environment) ? config.environment 
+CONFIG_SCHEMA const fetched = gitRun("fetch", "--depth=1", "origin", `+refs/heads/${DASHBOARD_BRANCH}
+CONFIG_SCHEMA const hold = treeHold(chain.map((node) => node.read ? node 
+CONFIG_SCHEMA const lock = park === undefined ? {} 
+CONFIG_SCHEMA const merge = isRecord5(config.merge) ? config.merge 
+CONFIG_SCHEMA const neither = { parked
+CONFIG_SCHEMA const openUnder = lock.park !== undefined ? openUnderOf(repo, number) 
+CONFIG_SCHEMA const park = shaped.events[shaped.events.length - 1] === "waiting" ? newestWaiting(entries) 
+CONFIG_SCHEMA const peerIds = peersWith === undefined ? [] 
+CONFIG_SCHEMA const probe = probeId === undefined ? undefined 
+CONFIG_SCHEMA const query = `query($owner
+CONFIG_SCHEMA const section = kind === "ci" ? loadConfig().checks 
+CONFIG_SCHEMA const self = node.isPr ? [...byNumber.values()].find((issue) => issue.prs.some((pr) => pr.number === node.number)) 
+CONFIG_SCHEMA const shown = gitRun("show", `${tracking}
+CONFIG_SCHEMA const standing = readThreadStanding({ readers, thread
+CONFIG_SCHEMA const tools = isRecord5(config.tools) ? config.tools 
+CONFIG_SCHEMA dispatches
+CONFIG_SCHEMA ended
+CONFIG_SCHEMA ending
+CONFIG_SCHEMA endingAgent
+CONFIG_SCHEMA for (const entry of path.split("
+CONFIG_SCHEMA handover
+CONFIG_SCHEMA isDispatchMarker
+CONFIG_SCHEMA isMachineryHold
+CONFIG_SCHEMA lines.push(...self.children.length ? self.children.flatMap((i) => rows("child", i)) 
+CONFIG_SCHEMA machineryHold
+CONFIG_SCHEMA now
+CONFIG_SCHEMA quoted
+CONFIG_SCHEMA request
+CONFIG_SCHEMA requestedAgent
+CONFIG_SCHEMA return Number.isInteger(parsed) && parsed > 0 ? parsed 
+CONFIG_SCHEMA return hold.kind === "frozen" ? `#${hold.node} is frozen` 
+CONFIG_SCHEMA return holdMarks(standing.comments.map((comment) => ({ ...comment, createdAt
+CONFIG_SCHEMA return isMergePolicy(policy) ? policy 
+CONFIG_SCHEMA return listComments(repo, number).filter((comment) => String(comment.id) !== excluded).map((comment) => ({ id
+CONFIG_SCHEMA return path.split("
+CONFIG_SCHEMA return quoted.length === 2 ? quoted.join(" or ") 
+CONFIG_SCHEMA return raw === "issue" || raw === "pr" ? raw 
+CONFIG_SCHEMA return stdout ? JSON.parse(stdout) 
+CONFIG_SCHEMA return typeof data === "string" ? data 
+CONFIG_SCHEMA return verdict === "release" ? { hold
+CONFIG_SCHEMA return { ...lock, claim
+CONFIG_SCHEMA return { body
+CONFIG_SCHEMA return { hold, released, comments
+CONFIG_SCHEMA return { known
+CONFIG_SCHEMA return { parked
+CONFIG_SCHEMA return { senior
+CONFIG_SCHEMA supersededAsk
+CONFIG_SCHEMA wrappedUp
+CREATE_PR_SCHEMA body
+CREATE_PR_SCHEMA on_red
+CREATE_PR_SCHEMA reviewer
+CREATE_PR_SCHEMA title
+GET_BRANCH_SCHEMA branch
+GET_CHECK_RUNS_SCHEMA ref
+GET_JOB_LOG_SCHEMA end_line
+GET_JOB_LOG_SCHEMA job_id
+GET_WORKFLOW_RUN_SCHEMA from
+GET_WORKFLOW_RUN_SCHEMA run_id
+HAND_OFF_AFTER_CI_SCHEMA on_green
+HAND_OFF_AFTER_CI_SCHEMA on_red
+HAND_OFF_AFTER_CI_SCHEMA report
+ISSUE_ARGS_SCHEMA body
+ISSUE_ARGS_SCHEMA labels
+ISSUE_ARGS_SCHEMA title
+ISSUE_COMMENTS_SCHEMA [ISSUE_NUMBER_ARG]
+ISSUE_COMMENTS_SCHEMA body_offset
+ISSUE_COMMENTS_SCHEMA from
+ISSUE_COMMENTS_SCHEMA to
+ISSUE_CONTEXT_NUMBER_ARG_SCHEMA [ISSUE_NUMBER_ARG]
+LIST_ISSUES_SCHEMA labels
+LIST_ISSUES_SCHEMA limit
+LIST_ISSUES_SCHEMA state
+LIST_PRS_SCHEMA limit
+LIST_PRS_SCHEMA state
+LIST_WORKFLOW_RUNS_SCHEMA branch
+LIST_WORKFLOW_RUNS_SCHEMA limit
+LIST_WORKFLOW_RUNS_SCHEMA status
+LIST_WORKFLOW_RUNS_SCHEMA workflow
+OPEN_BASE_EDIT_PR_SCHEMA body
+OPEN_BASE_EDIT_PR_SCHEMA files
+OPEN_BASE_EDIT_PR_SCHEMA message
+OPEN_BASE_EDIT_PR_SCHEMA reviewer
+OPEN_BASE_EDIT_PR_SCHEMA title
+PR_CONTEXT_NUMBER_ARG_SCHEMA [PR_NUMBER_ARG]
+REQUEST_CLOSE_ISSUE_SCHEMA force
+REQUEST_CLOSE_ISSUE_SCHEMA summary
+RETURN_TO_PARENT_SCHEMA needs
+RETURN_TO_PARENT_SCHEMA summary
+ROOT_ISSUE_ARGS_SCHEMA defect
+ROOT_ISSUE_ARGS_SCHEMA path
+ROOT_ISSUE_ARGS_SCHEMA waiting_issue
+ROOT_ISSUE_ARGS_SCHEMA }).nullable().describe("The key of a defect report
+SEARCH_CODE_SCHEMA query
+SUB_ISSUE_CLOSE_SCHEMA issue
+SUB_ISSUE_CLOSE_SCHEMA reason
+SUB_ISSUE_EDIT_SCHEMA body
+SUB_ISSUE_EDIT_SCHEMA issue
+SYNC_BRANCH_SCHEMA branch
+UPDATE_PR_SCHEMA [PR_NUMBER_ARG]
+UPDATE_PR_SCHEMA body
+WAIT_FOR_ISSUE_SCHEMA issue
+WAIT_FOR_ISSUE_SCHEMA summary

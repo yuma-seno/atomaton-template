@@ -1,0 +1,201 @@
+9be7522 Take Atomaton v0.45.56 onto this tree
+---
+870d809a9a33551cc52119ca8f8516b9ffc3f3e7
+---
+-  return retryRead(args, () => gh(...args));
++  return retryRead(`gh ${args.slice(0, 2).join(" ")}`, () => gh(...args), looksTransient);
+-function retryRead(argv, attempt) {
++function retryRead(what, attempt, transient) {
+-    if (result.code === 0 || !looksTransient(result))
++    if (result.code === 0 || !transient(result))
+-    console.error(`::warning::gh ${argv.slice(0, 2).join(" ")} failed transiently, retrying: ${result.stderr || result.stdout}`);
++    console.error(`::warning::${what} failed transiently, retrying: ${result.stderr || result.stdout}`);
++function gitRemoteRead(command, ...args) {
++  return retryRead(`git ${command}`, () => gitRun(command, ...args), (result) => looksTransient(result) || /(could not resolve host|failed to connect|couldn't connect|connection (refused|timed out)|returned error: (429|
++}
++    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
++var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
++  const nextOnRed = NEXT_ON_RED_TAG.readProse(body);
++    ...nextOnRed === undefined ? {} : { nextOnRed },
+-  const { code, stdout, stderr } = gitRun("ls-remote", "--heads", "origin", `refs/heads/${branch}`);
++  const { code, stdout, stderr } = gitRemoteRead("ls-remote", "--heads", "origin", `refs/heads/${branch}`);
+-  reviewer: stringType().describe("The pull request's next holder, as one value -- required, because there is no way to open a " + "pull request without saying who takes it next. Pass an existing agent's name (for examp
++  reviewer: stringType().describe("The pull request's next holder, as one value -- required, because there is no way to open a " + "pull request without saying who takes it next. Pass an existing agent's name (for examp
++  on_red: stringType().optional().describe("The agent dispatched when CI does not pass, required when `reviewer` names an agent and refused when " + 'it is "". Name `reviewer`\'s own value when the red is intended (test
++});
++var HAND_OFF_AFTER_CI_SCHEMA = objectType({
++  on_green: stringType().describe("The agent dispatched when CI passes: an existing agent's name."),
++  on_red: stringType().describe("The agent dispatched when CI does not pass: an existing agent's name."),
++  report: stringType().describe("Your closing report. Posted as the run's comment, which ends the session.")
+-function findReusableCiRun(runs, workflow, headSha) {
++function findReusableCiRun(runs, workflow, headSha, adoptFailure = false) {
+-  const run = newest(onThisCommit.filter((candidate) => reusableVerdict(candidate) && startedAt(candidate) > failedAt)) ?? newest(onThisCommit.filter(waitable));
++  const run = newest(onThisCommit.filter((candidate) => reusableVerdict(candidate) && startedAt(candidate) > failedAt)) ?? newest(onThisCommit.filter(waitable)) ?? (adoptFailure ? newest(onThisCommit.filter((candidate) 
++var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+-  return retryRead(args, () => gh(...args));
++  return retryRead(`gh ${args.slice(0, 2).join(" ")}`, () => gh(...args), looksTransient);
+-function retryRead(argv, attempt) {
++function retryRead(what, attempt, transient) {
+-    if (result.code === 0 || !looksTransient(result))
++    if (result.code === 0 || !transient(result))
+-    console.error(`::warning::gh ${argv.slice(0, 2).join(" ")} failed transiently, retrying: ${result.stderr || result.stdout}`);
++    console.error(`::warning::${what} failed transiently, retrying: ${result.stderr || result.stdout}`);
++function gitRemoteRead(command, ...args) {
++  return retryRead(`git ${command}`, () => gitRun(command, ...args), (result) => looksTransient(result) || /(could not resolve host|failed to connect|couldn't connect|connection (refused|timed out)|returned error: (429|
++}
+-  const { code, stdout, stderr } = gitRun("ls-remote", "--heads", "origin", `refs/heads/${branch}`);
++  const { code, stdout, stderr } = gitRemoteRead("ls-remote", "--heads", "origin", `refs/heads/${branch}`);
+-  const symref = gitRun("ls-remote", "--symref", "origin", "HEAD");
++  const symref = gitRemoteRead("ls-remote", "--symref", "origin", "HEAD");
++    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
++  const nextOnRed = NEXT_ON_RED_TAG.readProse(body);
++    ...nextOnRed === undefined ? {} : { nextOnRed },
++var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
++var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
++var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+-  return retryRead(args, () => gh(...args));
++  return retryRead(`gh ${args.slice(0, 2).join(" ")}`, () => gh(...args), looksTransient);
+-function retryRead(argv, attempt) {
++function retryRead(what, attempt, transient) {
+-    if (result.code === 0 || !looksTransient(result))
++    if (result.code === 0 || !transient(result))
+-    console.error(`::warning::gh ${argv.slice(0, 2).join(" ")} failed transiently, retrying: ${result.stderr || result.stdout}`);
++    console.error(`::warning::${what} failed transiently, retrying: ${result.stderr || result.stdout}`);
++  const nextOnRed = NEXT_ON_RED_TAG.readProse(body);
++    ...nextOnRed === undefined ? {} : { nextOnRed },
++var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+-  return retryRead(args, () => gh(...args));
++  return retryRead(`gh ${args.slice(0, 2).join(" ")}`, () => gh(...args), looksTransient);
+-function retryRead(argv, attempt) {
++function retryRead(what, attempt, transient) {
+-    if (result.code === 0 || !looksTransient(result))
++    if (result.code === 0 || !transient(result))
+-    console.error(`::warning::gh ${argv.slice(0, 2).join(" ")} failed transiently, retrying: ${result.stderr || result.stdout}`);
++    console.error(`::warning::${what} failed transiently, retrying: ${result.stderr || result.stdout}`);
++function gitRemoteRead(command, ...args) {
++  return retryRead(`git ${command}`, () => gitRun(command, ...args), (result) => looksTransient(result) || /(could not resolve host|failed to connect|couldn't connect|connection (refused|timed out)|returned error: (429|
++}
++    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
++  const nextOnRed = NEXT_ON_RED_TAG.readProse(body);
++    ...nextOnRed === undefined ? {} : { nextOnRed },
+-  reviewer: stringType().describe("The pull request's next holder, as one value -- required, because there is no way to open a " + "pull request without saying who takes it next. Pass an existing agent's name (for examp
++  reviewer: stringType().describe("The pull request's next holder, as one value -- required, because there is no way to open a " + "pull request without saying who takes it next. Pass an existing agent's name (for examp
++  on_red: stringType().optional().describe("The agent dispatched when CI does not pass, required when `reviewer` names an agent and refused when " + 'it is "". Name `reviewer`\'s own value when the red is intended (test
++});
++var HAND_OFF_AFTER_CI_SCHEMA = objectType({
++  on_green: stringType().describe("The agent dispatched when CI passes: an existing agent's name."),
++  on_red: stringType().describe("The agent dispatched when CI does not pass: an existing agent's name."),
++  report: stringType().describe("Your closing report. Posted as the run's comment, which ends the session.")
+-  const { code, stdout, stderr } = gitRun("ls-remote", "--heads", "origin", `refs/heads/${branch}`);
++  const { code, stdout, stderr } = gitRemoteRead("ls-remote", "--heads", "origin", `refs/heads/${branch}`);
+-  const symref = gitRun("ls-remote", "--symref", "origin", "HEAD");
++  const symref = gitRemoteRead("ls-remote", "--symref", "origin", "HEAD");
++// src/entrypoints/machinery/lib/agent-env.ts
++import { readFileSync as readFileSync8 } from "fs";
++function changedSoFar(opsLogPath) {
++  if (!opsLogPath)
++    return false;
++  let content;
++  try {
++    content = readFileSync8(opsLogPath, "utf8");
++  } catch {
++    return false;
++  }
++  return content.split(`
++`).some((line) => /"op":"(commit_and_push|create_pr|merge_pr)"/.test(line) || /"op":"merge_base_into_branch".*"status":"merged"/.test(line));
++}
++
++function agentArgument(name, value) {
++  const resolution = agentResolver()(value);
++  const refusal = unresolvedAddresseeRefusal(resolution);
++  const written = writtenName(resolution);
++  if (refusal || written === "") {
++    mcpFail(`${refusal ?? `\`${name}\` must name an existing agent.`} Pass an existing agent's name as \`${name}\`.`);
++  }
++  return written;
++}
++  const redGiven = (a.on_red ?? "").trim();
++  if (reviewer === "" && redGiven !== "") {
++    mcpFail(`\`on_red\` names an agent to start after CI, and \`reviewer: ""\` hands the pull request to a person. Drop one of them.`);
++  }
++  const onRed = reviewer === "" ? "" : agentArgument("on_red", redGiven);
+-    const next = reviewer ? `Running CI; \`${reviewer}\` follows if it passes.` : "Running CI.";
++    const next = reviewer ? `Running CI; \`${reviewer}\` follows if it passes, \`${onRed}\` if it does not.` : "Running CI.";
++      NEXT_ON_RED_TAG.write(onRed),
++// src/entrypoints/tools/mcp/lib/github/hand-off.ts
++function handOffAfterCi(a) {
++  const number = nodeNumber();
++  if (!isPrRun() || number === undefined) {
++    mcpFail("hand_off_after_ci works on a pull request run. To open a pull request, call create_pr with `reviewer` and `on_red`.");
++  }
++  const onGreen = agentArgument("on_green", a.on_green);
++  const onRed = agentArgument("on_red", a.on_red);
++  const report = withoutTags(a.report).trim();
++  if (!report)
++    mcpFail("`report` must be a non-empty string.");
++  const worktree = gitRun("status", "--porcelain");
++  if (worktree.code)
++    mcpFail(worktree.stderr || worktree.stdout);
++  if (worktree.stdout.trim())
++    mcpFail("The worktree has uncommitted changes, which CI would not judge. Call commit_and_push first.");
++  const local = gitRun("rev-parse", "HEAD");
++  if (local.code)
++    mcpFail(`Cannot resolve local HEAD: ${local.stderr || local.stdout}`);
++  const head = local.stdout.trim();
++  const pull = readPullRequestOrThrow(REPO, number, ["headRefOid", "state"]);
++  if (pull.state !== "OPEN")
++    mcpFail(`Pull request #${number} is not open, so there is nothing to hand on.`);
++  if (pull.headRefOid !== head) {
++    mcpFail(`Local HEAD ${head.slice(0, 7)} is not the head of #${number} (${pull.headRefOid.slice(0, 7)}). ` + "Call sync_branch and inspect its status; if it reports 'ahead', call commit_and_push first.");
++  }
++  const agent = (process.env.AGENT ?? "").trim();
++  const { answers = 0, run = 0 } = endingIdentity();
++  const body = withLLMContext("include", [
++    ...agent === "" ? [] : [AGENT_TAG.write(agent)],
++    CHANGED_TAG.write(changedSoFar(OPS_LOG_PATH) ? "yes" : "no"),
++    ENDED_TAG.write({ verb: "waiting", answers, run, to: "agent", checksSha: head }),
++    NEXT_TAG.write(onGreen),
++    NEXT_ON_RED_TAG.write(onRed),
++    report,
++    "",
++    `Atomaton: waiting for CI on ${head.slice(0, 7)}. \`${onGreen}\` follows if it passes, \`${onRed}\` if it does not.`
++  ].join(`
++`));
++  const posted = postTurnCommentDetailed({ number: String(number), repo: REPO, body, sessionEnds: true });
++  if (!posted.ok)
++    mcpFail(`The comment could not be posted, so nothing waits on CI: ${posted.error}. Call this again.`);
++  logOp("hand_off_after_ci", { number, onGreen, onRed });
++  return {
++    text: `#${number} waits for CI on ${head.slice(0, 7)}: this session ends here.`,
++    meta: { session_ends: true }
++  };
++}
++
+-import { readFileSync as readFileSync8 } from "fs";
++import { readFileSync as readFileSync9 } from "fs";
+-    const text = readFileSync8(join4(dir.stdout.trim(), "MERGE_MSG"), "utf8");
++    const text = readFileSync9(join4(dir.stdout.trim(), "MERGE_MSG"), "utf8");
+-    const bytes = readFileSync8(path);
++    const bytes = readFileSync9(path);
+-    description: "Create a pull request from the checked-out Atomaton branch and return its number, URL and base. The base is resolved from the tree and is not yours to choose: a sub-issue's pull request targets its par
++    description: "Create a pull request from the checked-out Atomaton branch and return its number, URL and base. The base is resolved from the tree and is not yours to choose: a sub-issue's pull request targets its par
++  defineMcpTool({
++    name: "hand_off_after_ci",
++    description: "End this pull request run by handing the pull request on once CI has judged its head: `on_green` is dispatched when CI passes and `on_red` when it does not. Call commit_and_push first: local HEAD must 
++    schema: HAND_OFF_AFTER_CI_SCHEMA,
++    handler: handOffAfterCi
++  }),
++var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+-  return retryRead(args, () => gh(...args));
++  return retryRead(`gh ${args.slice(0, 2).join(" ")}`, () => gh(...args), looksTransient);
+-function retryRead(argv, attempt) {
++function retryRead(what, attempt, transient) {
+-    if (result.code === 0 || !looksTransient(result))
++    if (result.code === 0 || !transient(result))
+-    console.error(`::warning::gh ${argv.slice(0, 2).join(" ")} failed transiently, retrying: ${result.stderr || result.stdout}`);
++    console.error(`::warning::${what} failed transiently, retrying: ${result.stderr || result.stdout}`);
++  const nextOnRed = NEXT_ON_RED_TAG.readProse(body);
++    ...nextOnRed === undefined ? {} : { nextOnRed },
++    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
++var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
++var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);

@@ -1,0 +1,141 @@
+.github/atomaton-runtime/scripts/resolve-entry-agent.ts:244:var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+.github/atomaton-runtime/scripts/dispatch-deploy-entry.ts:1072:var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+.github/atomaton-runtime/scripts/dispatch-deploy-entry.ts:1142:  const nextOnRed = NEXT_ON_RED_TAG.readProse(body);
+.github/atomaton-runtime/scripts/request-stop.ts:1134:var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+.github/atomaton-runtime/scripts/request-stop.ts:1445:  const nextOnRed = NEXT_ON_RED_TAG.readProse(body);
+.github/atomaton-runtime/scripts/request-stop.ts:3488:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/patrol-runner-health.ts:847:var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+.github/atomaton-runtime/scripts/parse-comment-command.ts:241:var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+.github/atomaton-runtime/scripts/post-notice-comment.ts:742:var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+.github/atomaton-runtime/scripts/decide-reask.ts:1432:var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+.github/atomaton-runtime/scripts/decide-reask.ts:1934:  const nextOnRed = NEXT_ON_RED_TAG.readProse(body);
+.github/atomaton-runtime/scripts/decide-reask.ts:3300:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/save-agent-session.ts:856:var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+.github/atomaton-runtime/scripts/post-result-comment.ts:1207:var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+.github/atomaton-runtime/scripts/post-result-comment.ts:1675:  const nextOnRed = NEXT_ON_RED_TAG.readProse(body);
+.github/atomaton-runtime/scripts/post-result-comment.ts:3220:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/manage-turn-labels.ts:2654:var TAG_PREFIX = `atomaton:`, EVERY_TAG_PATTERN, STOP_TAG, PERSON_ASKED_TAG, STOP_FROM_TAG, STOP_BY_MERGE_TAG, FREEZE_TAG, UNFREEZE_TAG, FREEZE_STOP_TAG, FROZEN_COMMAND_TAG, AUTO_MERGE_TAG, ENDED_TAG,
+.github/atomaton-runtime/scripts/manage-turn-labels.ts:2735:  NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+.github/atomaton-runtime/scripts/manage-turn-labels.ts:2799:  const nextOnRed = NEXT_ON_RED_TAG.readProse(body);
+.github/atomaton-runtime/scripts/manage-turn-labels.ts:3278:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/validate-pull-request.ts:892:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/validate-pull-request.ts:1334:  const split = request !== undefined && "onRed" in request;
+.github/atomaton-runtime/scripts/validate-pull-request.ts:1335:  const chosen = split && !conclusionPassed(conclusion) ? request?.onRed : request?.addressee;
+.github/atomaton-runtime/scripts/validate-pull-request.ts:1579:var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+.github/atomaton-runtime/scripts/validate-pull-request.ts:2192:  const nextOnRed = NEXT_ON_RED_TAG.readProse(body);
+.github/atomaton-runtime/scripts/validate-pull-request.ts:6988:    ...request.onRed === undefined ? {} : { onRed: addresseeOf(resolve(request.onRed)) }
+.github/atomaton-runtime/scripts/validate-pull-request.ts:6993:    return waitingForChecks(readRequest(repo, number), headSha)?.onRed !== undefined;
+.github/atomaton-runtime/scripts/unfreeze-tree.ts:1113:var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+.github/atomaton-runtime/scripts/unfreeze-tree.ts:1263:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/unfreeze-tree.ts:2239:  const nextOnRed = NEXT_ON_RED_TAG.readProse(body);
+.github/atomaton-runtime/scripts/unfreeze-tree.ts:6432:async function handOffAfterMerge(request) {
+.github/atomaton-runtime/scripts/unfreeze-tree.ts:6698:    await handOffAfterMerge({ repo, number: node.number, ending: {}, onClosed: (issue) => resumeWaiters(repo, issue) });
+.github/atomaton-runtime/scripts/write-issue-tree-dashboard.ts:879:var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+.github/atomaton-runtime/scripts/resolve-resume-agent.ts:876:var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+.github/atomaton-runtime/scripts/resolve-resume-agent.ts:1157:  const nextOnRed = NEXT_ON_RED_TAG.readProse(body);
+.github/atomaton-runtime/scripts/check-sub-issue-closure.ts:855:var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+.github/atomaton-runtime/scripts/close-with-remove-branch.ts:927:var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+.github/atomaton-runtime/scripts/close-with-remove-branch.ts:1657:  const nextOnRed = NEXT_ON_RED_TAG.readProse(body);
+.github/atomaton-runtime/scripts/close-with-remove-branch.ts:2057:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/merge-queue.ts:1694:var TAG_PREFIX = `atomaton:`, EVERY_TAG_PATTERN, STOP_TAG, PERSON_ASKED_TAG, STOP_FROM_TAG, STOP_BY_MERGE_TAG, FREEZE_TAG, UNFREEZE_TAG, FREEZE_STOP_TAG, FROZEN_COMMAND_TAG, AUTO_MERGE_TAG, ENDED_TAG, TOOK_T
+.github/atomaton-runtime/scripts/merge-queue.ts:1775:  NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+.github/atomaton-runtime/scripts/merge-queue.ts:1839:  const nextOnRed = NEXT_ON_RED_TAG.readProse(body);
+.github/atomaton-runtime/scripts/merge-queue.ts:3928:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/merge-queue.ts:7778:async function handOffAfterMerge(request) {
+.github/atomaton-runtime/scripts/merge-queue.ts:8411:      await handOffAfterMerge({ repo, number, ending: endingIdentity(), onClosed: (issue) => resumeWaiters(repo, issue) });
+.github/atomaton-runtime/scripts/resolve-notify.ts:878:var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+.github/atomaton-runtime/scripts/resume-waiting-issue.ts:1520:var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+.github/atomaton-runtime/scripts/resume-waiting-issue.ts:1611:  const nextOnRed = NEXT_ON_RED_TAG.readProse(body);
+.github/atomaton-runtime/scripts/resume-waiting-issue.ts:3251:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/guard-comment-during-run.ts:919:var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+.github/atomaton-runtime/scripts/guard-comment-during-run.ts:1064:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/guard-comment-during-run.ts:1915:  const nextOnRed = NEXT_ON_RED_TAG.readProse(body);
+.github/atomaton-runtime/scripts/freeze-tree.ts:1086:var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+.github/atomaton-runtime/scripts/freeze-tree.ts:1176:  const nextOnRed = NEXT_ON_RED_TAG.readProse(body);
+.github/atomaton-runtime/scripts/freeze-tree.ts:1936:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/patrol-turns.ts:1129:var TAG_PREFIX = `atomaton:`, EVERY_TAG_PATTERN, STOP_TAG, PERSON_ASKED_TAG, STOP_FROM_TAG, STOP_BY_MERGE_TAG, FREEZE_TAG, UNFREEZE_TAG, FREEZE_STOP_TAG, FROZEN_COMMAND_TAG, AUTO_MERGE_TAG, ENDED_TAG, TOOK_
+.github/atomaton-runtime/scripts/patrol-turns.ts:1210:  NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+.github/atomaton-runtime/scripts/patrol-turns.ts:2113:  const nextOnRed = NEXT_ON_RED_TAG.readProse(body);
+.github/atomaton-runtime/scripts/patrol-turns.ts:4041:    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+.github/atomaton-runtime/scripts/patrol-turns.ts:8502:async function handOffAfterMerge(request) {
+---
+68:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+124:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+180:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+210:--- a/.github/atomaton-runtime/scripts/check-sub-issue-closure.ts
+211:+++ b/.github/atomaton-runtime/scripts/check-sub-issue-closure.ts
+236:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+242:--- a/.github/atomaton-runtime/scripts/checkout-issue-branch.ts
+243:+++ b/.github/atomaton-runtime/scripts/checkout-issue-branch.ts
+304:--- a/.github/atomaton-runtime/scripts/checkout-pr-branch.ts
+305:+++ b/.github/atomaton-runtime/scripts/checkout-pr-branch.ts
+377:-    console.log(`::warning::could not fetch ${branch} from origin; this run stays on the detached checkout`);
+384:-    console.log(`::warning::could not check out ${branch}; this run stays on the detached checkout`);
+386:+    recordSetupFailure(`could not check out ${branch}: ${labelled.stderr || labelled.stdout}`);
+419:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+475:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+505:--- a/.github/atomaton-runtime/scripts/decide-reask.ts
+506:+++ b/.github/atomaton-runtime/scripts/decide-reask.ts
+531:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+561:--- a/.github/atomaton-runtime/scripts/decide-turn-ending.ts
+562:+++ b/.github/atomaton-runtime/scripts/decide-turn-ending.ts
+567:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+651:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+673:--- a/.github/atomaton-runtime/scripts/dispatch-ci.ts
+674:+++ b/.github/atomaton-runtime/scripts/dispatch-ci.ts
+699:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+747:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+795:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+851:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+899:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+965:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+1059:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+1081:--- a/.github/atomaton-runtime/scripts/expire-checks-wait.ts
+1082:+++ b/.github/atomaton-runtime/scripts/expire-checks-wait.ts
+1107:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+1163:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+1219:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+1275:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+1331:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+1363:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+1419:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+1477:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+1516:+  const run = newest(onThisCommit.filter((candidate) => reusableVerdict(candidate) && startedAt(candidate) > failedAt)) ?? newest(onThisCommit.filter(waitable)) ?? (adoptFailure ? newest(onThisCommit.filter((candidate) => ciRunJudged(candidate))) : undef
+1566:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+1597:+  const red = NEXT_ON_RED_TAG.readProse(body);
+1598:+  const ranRed = red !== undefined && red === (newer === undefined ? from : newer.from);
+1599:+  const to = ranRed ? red : green;
+1630:-var TAG_PREFIX = `atomaton:`, EVERY_TAG_PATTERN, STOP_TAG, PERSON_ASKED_TAG, STOP_FROM_TAG, STOP_BY_MERGE_TAG, FREEZE_TAG, UNFREEZE_TAG, FREEZE_STOP_TAG, FROZEN_COMMAND_TAG, AUTO_MERGE_TAG, ENDED_TAG, TOOK_TAG, LEFT_FOR_PATROL_TAG, QUEUE_TAG, HANDOVER_TA
+1631:+var TAG_PREFIX = `atomaton:`, EVERY_TAG_PATTERN, STOP_TAG, PERSON_ASKED_TAG, STOP_FROM_TAG, STOP_BY_MERGE_TAG, FREEZE_TAG, UNFREEZE_TAG, FREEZE_STOP_TAG, FROZEN_COMMAND_TAG, AUTO_MERGE_TAG, ENDED_TAG, TOOK_TAG, LEFT_FOR_PATROL_TAG, QUEUE_TAG, HANDOVER_TA
+1639:+  NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+1694:-var TAG_PREFIX = `atomaton:`, EVERY_TAG_PATTERN, STOP_TAG, PERSON_ASKED_TAG, STOP_FROM_TAG, STOP_BY_MERGE_TAG, FREEZE_TAG, UNFREEZE_TAG, FREEZE_STOP_TAG, FROZEN_COMMAND_TAG, AUTO_MERGE_TAG, ENDED_TAG, TOOK_TAG, LEFT_FOR_PATROL_TAG, QUEUE_TAG, HANDOVER_TA
+1695:+var TAG_PREFIX = `atomaton:`, EVERY_TAG_PATTERN, STOP_TAG, PERSON_ASKED_TAG, STOP_FROM_TAG, STOP_BY_MERGE_TAG, FREEZE_TAG, UNFREEZE_TAG, FREEZE_STOP_TAG, FROZEN_COMMAND_TAG, AUTO_MERGE_TAG, ENDED_TAG, TOOK_TAG, LEFT_FOR_PATROL_TAG, QUEUE_TAG, HANDOVER_TA
+1703:+  NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+1759:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+1824:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+1882:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+1947:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+1979:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+2011:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+2052:-var TAG_PREFIX = `atomaton:`, EVERY_TAG_PATTERN, STOP_TAG, PERSON_ASKED_TAG, STOP_FROM_TAG, STOP_BY_MERGE_TAG, FREEZE_TAG, UNFREEZE_TAG, FREEZE_STOP_TAG, FROZEN_COMMAND_TAG, AUTO_MERGE_TAG, ENDED_TAG, TOOK_TAG, LEFT_FOR_PATROL_TAG, QUEUE_TAG, HANDOVER_TA
+2053:+var TAG_PREFIX = `atomaton:`, EVERY_TAG_PATTERN, STOP_TAG, PERSON_ASKED_TAG, STOP_FROM_TAG, STOP_BY_MERGE_TAG, FREEZE_TAG, UNFREEZE_TAG, FREEZE_STOP_TAG, FROZEN_COMMAND_TAG, AUTO_MERGE_TAG, ENDED_TAG, TOOK_TAG, LEFT_FOR_PATROL_TAG, QUEUE_TAG, HANDOVER_TA
+2061:+  NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+2109:+  const run = newest(onThisCommit.filter((candidate) => reusableVerdict(candidate) && startedAt(candidate) > failedAt)) ?? newest(onThisCommit.filter(waitable)) ?? (adoptFailure ? newest(onThisCommit.filter((candidate) => ciRunJudged(candidate))) : undef
+2145:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+2177:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+2209:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+2265:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+2321:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+2377:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+2399:--- a/.github/atomaton-runtime/scripts/reconcile-run-ending.ts
+2400:+++ b/.github/atomaton-runtime/scripts/reconcile-run-ending.ts
+2424:-var TAG_PREFIX = `atomaton:`, EVERY_TAG_PATTERN, STOP_TAG, PERSON_ASKED_TAG, STOP_FROM_TAG, STOP_BY_MERGE_TAG, FREEZE_TAG, UNFREEZE_TAG, FREEZE_STOP_TAG, FROZEN_COMMAND_TAG, AUTO_MERGE_TAG, ENDED_TAG, TOOK_TAG, LEFT_FOR_PATROL_TAG, QUEUE_TAG, HANDOVER_TA
+2425:+var TAG_PREFIX = `atomaton:`, EVERY_TAG_PATTERN, STOP_TAG, PERSON_ASKED_TAG, STOP_FROM_TAG, STOP_BY_MERGE_TAG, FREEZE_TAG, UNFREEZE_TAG, FREEZE_STOP_TAG, FROZEN_COMMAND_TAG, AUTO_MERGE_TAG, ENDED_TAG, TOOK_TAG, LEFT_FOR_PATROL_TAG, QUEUE_TAG, HANDOVER_TA
+2433:+  NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+2513:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+2534:+  NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+2609:+var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+2664:-var TAG_PREFIX = `atomaton:`, EVERY_TAG_PATTERN, STOP_TAG, PERSON_ASKED_TAG, STOP_FROM_TAG, STOP_BY_MERGE_TAG, FREEZE_TAG, UNFREEZE_TAG, FREEZE_STOP_TAG, FROZEN_COMMAND_TAG, AUTO_MERGE_TAG, ENDED_TAG, TOOK_TAG, LEFT_FOR_PATROL_TAG, QUEUE_TAG, HANDOVER_TA
+2665:+var TAG_PREFIX = `atomaton:`, EVERY_TAG_PATTERN, STOP_TAG, PERSON_ASKED_TAG, STOP_FROM_TAG, STOP_BY_MERGE_TAG, FREEZE_TAG, UNFREEZE_TAG, FREEZE_STOP_TAG, FROZEN_COMMAND_TAG, AUTO_MERGE_TAG, ENDED_TAG, TOOK_TAG, LEFT_FOR_PATROL_TAG, QUEUE_TAG, HANDOVER_TA
+2673:+  NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+2717:-  const body = handoverRecordBody(decision.record, handoverFailureNotice(agent, values["run-url"] ?? "", notify, parkedParentOf(repo, number)).join(`

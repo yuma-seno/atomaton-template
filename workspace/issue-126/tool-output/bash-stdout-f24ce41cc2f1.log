@@ -1,0 +1,137 @@
+diff --git a/.github/atomaton-runtime/scripts/post-result-comment.ts b/.github/atomaton-runtime/scripts/post-result-comment.ts
+index e933174..a440089 100755
+--- a/.github/atomaton-runtime/scripts/post-result-comment.ts
++++ b/.github/atomaton-runtime/scripts/post-result-comment.ts
+@@ -915,15 +915,15 @@ function runPaginated(args, env) {
+ }
+ function ghRead(...args) {
+   refuseWriteInRead(args);
+-  return retryRead(args, () => gh(...args));
++  return retryRead(`gh ${args.slice(0, 2).join(" ")}`, () => gh(...args), looksTransient);
+ }
+ var READ_RETRY_DELAY_MS = [2000, 6000];
+-function retryRead(argv, attempt) {
++function retryRead(what, attempt, transient) {
+   let result = attempt();
+   for (const delay of READ_RETRY_DELAY_MS) {
+-    if (result.code === 0 || !looksTransient(result))
++    if (result.code === 0 || !transient(result))
+       return result;
+-    console.error(`::warning::gh ${argv.slice(0, 2).join(" ")} failed transiently, retrying: ${result.stderr || result.stdout}`);
++    console.error(`::warning::${what} failed transiently, retrying: ${result.stderr || result.stdout}`);
+     pause(delay);
+     result = attempt();
+   }
+@@ -1204,6 +1204,7 @@ var DISPATCH_TAG = stringTag("dispatch", AGENT_NAME_PATTERN);
+ var DISPATCHED_BY_TAG = stringTag("dispatched-by", AGENT_NAME_PATTERN);
+ var DISPATCHES_TAG = makeTag("dispatches", String.raw`\d+|self`, (raw) => raw === "self" ? { kind: "self" } : Number(raw) === 0 ? { kind: "body" } : { kind: "comment", id: Number(raw) }, (value) => value.kind === "self" ? "self" : value.kind === "body" ? "0" : String(value.id));
+ var NEXT_TAG = stringTag("next", AGENT_NAME_PATTERN);
++var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+ var AGENT_TAG = stringTag("agent", AGENT_NAME_PATTERN);
+ var EXPIRY_HEAD_TAG = stringTag("expiry-head", "[0-9a-f]{7,40}");
+ var REPORT_HEAD_TAG = stringTag("report-head", "[0-9a-f]{7,40}");
+@@ -1671,6 +1672,7 @@ function requestFieldsOf(body, author = { isHuman: false }, repo = process.env.G
+   const agent = AGENT_TAG.readProse(body);
+   const next = NEXT_TAG.readProse(body);
+   const ended = ENDED_TAG.readProse(body);
++  const nextOnRed = NEXT_ON_RED_TAG.readProse(body);
+   const dispatches = DISPATCHES_TAG.readProse(body);
+   const took = TOOK_TAG.readProse(body);
+   const frozenCommand = FROZEN_COMMAND_TAG.readProse(body);
+@@ -1682,6 +1684,7 @@ function requestFieldsOf(body, author = { isHuman: false }, repo = process.env.G
+   return {
+     ...sender === undefined ? {} : { agent: sender },
+     ...addressee === undefined ? {} : { next: addressee },
++    ...nextOnRed === undefined ? {} : { nextOnRed },
+     ...ended !== undefined ? {
+       ended: {
+         verb: ended.verb,
+@@ -3214,6 +3217,7 @@ function requestOf(entries) {
+   return {
+     to,
+     ...to === "agent" && addressee !== undefined ? { addressee } : {},
++    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+     when: ended?.checksSha === undefined ? { kind: "none" } : { kind: "checks", sha: ended.checksSha },
+     state,
+     ...command === undefined ? {} : { command: true },
+---
+.github/atomaton-runtime/scripts/resolve-entry-agent.ts:189:  const checksSha = match[5];
+.github/atomaton-runtime/scripts/resolve-entry-agent.ts:195:    ...checksSha === undefined ? {} : { checksSha }
+.github/atomaton-runtime/scripts/resolve-entry-agent.ts:197:}, ({ verb, answers, run, to, checksSha }) => `${verb} answers=${answers} run=${run}${to === undefined ? "" : ` to=${to}`}${checksSha === undefined ? "" : ` when=checks@${checksSha}`}`, ({ verb }) => `atomaton:ended=${verb}`);
+.github/atomaton-runtime/scripts/dispatch-deploy-entry.ts:1017:  const checksSha = match[5];
+.github/atomaton-runtime/scripts/dispatch-deploy-entry.ts:1023:    ...checksSha === undefined ? {} : { checksSha }
+.github/atomaton-runtime/scripts/dispatch-deploy-entry.ts:1025:}, ({ verb, answers, run, to, checksSha }) => `${verb} answers=${answers} run=${run}${to === undefined ? "" : ` to=${to}`}${checksSha === undefined ? "" : ` when=checks@${checksSha}`}`, ({ verb }) => `atomaton:ended=${verb}`);
+.github/atomaton-runtime/scripts/dispatch-deploy-entry.ts:1148:  const review = hold?.head !== undefined && hold.next !== undefined ? { verb: "waiting", answers: 0, to: "agent", checksSha: hold.head } : undefined;
+.github/atomaton-runtime/scripts/dispatch-deploy-entry.ts:1160:        ...ended.checksSha === undefined ? {} : { checksSha: ended.checksSha }
+.github/atomaton-runtime/scripts/dispatch-deploy-entry.ts:2175:      ["checks", DEFAULT_CI_WORKFLOW],
+.github/atomaton-runtime/scripts/request-stop.ts:1079:  const checksSha = match[5];
+.github/atomaton-runtime/scripts/request-stop.ts:1085:    ...checksSha === undefined ? {} : { checksSha }
+.github/atomaton-runtime/scripts/request-stop.ts:1087:}, ({ verb, answers, run, to, checksSha }) => `${verb} answers=${answers} run=${run}${to === undefined ? "" : ` to=${to}`}${checksSha === undefined ? "" : ` when=checks@${checksSha}`}`, ({ verb }) => `atomaton:ended=${verb}`);
+.github/atomaton-runtime/scripts/request-stop.ts:1451:  const review = hold?.head !== undefined && hold.next !== undefined ? { verb: "waiting", answers: 0, to: "agent", checksSha: hold.head } : undefined;
+.github/atomaton-runtime/scripts/request-stop.ts:1463:        ...ended.checksSha === undefined ? {} : { checksSha: ended.checksSha }
+.github/atomaton-runtime/scripts/request-stop.ts:1888:function heldFromAutoWake(repo, number, list = listComments) {
+.github/atomaton-runtime/scripts/request-stop.ts:3230:      ["checks", DEFAULT_CI_WORKFLOW],
+.github/atomaton-runtime/scripts/request-stop.ts:3369:function validationHoldStale(heldAtMs, nowMs) {
+.github/atomaton-runtime/scripts/request-stop.ts:3370:  return nowMs - heldAtMs >= VALIDATION_HOLD_STALE_MINUTES * 60000;
+.github/atomaton-runtime/scripts/request-stop.ts:3489:    when: ended?.checksSha === undefined ? { kind: "none" } : { kind: "checks", sha: ended.checksSha },
+.github/atomaton-runtime/scripts/request-stop.ts:3870:  return isResultComment(body) || ENDED_TAG.readProse(body)?.checksSha !== undefined;
+.github/atomaton-runtime/scripts/request-stop.ts:4948:function heldLaunchTasks(repo, parent) {
+.github/atomaton-runtime/scripts/request-stop.ts:5017:        for (const task of heldLaunchTasks(repo, node.number))
+.github/atomaton-runtime/scripts/request-stop.ts:6075:    return `This issue was waiting for ${list(completed)}, which has been closed as completed. ` + "Check that the change it made is in place, then continue the work that was held.";
+.github/atomaton-runtime/scripts/request-stop.ts:6077:  return `This issue was waiting for ${list([...dropped, ...completed])}. ` + `Closed as \`not planned\` or \`duplicate\`, not completed: ${list(dropped)}. ` + (completed.length === 0 ? "" : `Closed as completed: ${list(completed)}. `) + "Do not assume that what was not completed is in place: read why it was closed, then either continue the held " + "work without it or change the plan. Where that choice is a person's, ask them.";
+.github/atomaton-runtime/scripts/request-stop.ts:6089:  if (heldFromAutoWake(repo, waiting)) {
+.github/atomaton-runtime/scripts/request-stop.ts:6661:      return heldByOpenWork(standing) ?? { write: true, phase: "with-person", why: "the caller is handing the turn to a person" };
+.github/atomaton-runtime/scripts/request-stop.ts:6718:function heldByOpenWork(standing) {
+.github/atomaton-runtime/scripts/request-stop.ts:6739:  const held = heldByOpenWork(standing);
+.github/atomaton-runtime/scripts/request-stop.ts:6740:  if (held !== undefined)
+.github/atomaton-runtime/scripts/request-stop.ts:6741:    return held;
+.github/atomaton-runtime/scripts/patrol-runner-health.ts:792:  const checksSha = match[5];
+.github/atomaton-runtime/scripts/patrol-runner-health.ts:798:    ...checksSha === undefined ? {} : { checksSha }
+.github/atomaton-runtime/scripts/patrol-runner-health.ts:800:}, ({ verb, answers, run, to, checksSha }) => `${verb} answers=${answers} run=${run}${to === undefined ? "" : ` to=${to}`}${checksSha === undefined ? "" : ` when=checks@${checksSha}`}`, ({ verb }) => `atomaton:ended=${verb}`);
+.github/atomaton-runtime/scripts/parse-comment-command.ts:186:  const checksSha = match[5];
+.github/atomaton-runtime/scripts/parse-comment-command.ts:192:    ...checksSha === undefined ? {} : { checksSha }
+.github/atomaton-runtime/scripts/parse-comment-command.ts:194:}, ({ verb, answers, run, to, checksSha }) => `${verb} answers=${answers} run=${run}${to === undefined ? "" : ` to=${to}`}${checksSha === undefined ? "" : ` when=checks@${checksSha}`}`, ({ verb }) => `atomaton:ended=${verb}`);
+.github/atomaton-runtime/scripts/post-notice-comment.ts:687:  const checksSha = match[5];
+.github/atomaton-runtime/scripts/post-notice-comment.ts:693:    ...checksSha === undefined ? {} : { checksSha }
+.github/atomaton-runtime/scripts/post-notice-comment.ts:695:}, ({ verb, answers, run, to, checksSha }) => `${verb} answers=${answers} run=${run}${to === undefined ? "" : ` to=${to}`}${checksSha === undefined ? "" : ` when=checks@${checksSha}`}`, ({ verb }) => `atomaton:ended=${verb}`);
+.github/atomaton-runtime/scripts/decide-reask.ts:1377:  const checksSha = match[5];
+.github/atomaton-runtime/scripts/decide-reask.ts:1383:    ...checksSha === undefined ? {} : { checksSha }
+.github/atomaton-runtime/scripts/decide-reask.ts:1385:}, ({ verb, answers, run, to, checksSha }) => `${verb} answers=${answers} run=${run}${to === undefined ? "" : ` to=${to}`}${checksSha === undefined ? "" : ` when=checks@${checksSha}`}`, ({ verb }) => `atomaton:ended=${verb}`);
+.github/atomaton-runtime/scripts/decide-reask.ts:1940:  const review = hold?.head !== undefined && hold.next !== undefined ? { verb: "waiting", answers: 0, to: "agent", checksSha: hold.head } : undefined;
+.github/atomaton-runtime/scripts/decide-reask.ts:1952:        ...ended.checksSha === undefined ? {} : { checksSha: ended.checksSha }
+.github/atomaton-runtime/scripts/decide-reask.ts:3143:      ["checks", DEFAULT_CI_WORKFLOW],
+.github/atomaton-runtime/scripts/decide-reask.ts:3260:function validationHoldStale(heldAtMs, nowMs) {
+.github/atomaton-runtime/scripts/decide-reask.ts:3261:  return nowMs - heldAtMs >= VALIDATION_HOLD_STALE_MINUTES * 60000;
+.github/atomaton-runtime/scripts/decide-reask.ts:3301:    when: ended?.checksSha === undefined ? { kind: "none" } : { kind: "checks", sha: ended.checksSha },
+.github/atomaton-runtime/scripts/save-agent-session.ts:801:  const checksSha = match[5];
+.github/atomaton-runtime/scripts/save-agent-session.ts:807:    ...checksSha === undefined ? {} : { checksSha }
+.github/atomaton-runtime/scripts/save-agent-session.ts:809:}, ({ verb, answers, run, to, checksSha }) => `${verb} answers=${answers} run=${run}${to === undefined ? "" : ` to=${to}`}${checksSha === undefined ? "" : ` when=checks@${checksSha}`}`, ({ verb }) => `atomaton:ended=${verb}`);
+.github/atomaton-runtime/scripts/post-result-comment.ts:1152:  const checksSha = match[5];
+.github/atomaton-runtime/scripts/post-result-comment.ts:1158:    ...checksSha === undefined ? {} : { checksSha }
+.github/atomaton-runtime/scripts/post-result-comment.ts:1160:}, ({ verb, answers, run, to, checksSha }) => `${verb} answers=${answers} run=${run}${to === undefined ? "" : ` to=${to}`}${checksSha === undefined ? "" : ` when=checks@${checksSha}`}`, ({ verb }) => `atomaton:ended=${verb}`);
+.github/atomaton-runtime/scripts/post-result-comment.ts:1681:  const review = hold?.head !== undefined && hold.next !== undefined ? { verb: "waiting", answers: 0, to: "agent", checksSha: hold.head } : undefined;
+.github/atomaton-runtime/scripts/post-result-comment.ts:1693:        ...ended.checksSha === undefined ? {} : { checksSha: ended.checksSha }
+.github/atomaton-runtime/scripts/post-result-comment.ts:3059:      ["checks", DEFAULT_CI_WORKFLOW],
+.github/atomaton-runtime/scripts/post-result-comment.ts:3180:function validationHoldStale(heldAtMs, nowMs) {
+.github/atomaton-runtime/scripts/post-result-comment.ts:3181:  return nowMs - heldAtMs >= VALIDATION_HOLD_STALE_MINUTES * 60000;
+.github/atomaton-runtime/scripts/post-result-comment.ts:3221:    when: ended?.checksSha === undefined ? { kind: "none" } : { kind: "checks", sha: ended.checksSha },
+.github/atomaton-runtime/scripts/post-result-comment.ts:3408:  return isResultComment(body) || ENDED_TAG.readProse(body)?.checksSha !== undefined;
+.github/atomaton-runtime/scripts/post-result-comment.ts:3807:      return ending.next !== undefined && headSha !== undefined ? { to: "agent", checksSha: headSha } : { to: "subtree" };
+.github/atomaton-runtime/scripts/post-result-comment.ts:4081:  const held = workOpenUnder(signals) ? { openUnder: true } : {};
+.github/atomaton-runtime/scripts/post-result-comment.ts:4084:    return { ended: "failed", ...held };
+.github/atomaton-runtime/scripts/post-result-comment.ts:4086:    return { ended: "looped", ...held };
+.github/atomaton-runtime/scripts/post-result-comment.ts:4088:    return { ended: "stopped", ...held };
+.github/atomaton-runtime/scripts/post-result-comment.ts:4090:    return { ended: "spent", ...held };
+.github/atomaton-runtime/scripts/post-result-comment.ts:4092:    return { ended: "chain-over", ...next ? { next } : {}, ...held };
+.github/atomaton-runtime/scripts/post-result-comment.ts:4093:  if (next && signals.heldForChecks === true && !signals.merged)
+.github/atomaton-runtime/scripts/post-result-comment.ts:4166:      heldForChecks: word.heldForChecks ?? (word.selfCall === true && checks === "waiting"),
+.github/atomaton-runtime/scripts/post-result-comment.ts:4172:    heldByOpenWork: workOpenUnder(openUnder)
+.github/atomaton-runtime/scripts/validate-deliverable.ts:1042:      ["checks", DEFAULT_CI_WORKFLOW],
+.github/atomaton-runtime/scripts/manage-turn-labels.ts:1849:      ["checks", DEFAULT_CI_WORKFLOW],
+.github/atomaton-runtime/scripts/manage-turn-labels.ts:2680:    const checksSha = match[5];
+.github/atomaton-runtime/scripts/manage-turn-labels.ts:2686:      ...checksSha === undefined ? {} : { checksSha }
+.github/atomaton-runtime/scripts/manage-turn-labels.ts:2688:  }, ({ verb, answers, run, to, checksSha }) => `${verb} answers=${answers} run=${run}${to === undefined ? "" : ` to=${to}`}${checksSha === undefined ? "" : ` when=checks@${checksSha}`}`, ({ verb }) => `atomaton:ended=${verb}`);
+.github/atomaton-runtime/scripts/manage-turn-labels.ts:2805:  const review = hold?.head !== undefined && hold.next !== undefined ? { verb: "waiting", answers: 0, to: "agent", checksSha: hold.head } : undefined;
+.github/atomaton-runtime/scripts/manage-turn-labels.ts:2817:        ...ended.checksSha === undefined ? {} : { checksSha: ended.checksSha }
+.github/atomaton-runtime/scripts/manage-turn-labels.ts:3234:function validationHoldStale(heldAtMs, nowMs) {
+.github/atomaton-runtime/scripts/manage-turn-labels.ts:3235:  return nowMs - heldAtMs >= VALIDATION_HOLD_STALE_MINUTES * 60000;

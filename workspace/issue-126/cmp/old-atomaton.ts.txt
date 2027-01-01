@@ -1,0 +1,219 @@
+BASE_FILE_EDIT_SCHEMA content
+BASE_FILE_EDIT_SCHEMA new
+BASE_FILE_EDIT_SCHEMA old
+BASE_FILE_EDIT_SCHEMA path
+COMMIT_AND_PUSH_SCHEMA message
+COMMIT_AND_PUSH_SCHEMA resolved_paths
+CONFIG_SCHEMA answeredAsk
+CONFIG_SCHEMA askedByPerson
+CONFIG_SCHEMA by
+CONFIG_SCHEMA children
+CONFIG_SCHEMA claim
+CONFIG_SCHEMA const above = d.type === "issue" ? target 
+CONFIG_SCHEMA const agents = isRecord5(config.agents) ? config.agents 
+CONFIG_SCHEMA const aliases = numbers.map((n) => `n${n}
+CONFIG_SCHEMA const anchor = { source
+CONFIG_SCHEMA const asked = ask > 0 ? handoverOf(args.bodies, readers, ask) 
+CONFIG_SCHEMA const body = settlement?.write === true ? handoverRecordBody(settlement.record, notice) 
+CONFIG_SCHEMA const branch = start.kind === "branch" ? start.name 
+CONFIG_SCHEMA const busy = under.kind === "busy" ? under.numbers 
+CONFIG_SCHEMA const candidates = currentChildren === undefined ? [] 
+CONFIG_SCHEMA const chain = isRecord5(config.chain) ? config.chain 
+CONFIG_SCHEMA const closed = marked && closeIssue(repo, issue, { reason
+CONFIG_SCHEMA const conclusion = typeof body.conclusion === "string" ? body.conclusion.trim() 
+CONFIG_SCHEMA const config = isRecord5(read.config) ? read.config 
+CONFIG_SCHEMA const createdAt = typeof body.created_at === "string" ? body.created_at.trim() 
+CONFIG_SCHEMA const disposition = opts.closing.kind === "replaced" ? "left" 
+CONFIG_SCHEMA const entries = comments.filter((comment) => String(comment.id) !== marker).map((comment) => ({ id
+CONFIG_SCHEMA const entry = { ts
+CONFIG_SCHEMA const environment = isRecord5(config.environment) ? config.environment 
+CONFIG_SCHEMA const hold = treeHold(chain.map((node) => node.read ? node 
+CONFIG_SCHEMA const kept = truncated ? original.slice(0, MAX_PRESERVED_CHARS) 
+CONFIG_SCHEMA const kind = isPr ? "pr" 
+CONFIG_SCHEMA const lineEnd = String.raw`(?
+CONFIG_SCHEMA const lock = park === undefined ? {} 
+CONFIG_SCHEMA const match = /^(?
+CONFIG_SCHEMA const merge = isRecord5(config.merge) ? config.merge 
+CONFIG_SCHEMA const neither = { parked
+CONFIG_SCHEMA const openUnder = lock.park !== undefined ? openUnderOf(repo, number) 
+CONFIG_SCHEMA const ordered = linkEvents.filter((event) => event.child === child).map((event, index) => ({ event, index, at
+CONFIG_SCHEMA const outcome = state.known ? "refused-closed" 
+CONFIG_SCHEMA const own = { number
+CONFIG_SCHEMA const owned = newest === undefined ? [branchOfIssue(issue)] 
+CONFIG_SCHEMA const park = shaped.events[shaped.events.length - 1] === "waiting" ? newestWaiting(entries) 
+CONFIG_SCHEMA const path = repo ? `repos/${repo}/issues/${number}` 
+CONFIG_SCHEMA const pattern = `<!--\\s*${TAG_PREFIX}${key}=(?
+CONFIG_SCHEMA const peerIds = peersWith === undefined ? [] 
+CONFIG_SCHEMA const probe = probeId === undefined ? undefined 
+CONFIG_SCHEMA const raw = d.claim === undefined ? d.ask 
+CONFIG_SCHEMA const re = new RegExp(`<!--\\s*${TAG_PREFIX}${key}=(?
+CONFIG_SCHEMA const read = chain.map((node) => node.read ? node 
+CONFIG_SCHEMA const read = ghRead("api", `${apiPath}/issues/comments/${opts.askId}`, "--jq", "{body
+CONFIG_SCHEMA const reading = { repo, read, histories
+CONFIG_SCHEMA const record = claim === undefined ? [] 
+CONFIG_SCHEMA const refused = (why) => ({ kind
+CONFIG_SCHEMA const request = readOrUnreadable(reads.request === undefined ? undefined 
+CONFIG_SCHEMA const review = hold?.head !== undefined && hold.next !== undefined ? { verb
+CONFIG_SCHEMA const section = kind === "ci" ? loadConfig().checks 
+CONFIG_SCHEMA const slug = path.endsWith(".git") ? path.slice(0, -4) 
+CONFIG_SCHEMA const standing = dispatchOutcomeUnknown(failed.cause) ? dispatchStandingAt(d, log) 
+CONFIG_SCHEMA const standing = readThreadStanding({ readers, thread
+CONFIG_SCHEMA const startedAt = typeof body.run_started_at === "string" ? body.run_started_at.trim() 
+CONFIG_SCHEMA const status = typeof body.status === "string" ? body.status.trim() 
+CONFIG_SCHEMA const to = command !== undefined ? "agent" 
+CONFIG_SCHEMA const tools = isRecord5(config.tools) ? config.tools 
+CONFIG_SCHEMA const what = disposition === "removed" ? "was removed" 
+CONFIG_SCHEMA const what = opts.disposition === "removed" ? `Your \`${opts.command}\` command will never be run, so the comment carrying it was removed.` 
+CONFIG_SCHEMA const what = state.known ? "not open" 
+CONFIG_SCHEMA const why = error instanceof Error ? error.message 
+CONFIG_SCHEMA const why = needs === STOPPED ? undefined 
+CONFIG_SCHEMA const why = under.kind === "busy" ? `#${busy.join(", #")} still running` 
+CONFIG_SCHEMA const { code
+CONFIG_SCHEMA const { comments
+CONFIG_SCHEMA dispatches
+CONFIG_SCHEMA ended
+CONFIG_SCHEMA ending
+CONFIG_SCHEMA endingAgent
+CONFIG_SCHEMA freeze
+CONFIG_SCHEMA handover
+CONFIG_SCHEMA hold.ask !== undefined && hold.run !== undefined ? `ask=${hold.ask} run=${hold.run}` 
+CONFIG_SCHEMA hold.head !== undefined ? `head=${hold.head}` 
+CONFIG_SCHEMA hold.next !== undefined && hold.from !== undefined ? `from=${hold.from}` 
+CONFIG_SCHEMA hold.next !== undefined ? `next=${hold.next}` 
+CONFIG_SCHEMA id
+CONFIG_SCHEMA if (typeof raw !== "string" || !/^\d{4}-\d\d-\d\dT\d\d
+CONFIG_SCHEMA isDispatchMarker
+CONFIG_SCHEMA isMachineryHold
+CONFIG_SCHEMA let settled = { state
+CONFIG_SCHEMA line = line.replace(/^(?
+CONFIG_SCHEMA log(`${d.context}
+CONFIG_SCHEMA logDispatch(d.type, d.agent, { number
+CONFIG_SCHEMA logOp("dispatch-deferred", { target
+CONFIG_SCHEMA logOp(elsewhere === true ? "dispatch-elsewhere" 
+CONFIG_SCHEMA machineryHold
+CONFIG_SCHEMA now
+CONFIG_SCHEMA quoted
+CONFIG_SCHEMA reds
+CONFIG_SCHEMA repository(owner
+CONFIG_SCHEMA request
+CONFIG_SCHEMA requestedAgent
+CONFIG_SCHEMA return Number.isInteger(askId) && askId > 0 ? askId 
+CONFIG_SCHEMA return Number.isInteger(parsed) && parsed > 0 ? parsed 
+CONFIG_SCHEMA return `${what}
+CONFIG_SCHEMA return `\`${resolution.name}\` has no agent definition under ${AGENT_DEFINITIONS_DIR}, so no run would ever start for it
+CONFIG_SCHEMA return actedOnSomethingElse ? "moved-past" 
+CONFIG_SCHEMA return age >= ASK_RUN_GRACE_MINUTES ? "stale" 
+CONFIG_SCHEMA return age >= CLAIM_WITHOUT_RUN_MINUTES ? "stale" 
+CONFIG_SCHEMA return askExpired(ats.get(request.ask), nowMs) ? undefined 
+CONFIG_SCHEMA return by === undefined || run === undefined ? { supersede
+CONFIG_SCHEMA return claim.kind === "comment" ? verifyCommentClaim(d, claim.id) 
+CONFIG_SCHEMA return closed ? `#${issue} was closed again and is still unfinished.` 
+CONFIG_SCHEMA return command.command.error !== "" ? command.line 
+CONFIG_SCHEMA return commitCiStranded(repo, standing.record.sha) ? [] 
+CONFIG_SCHEMA return declaresMachinery ? "machinery" 
+CONFIG_SCHEMA return digits === null ? undefined 
+CONFIG_SCHEMA return fenceSegments(text).map((segment) => segment.code ? segment.text 
+CONFIG_SCHEMA return freeze === undefined || agent === undefined ? undefined 
+CONFIG_SCHEMA return freshness === "fresh" ? "hold" 
+CONFIG_SCHEMA return gh("api", `repos/${repo}/pulls?state=all&per_page=100&head=${owner}
+CONFIG_SCHEMA return gh("issue", "close", String(number), "--repo", repo, ...reason === undefined ? [] 
+CONFIG_SCHEMA return hold.kind === "frozen" ? `#${hold.node} is frozen` 
+CONFIG_SCHEMA return holdMarks(standing.comments.map((comment) => ({ ...comment, createdAt
+CONFIG_SCHEMA return isPatrolMode(mode) ? mode 
+CONFIG_SCHEMA return listComments(repo, number).filter((comment) => String(comment.id) !== excluded).map((comment) => ({ id
+CONFIG_SCHEMA return markedAt !== "" && reopenedAfter(repo, issue, markedAt) ? undefined 
+CONFIG_SCHEMA return match ? Number(match[1]) 
+CONFIG_SCHEMA return merged ? "done" 
+CONFIG_SCHEMA return name ? `!${name}` 
+CONFIG_SCHEMA return needs === STOPPED ? "stopped" 
+CONFIG_SCHEMA return newest === undefined ? undefined 
+CONFIG_SCHEMA return ordinal <= 1 ? base 
+CONFIG_SCHEMA return quoted.length === 2 ? quoted.join(" or ") 
+CONFIG_SCHEMA return raw === "issue" || raw === "pr" ? raw 
+CONFIG_SCHEMA return read.hasJobs ? { kind
+CONFIG_SCHEMA return root ? `${root}/${relative}` 
+CONFIG_SCHEMA return said === "not_planned" || said === "duplicate" ? "abandoned" 
+CONFIG_SCHEMA return standing === "newer-ask" ? "A newer command on this issue/PR is the one the machinery took up, so this one was never going to be acted on." 
+CONFIG_SCHEMA return state.known ? "not open" 
+CONFIG_SCHEMA return state.read ? { read
+CONFIG_SCHEMA return state.state === "abandoned" ? standingUnfinishedMarker(repo, issue) 
+CONFIG_SCHEMA return stopId === undefined ? { marks } 
+CONFIG_SCHEMA return stopped === undefined ? { kind
+CONFIG_SCHEMA return taskKey(previous.record.tasks) === taskKey(tasks) ? previous.done.reds 
+CONFIG_SCHEMA return text.replace(new RegExp(String.raw`(?
+CONFIG_SCHEMA return unreadable ?? { kind
+CONFIG_SCHEMA return verb === "waiting" ? "subtree" 
+CONFIG_SCHEMA return verdict === "release" ? { hold
+CONFIG_SCHEMA return why === "" ? "the read threw nothing it could say" 
+CONFIG_SCHEMA return why === undefined ? { kind
+CONFIG_SCHEMA return { ...lock, claim
+CONFIG_SCHEMA return { agent
+CONFIG_SCHEMA return { ask
+CONFIG_SCHEMA return { body
+CONFIG_SCHEMA return { child
+CONFIG_SCHEMA return { hold, released, comments
+CONFIG_SCHEMA return { id
+CONFIG_SCHEMA return { issue, agent
+CONFIG_SCHEMA return { kind
+CONFIG_SCHEMA return { known
+CONFIG_SCHEMA return { parent, parentHistory
+CONFIG_SCHEMA return { parked
+CONFIG_SCHEMA return { read
+CONFIG_SCHEMA return { record
+CONFIG_SCHEMA return { senior
+CONFIG_SCHEMA return { source
+CONFIG_SCHEMA return { started
+CONFIG_SCHEMA return { state, ask
+CONFIG_SCHEMA return { write
+CONFIG_SCHEMA sha
+CONFIG_SCHEMA status
+CONFIG_SCHEMA stop
+CONFIG_SCHEMA supersededAsk
+CONFIG_SCHEMA tasks
+CONFIG_SCHEMA throw new Error(`could not read ${branch}
+CONFIG_SCHEMA unfreeze
+CONFIG_SCHEMA util.isInteger = typeof Number.isInteger === "function" ? (val) => Number.isInteger(val) 
+CONFIG_SCHEMA util.objectKeys = typeof Object.keys === "function" ? (obj) => Object.keys(obj) 
+CONFIG_SCHEMA wrappedUp
+CREATE_PR_SCHEMA body
+CREATE_PR_SCHEMA reviewer
+CREATE_PR_SCHEMA title
+GET_BRANCH_SCHEMA branch
+GET_CHECK_RUNS_SCHEMA ref
+GET_JOB_LOG_SCHEMA end_line
+GET_JOB_LOG_SCHEMA job_id
+GET_WORKFLOW_RUN_SCHEMA from
+GET_WORKFLOW_RUN_SCHEMA run_id
+ISSUE_ARGS_SCHEMA body
+ISSUE_ARGS_SCHEMA labels
+ISSUE_ARGS_SCHEMA title
+ISSUE_COMMENTS_SCHEMA [ISSUE_NUMBER_ARG]
+ISSUE_COMMENTS_SCHEMA body_offset
+ISSUE_COMMENTS_SCHEMA from
+ISSUE_COMMENTS_SCHEMA to
+ISSUE_CONTEXT_NUMBER_ARG_SCHEMA [ISSUE_NUMBER_ARG]
+LAUNCH_SUB_AGENT_SCHEMA tasks
+LIST_ISSUES_SCHEMA labels
+LIST_ISSUES_SCHEMA limit
+LIST_ISSUES_SCHEMA state
+LIST_PRS_SCHEMA limit
+LIST_PRS_SCHEMA state
+LIST_WORKFLOW_RUNS_SCHEMA branch
+LIST_WORKFLOW_RUNS_SCHEMA limit
+LIST_WORKFLOW_RUNS_SCHEMA status
+LIST_WORKFLOW_RUNS_SCHEMA workflow
+OPEN_BASE_EDIT_PR_SCHEMA body
+OPEN_BASE_EDIT_PR_SCHEMA files
+OPEN_BASE_EDIT_PR_SCHEMA message
+OPEN_BASE_EDIT_PR_SCHEMA reviewer
+OPEN_BASE_EDIT_PR_SCHEMA title
+PR_CONTEXT_NUMBER_ARG_SCHEMA [PR_NUMBER_ARG]
+RELOAD_ENVIRONMENT_SCHEMA reason
+ROOT_ISSUE_ARGS_SCHEMA defect
+ROOT_ISSUE_ARGS_SCHEMA path
+ROOT_ISSUE_ARGS_SCHEMA waiting_issue
+ROOT_ISSUE_ARGS_SCHEMA }).nullable().describe("The key of a defect report
+SEARCH_CODE_SCHEMA query
+SYNC_BRANCH_SCHEMA branch
+UPDATE_PR_SCHEMA [PR_NUMBER_ARG]
+UPDATE_PR_SCHEMA body

@@ -1,0 +1,110 @@
+CODE_SCHEMA limit
+CODE_SCHEMA query
+CONFIG_SCHEMA answeredAsk
+CONFIG_SCHEMA appendGhCallLine(ghCallLine({ counts
+CONFIG_SCHEMA appendGhCallLine(ghCallLine({ notModified
+CONFIG_SCHEMA askedByPerson
+CONFIG_SCHEMA children
+CONFIG_SCHEMA claim
+CONFIG_SCHEMA const agents = isRecord5(config.agents) ? config.agents 
+CONFIG_SCHEMA const aliases = numbers.map((n) => `n${n}
+CONFIG_SCHEMA const answered = { code
+CONFIG_SCHEMA const askedPath = paginate ? withPageSize(path) 
+CONFIG_SCHEMA const body = end === null ? "" 
+CONFIG_SCHEMA const byIssue = since ? new Map(issues.map((issue) => [issue.number, commentsOf(repo, issue.number)])) 
+CONFIG_SCHEMA const candidates = currentChildren === undefined ? [] 
+CONFIG_SCHEMA const cap = raw === "" ? NaN 
+CONFIG_SCHEMA const chain = isRecord5(config.chain) ? config.chain 
+CONFIG_SCHEMA const code = document.replace(/"""[\s\S]*?"""|"(?
+CONFIG_SCHEMA const config = isRecord5(read.config) ? read.config 
+CONFIG_SCHEMA const document = /^(?
+CONFIG_SCHEMA const documents = chunks.map((chunk) => chunk.source === "title" ? chunk.text 
+CONFIG_SCHEMA const environment = isRecord5(config.environment) ? config.environment 
+CONFIG_SCHEMA const files = new Map([[INDEX_PATH, JSON.stringify({ version, updatedThrough, lastSweep, shards
+CONFIG_SCHEMA const head = end === null ? stdout 
+CONFIG_SCHEMA const hold = treeHold(chain.map((node) => node.read ? node 
+CONFIG_SCHEMA const included = splitIncluded(result.stdout) ?? (/\bHTTP 304\b/.test(result.stderr) ? notModified() 
+CONFIG_SCHEMA const kind = isPr ? "pr" 
+CONFIG_SCHEMA const merge = isRecord5(config.merge) ? config.merge 
+CONFIG_SCHEMA const ordered = linkEvents.filter((event) => event.child === child).map((event, index) => ({ event, index, at
+CONFIG_SCHEMA const own = { number
+CONFIG_SCHEMA const path = repo ? `repos/${repo}/issues/${number}` 
+CONFIG_SCHEMA const plan = env === undefined ? planRead(args, readStore(), ambientIdentity()) 
+CONFIG_SCHEMA const proc = Bun.spawnSync({ cmd
+CONFIG_SCHEMA const pushed = gitRun("push", "--force", "origin", `${commit.stdout}
+CONFIG_SCHEMA const reading = { repo, read, histories
+CONFIG_SCHEMA const request = readOrUnreadable(reads.request === undefined ? undefined 
+CONFIG_SCHEMA const result = run([...ghCommand(), ...args], { ...env ?? process.env, GH_DEBUG
+CONFIG_SCHEMA const review = hold?.head !== undefined && hold.next !== undefined ? { verb
+CONFIG_SCHEMA const shape = runs ? "`gh workflow run`" 
+CONFIG_SCHEMA const sinceParam = since ? `&since=${encodeURIComponent(since)}` 
+CONFIG_SCHEMA const standing = readThreadStanding({ readers, thread
+CONFIG_SCHEMA const stderr = proc.stderr ? proc.stderr.toString("utf8").trim() 
+CONFIG_SCHEMA const stdout = proc.stdout ? proc.stdout.toString("utf8").trim() 
+CONFIG_SCHEMA const to = command !== undefined ? "agent" 
+CONFIG_SCHEMA const token = env === undefined ? "github.token" 
+CONFIG_SCHEMA const tools = isRecord5(config.tools) ? config.tools 
+CONFIG_SCHEMA const which = empty.length > 0 ? `empty
+CONFIG_SCHEMA const why = error instanceof Error ? error.message 
+CONFIG_SCHEMA dispatches
+CONFIG_SCHEMA ended
+CONFIG_SCHEMA ending
+CONFIG_SCHEMA endingAgent
+CONFIG_SCHEMA explainRefusal({ code
+CONFIG_SCHEMA for (const entry of path.split("
+CONFIG_SCHEMA freeze
+CONFIG_SCHEMA handover
+CONFIG_SCHEMA if (typeof raw !== "string" || !/^\d{4}-\d\d-\d\dT\d\d
+CONFIG_SCHEMA isDispatchMarker
+CONFIG_SCHEMA isMachineryHold
+CONFIG_SCHEMA machineryHold
+CONFIG_SCHEMA now
+CONFIG_SCHEMA quoted
+CONFIG_SCHEMA repository(owner
+CONFIG_SCHEMA request
+CONFIG_SCHEMA requestedAgent
+CONFIG_SCHEMA return `${base}?${query === "" ? "" 
+CONFIG_SCHEMA return `[rate-limit] refused
+CONFIG_SCHEMA return `api ${path.replace(/^repos\/[^/]+\/[^/]+/, "repos/
+CONFIG_SCHEMA return askExpired(ats.get(request.ask), nowMs) ? undefined 
+CONFIG_SCHEMA return at === -1 ? [path] 
+CONFIG_SCHEMA return body === undefined ? null 
+CONFIG_SCHEMA return cap >= 0 ? Math.min(ms, cap) 
+CONFIG_SCHEMA return count > 0 && last >= 55296 && last <= 56319 ? count - 1 
+CONFIG_SCHEMA return declaresMachinery ? "machinery" 
+CONFIG_SCHEMA return deferred === undefined ? { kind
+CONFIG_SCHEMA return fake ? [process.execPath, fake] 
+CONFIG_SCHEMA return hold.kind === "frozen" ? `#${hold.node} is frozen` 
+CONFIG_SCHEMA return holdMarks(standing.comments.map((comment) => ({ ...comment, createdAt
+CONFIG_SCHEMA return merged ? "done" 
+CONFIG_SCHEMA return model.toLowerCase() === NO_RERANKER ? undefined 
+CONFIG_SCHEMA return name ? `!${name}` 
+CONFIG_SCHEMA return path.split("
+CONFIG_SCHEMA return query === "" ? [] 
+CONFIG_SCHEMA return quoted.length === 2 ? quoted.join(" or ") 
+CONFIG_SCHEMA return resolution.kind === "resolved" || resolution.kind === "unverified" ? resolution.addressee 
+CONFIG_SCHEMA return root ? `${root}/${relative}` 
+CONFIG_SCHEMA return said === "not_planned" || said === "duplicate" ? "abandoned" 
+CONFIG_SCHEMA return stdout ? JSON.parse(stdout) 
+CONFIG_SCHEMA return stopId === undefined ? { marks } 
+CONFIG_SCHEMA return stopped === undefined ? { kind
+CONFIG_SCHEMA return typeof value === "number" && Number.isFinite(value) && value >= 0 ? value 
+CONFIG_SCHEMA return verb === "waiting" ? "subtree" 
+CONFIG_SCHEMA return why === "" ? "the read threw nothing it could say" 
+CONFIG_SCHEMA return { ...index, chunks, bm25
+CONFIG_SCHEMA return { code
+CONFIG_SCHEMA return { id
+CONFIG_SCHEMA return { kind
+CONFIG_SCHEMA return { known
+CONFIG_SCHEMA return { parent, parentHistory
+CONFIG_SCHEMA return { repo
+CONFIG_SCHEMA return { requests, stderr
+CONFIG_SCHEMA return { source
+CONFIG_SCHEMA return { status
+CONFIG_SCHEMA stop
+CONFIG_SCHEMA supersededAsk
+CONFIG_SCHEMA throw new Error(`Refusing \`gh ${args.join(" ")}\` in a reading call
+CONFIG_SCHEMA unfreeze
+CONFIG_SCHEMA wrappedUp
+SEARCH_SCHEMA limit
+SEARCH_SCHEMA query

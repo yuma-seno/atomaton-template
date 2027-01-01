@@ -1,0 +1,60 @@
+8410:var CONFIG_SCHEMA = {
+8411-  children: {
+8412-    base_branch: null,
+8413-    environment: { children: { setup_commands: null, extras: null, max_reloads: null } },
+8414-    checks: {
+8415-      children: {
+8416-        jobs: null,
+8417-        your_workflow: null
+8418-      }
+8419-    },
+8420-    deploy: {
+8421-      children: {
+8422-        on_merge: null,
+--
+23493:var ISSUE_CONTEXT_NUMBER_ARG_SCHEMA = objectType({
+23494-  [ISSUE_NUMBER_ARG]: positiveInt("Positive GitHub issue number, without a leading '#'. " + "Omit to use the node this run is already on (an issue's number, or the pull request's on a pull request run).").optional()
+23495-});
+23496:var PR_CONTEXT_NUMBER_ARG_SCHEMA = objectType({
+23497-  [PR_NUMBER_ARG]: positiveInt("Positive pull request number, without a leading '#'. " + "Omit only on a pull request run, to use the pull request this run is reviewing; " + "on an issue run, pass the number of the pull request that closes it.").optional()
+23498-});
+23499:var ISSUE_COMMENTS_SCHEMA = objectType({
+23500-  [ISSUE_NUMBER_ARG]: positiveInt("Positive GitHub issue number, without a leading '#'. Omit to use the issue this run is already operating on.").optional(),
+23501-  from: positiveInt("First comment to return, counting from 1 in the order they were posted. " + "This is the number `search_issues` reports as `comment`, so a match can be read directly.").optional(),
+23502-  to: positiveInt("Last comment to return, inclusive. Defaults to `from`, so passing only `from` reads one comment.").optional(),
+23503-  body_offset: coerce.number().int().min(0).describe("Character offset into ONE comment's body, 0-based. Set it to the offset a cut body's marker named to read the rest. " + "Only valid when the range selects exactly one comment: pass `from` naming that comment, and `to` equal to it or omitted.").optional()
+23504-});
+23505:var ISSUE_ARGS_SCHEMA = objectType({
+23506-  title: stringType().min(1).describe("Concise issue title."),
+23507-  body: stringType().optional().describe("Issue body in GitHub-flavored Markdown. Required in substance: an issue with no body -- omitted, " + "empty, or whitespace only -- is refused rather than created, because the body is the work the " + "issue exists to carry."),
+23508-  labels: stringArray("Existing repository label names to apply. Defaults to no extra labels.").optional()
+23509-});
+23510:var ROOT_ISSUE_ARGS_SCHEMA = ISSUE_ARGS_SCHEMA.extend({
+23511-  path: stringType().min(1).nullable().describe("Repository path of the file the defect is in, or `null` when the issue is about no file (a decision, a " + "missing tool). Required. Outside yuma-seno/atomaton, a file a release delivered here is refused: nothing " + "is filed, and the text for yuma-seno/atomaton is posted on this run's issue for a person to file."),
+23512-  defect: objectType({
+23513-    source: stringType().min(1).describe("Where the defect showed. The MCP server's name when a tool call showed it (`shell`, `github`, ...); " + `otherwise one of ${NON_SERVER_SOURCES.map((s) => `\`${s}\``).join(", ")}.`),
+23514-    kind: enumType(DEFECT_KINDS).describe("`no_answer`: no result came back (timed out, hung, crashed, stopped responding). " + "`error`: a result came back saying it failed or was refused. " + "`wrong_result`: it reported success, but the answer was wrong or degraded. " + "`missing`: a feature, tool or dependency the work needs is not there.")
+23515-  }).nullable().describe("The key of a defect report: an open issue filed with the same key gets this report as a comment " + "instead of a second issue. `null` when this is not a defect report, such as a decision to be made " + "or a `security-finding:`."),
+23516-  waiting_issue: numberType().int().positive().optional().describe("This run's own issue (on a pull request run, the issue it delivers), when it cannot go on until the " + "new one is fixed. It starts waiting as it would for a child and THIS SESSION ENDS, so " + "commit_and_push anything worth keeping first. Once the new one is closed, an agent is " + "started on it again and told whether it was completed. Omit it when nothing waits, and on a " + "sub-issue that needs a fix that has to land on this repository's default branch: call " + "return_to_parent instead.")
+23517-});
+23518:var LIST_ISSUES_SCHEMA = objectType({
+23519-  state: enumType(["open", "closed", "all"]).optional().describe("Issue state filter. Defaults to 'open'."),
+23520-  labels: stringArray("Return only issues matching these repository labels.").optional(),
+23521-  limit: positiveInt("Maximum issues to return. Defaults to 30; maximum 100.").max(100).optional()
+23522-});
+23523:var CREATE_PR_SCHEMA = objectType({
+23524-  title: stringType().min(1).describe("Concise pull request title."),
+23525-  body: stringType().optional().describe("Pull request body in GitHub-flavored Markdown. Atomaton adds issue traceability metadata automatically."),
+23526-  reviewer: stringType().describe("The pull request's next holder, as one value -- required, because there is no way to open a " + "pull request without saying who takes it next. Pass an existing agent's name (for example " + `'reviewer') and that agent is dispatched once CI passes. Pass "" to hand the pull request to ` + "a person: nobody is dispatched, a notice is left on the pull request, and it is labelled as " + "waiting for a person once CI is green. A name with no agent definition under " + "`.github/atomaton/agent-definitions` is refused, and the error lists the agents that have one.")
+23527-});
+23528:var UPDATE_PR_SCHEMA = objectType({
+23529-  [PR_NUMBER_ARG]: positiveInt("Positive pull request number, without a leading '#'. Required: the body of any pull request can be " + "replaced, so the target is never inferred from this run."),
+23530-  body: stringType().describe("The whole new body, in GitHub-flavored Markdown. Atomaton keeps the `/<agent>` reviewer line, its " + "own tags, the `Part of #N` line and the `Opened by` footnote from the body being replaced and " + "writes them around this text, so write none of those yourself.")
+23531-});
+23532:var LIST_PRS_SCHEMA = objectType({
+23533-  state: enumType(["open", "closed", "merged", "all"]).optional().describe("Pull request state filter. Defaults to 'open'."),
+23534-  limit: positiveInt("Maximum pull requests to return. Defaults to 30; maximum 100.").max(100).optional()
+23535-});
+23536:var SEARCH_CODE_SCHEMA = objectType({
+23537-  query: stringType().min(1).describe("GitHub code-search query scoped automatically to the current repository.")
+23538-});

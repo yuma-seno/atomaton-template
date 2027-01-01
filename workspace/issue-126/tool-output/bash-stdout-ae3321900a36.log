@@ -1,0 +1,139 @@
+ .github/atomaton-runtime/config-declaration.json   |   2 +-
+ .github/atomaton-runtime/local-scripts/update.ts   |  19 +++-
+ .../scripts/aggregate-sub-issues.ts                |  12 +-
+ .github/atomaton-runtime/scripts/auto-merge.ts     |  12 +-
+ .../scripts/check-sub-issue-closure.ts             |   9 +-
+ .../scripts/checkout-issue-branch.ts               |  34 +++++-
+ .../atomaton-runtime/scripts/checkout-pr-branch.ts |  50 ++++++++-
+ .github/atomaton-runtime/scripts/claim-turn.ts     |  12 +-
+ .../scripts/close-with-remove-branch.ts            |  12 +-
+ .github/atomaton-runtime/scripts/decide-reask.ts   |  12 +-
+ .../atomaton-runtime/scripts/decide-turn-ending.ts |  12 +-
+ .github/atomaton-runtime/scripts/dispatch-agent.ts |  12 +-
+ .github/atomaton-runtime/scripts/dispatch-ci.ts    |  11 +-
+ .../scripts/dispatch-deploy-entry.ts               |  11 +-
+ .../scripts/dispatch-if-siblings-done.ts           |  12 +-
+ .../atomaton-runtime/scripts/dispatch-new-tags.ts  |  11 +-
+ .../scripts/dispatch-post-merge.ts                 |  12 +-
+ .../scripts/dispatch-pr-validation.ts              |  25 +++--
+ .../atomaton-runtime/scripts/dispatch-update.ts    |  11 +-
+ .../atomaton-runtime/scripts/expire-checks-wait.ts |  12 +-
+ .github/atomaton-runtime/scripts/fetch-events.ts   |  12 +-
+ .github/atomaton-runtime/scripts/freeze-guard.ts   |  12 +-
+ .github/atomaton-runtime/scripts/freeze-tree.ts    |  12 +-
+ .../scripts/guard-command-on-closed.ts             |   9 +-
+ .../scripts/guard-comment-during-run.ts            |  12 +-
+ .../scripts/launch-gate-waiting.ts                 |  11 +-
+ .github/atomaton-runtime/scripts/launch-gate.ts    |  21 ++--
+ .../scripts/manage-dispatch-loop.ts                |  20 ++--
+ .../atomaton-runtime/scripts/manage-turn-labels.ts |  14 ++-
+ .github/atomaton-runtime/scripts/merge-queue.ts    |  14 ++-
+ .../scripts/notify-limit-reached.ts                |  12 +-
+ .../atomaton-runtime/scripts/notify-new-release.ts |  13 ++-
+ .../atomaton-runtime/scripts/notify-pr-rejected.ts |  23 ++--
+ .../scripts/parse-comment-command.ts               |   9 +-
+ .../atomaton-runtime/scripts/parse-pr-metadata.ts  |   1 +
+ .../scripts/patrol-runner-health.ts                |   9 +-
+ .github/atomaton-runtime/scripts/patrol-turns.ts   |  23 ++--
+ .github/atomaton-runtime/scripts/plan-deploy.ts    |   8 +-
+ .../scripts/post-loop-limit-notice.ts              |   9 +-
+ .../scripts/post-notice-comment.ts                 |   1 +
+ .../scripts/post-result-comment.ts                 |  12 +-
+ .../scripts/prune-atomaton-data.ts                 |  12 +-
+ .../scripts/prune-rescue-branches.ts               |  12 +-
+ .github/atomaton-runtime/scripts/read-callees.ts   |  11 +-
+ .../scripts/reconcile-run-ending.ts                |  14 ++-
+ .../scripts/release-verify-entry.ts                |   8 +-
+ .../scripts/reopen-if-branch-remains.ts            |   9 +-
+ .../scripts/report-cancelled-run.ts                |  14 ++-
+ .../scripts/report-config-findings.ts              |  12 +-
+ .../scripts/report-pre-claim-failure.ts            |  22 +++-
+ .../scripts/report-validation-failure.ts           |  12 +-
+ .github/atomaton-runtime/scripts/request-stop.ts   |  12 +-
+ .../scripts/resolve-entry-agent.ts                 |   9 +-
+ .../scripts/resolve-issue-branch.ts                |  14 ++-
+ .github/atomaton-runtime/scripts/resolve-notify.ts |   9 +-
+ .../scripts/resolve-orchestrator-parent.ts         |   9 +-
+ .../atomaton-runtime/scripts/resolve-pr-branch.ts  |  57 +++++++---
+ .../scripts/resolve-resume-agent.ts                |  11 +-
+ .../atomaton-runtime/scripts/restore-workspace.ts  |   9 +-
+ .github/atomaton-runtime/scripts/resume-subtree.ts |  12 +-
+ .../scripts/resume-waiting-issue.ts                |  12 +-
+ .../atomaton-runtime/scripts/save-agent-session.ts |   9 +-
+ .github/atomaton-runtime/scripts/scan-secrets.ts   |  34 +++++-
+ .../atomaton-runtime/scripts/signal-validation.ts  |  12 +-
+ .github/atomaton-runtime/scripts/stop-on-close.ts  |  12 +-
+ .../atomaton-runtime/scripts/stop-on-pr-close.ts   |  12 +-
+ .github/atomaton-runtime/scripts/unfreeze-tree.ts  |  12 +-
+ .../atomaton-runtime/scripts/update-atomaton.ts    |  14 ++-
+ .../scripts/validate-deliverable.ts                |   8 +-
+ .../scripts/validate-pull-request.ts               |  79 +++++++++----
+ .../scripts/verify-update-overwrite.ts             |   8 +-
+ .github/atomaton-runtime/scripts/watch-for-stop.ts |   1 +
+ .../scripts/write-issue-tree-dashboard.ts          |   9 +-
+ .github/atomaton-runtime/tools/mcp/atomaton.ts     |  29 +++--
+ .github/atomaton-runtime/tools/mcp/attachments.ts  |  19 +++-
+ .github/atomaton-runtime/tools/mcp/delegate.ts     |   1 +
+ .github/atomaton-runtime/tools/mcp/files.ts        |   1 +
+ .../atomaton-runtime/tools/mcp/github-public.ts    |  11 +-
+ .github/atomaton-runtime/tools/mcp/github.ts       | 122 +++++++++++++++++++--
+ .github/atomaton-runtime/tools/mcp/search.ts       |  12 +-
+ .github/atomaton-runtime/tools/mcp/shell.ts        |   1 +
+ .github/atomaton-runtime/tools/mcp/web.ts          |   1 +
+ 82 files changed, 885 insertions(+), 362 deletions(-)
+diff --git a/.github/atomaton-runtime/scripts/post-result-comment.ts b/.github/atomaton-runtime/scripts/post-result-comment.ts
+index e933174..a440089 100755
+--- a/.github/atomaton-runtime/scripts/post-result-comment.ts
++++ b/.github/atomaton-runtime/scripts/post-result-comment.ts
+@@ -915,15 +915,15 @@ function runPaginated(args, env) {
+ }
+ function ghRead(...args) {
+   refuseWriteInRead(args);
+-  return retryRead(args, () => gh(...args));
++  return retryRead(`gh ${args.slice(0, 2).join(" ")}`, () => gh(...args), looksTransient);
+ }
+ var READ_RETRY_DELAY_MS = [2000, 6000];
+-function retryRead(argv, attempt) {
++function retryRead(what, attempt, transient) {
+   let result = attempt();
+   for (const delay of READ_RETRY_DELAY_MS) {
+-    if (result.code === 0 || !looksTransient(result))
++    if (result.code === 0 || !transient(result))
+       return result;
+-    console.error(`::warning::gh ${argv.slice(0, 2).join(" ")} failed transiently, retrying: ${result.stderr || result.stdout}`);
++    console.error(`::warning::${what} failed transiently, retrying: ${result.stderr || result.stdout}`);
+     pause(delay);
+     result = attempt();
+   }
+@@ -1204,6 +1204,7 @@ var DISPATCH_TAG = stringTag("dispatch", AGENT_NAME_PATTERN);
+ var DISPATCHED_BY_TAG = stringTag("dispatched-by", AGENT_NAME_PATTERN);
+ var DISPATCHES_TAG = makeTag("dispatches", String.raw`\d+|self`, (raw) => raw === "self" ? { kind: "self" } : Number(raw) === 0 ? { kind: "body" } : { kind: "comment", id: Number(raw) }, (value) => value.kind === "self"
+ var NEXT_TAG = stringTag("next", AGENT_NAME_PATTERN);
++var NEXT_ON_RED_TAG = stringTag("next-on-red", AGENT_NAME_PATTERN);
+ var AGENT_TAG = stringTag("agent", AGENT_NAME_PATTERN);
+ var EXPIRY_HEAD_TAG = stringTag("expiry-head", "[0-9a-f]{7,40}");
+ var REPORT_HEAD_TAG = stringTag("report-head", "[0-9a-f]{7,40}");
+@@ -1671,6 +1672,7 @@ function requestFieldsOf(body, author = { isHuman: false }, repo = process.env.G
+   const agent = AGENT_TAG.readProse(body);
+   const next = NEXT_TAG.readProse(body);
+   const ended = ENDED_TAG.readProse(body);
++  const nextOnRed = NEXT_ON_RED_TAG.readProse(body);
+   const dispatches = DISPATCHES_TAG.readProse(body);
+   const took = TOOK_TAG.readProse(body);
+   const frozenCommand = FROZEN_COMMAND_TAG.readProse(body);
+@@ -1682,6 +1684,7 @@ function requestFieldsOf(body, author = { isHuman: false }, repo = process.env.G
+   return {
+     ...sender === undefined ? {} : { agent: sender },
+     ...addressee === undefined ? {} : { next: addressee },
++    ...nextOnRed === undefined ? {} : { nextOnRed },
+     ...ended !== undefined ? {
+       ended: {
+         verb: ended.verb,
+@@ -3214,6 +3217,7 @@ function requestOf(entries) {
+   return {
+     to,
+     ...to === "agent" && addressee !== undefined ? { addressee } : {},
++    ...to === "agent" && command === undefined && entry.nextOnRed !== undefined ? { onRed: entry.nextOnRed } : {},
+     when: ended?.checksSha === undefined ? { kind: "none" } : { kind: "checks", sha: ended.checksSha },
+     state,
+     ...command === undefined ? {} : { command: true },
