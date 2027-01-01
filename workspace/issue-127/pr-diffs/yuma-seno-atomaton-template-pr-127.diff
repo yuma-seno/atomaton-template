@@ -16180,6 +16180,223 @@ index 3889bdc4..16961116 100644
    esac
    pass_env+=("$entry")
  done < <(env -0)
+diff --git a/.github/atomaton/agent-definitions/designer.md b/.github/atomaton/agent-definitions/designer.md
+index 974ca384..9fe4743d 100644
+--- a/.github/atomaton/agent-definitions/designer.md
++++ b/.github/atomaton/agent-definitions/designer.md
+@@ -34,7 +34,7 @@ mcp_servers:
+   # token a run holds -- uploads.github.com answers 404 to every POST from it, while
+   # the same token reads and writes the repository -- so nothing is ever attached to
+   # a thread, and a picture reaches a person by being published. The credential that
+-  # spends is the one `actions/checkout` left in the checkout's own `.git/config`.
++  # spends is the run's `GH_TOKEN`, which the server declares; no checkout keeps one.
+   - attachments
+   - github
+   # `reload_environment` -- the same server the engineer has, with
+diff --git a/.github/atomaton/agent-definitions/reviewer.md b/.github/atomaton/agent-definitions/reviewer.md
+index 79a419bd..b80cd46a 100644
+--- a/.github/atomaton/agent-definitions/reviewer.md
++++ b/.github/atomaton/agent-definitions/reviewer.md
+@@ -236,9 +236,9 @@ your comment as it arrived and treat it as the last row.
+ 
+ | Blocker | Meaning | Do |
+ | --- | --- | --- |
+-| `checks-missing` | a required check has not run on the head commit | report which one and end — you cannot wait for it inside your turn, and retrying the merge does not make it land. End with `/reviewer` as a line of its own: a verdict routes only the call a comment asks for, so that line is what brings you back once the check lands |
++| `checks-missing` | a required check has not run on the head commit | do not retry the merge: call `hand_off_after_ci` with `on_green="reviewer"`, `on_red` naming the agent the body's `Opened by` line names (`reviewer` when it names none), and a `report` saying which check is missing. It waits for CI on the head, then starts that agent. Do not write a `/reviewer` line instead: it can start you before any check exists |
+ | `validation-not-started` | no validation was ever started for this head commit, so no check will ever land | person: report it and end by calling the person this work belongs to — they must start "Atomaton Validate PR"; do not wait and do not retry the merge |
+-| `checks-pending` | a required check has not finished | the same: report which one and end, with `/reviewer` on a line of its own to be called back on the verdict |
++| `checks-pending` | a required check has not finished | report which one and end, with `/reviewer` on a line of its own to be called back on the verdict |
+ | `checks-failing` | a real defect | return to the agent the body's `Opened by` line names, with the failing check and its location; never retry the merge hoping it passes |
+ | `checks-stale` | the mirror the ruleset reads holds an older verdict than CI's own run of the same name — CI has moved on and the check run the merge is judged by has not | person, like `validation-not-started`: report it and end by calling the person this work belongs to — they must start "Atomaton Validate PR" to rewrite the mirror; readiness starts nothing, so do not wait and do not retry the merge. Beside `checks-failing`, that row's return still wins |
+ | `conflicting` | the branch and its base changed the same lines | return to whoever opened the pull request, as "A conflict with the base comes first" says |
+diff --git a/.github/atomaton/delegates/delegate/tools.yaml b/.github/atomaton/delegates/delegate/tools.yaml
+index ad297341..2dfa6003 100644
+--- a/.github/atomaton/delegates/delegate/tools.yaml
++++ b/.github/atomaton/delegates/delegate/tools.yaml
+@@ -48,8 +48,10 @@ servers:
+     unprefixed: true
+     command: bun
+     args:
++      - --config=/dev/null
++      - --no-env-file
+       - run
+-      - "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton-runtime/tools/mcp/files.ts"
++      - "${ATOMATON_MACHINERY_ROOT}/.github/atomaton-runtime/tools/mcp/files.ts"
+       # This sub-run may change the tree — its caller commits what it writes — so it is
+       # started in the mode that offers `edit` and `write`. The read-only folders name
+       # the same program with `readonly`.
+@@ -61,8 +63,10 @@ servers:
+     unprefixed: true
+     command: bun
+     args:
++      - --config=/dev/null
++      - --no-env-file
+       - run
+-      - "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton-runtime/tools/mcp/shell.ts"
++      - "${ATOMATON_MACHINERY_ROOT}/.github/atomaton-runtime/tools/mcp/shell.ts"
+     env: {}
+     # A backstop for the server itself dying, not a limit on the work: the sub-run's
+     # own ten-minute limit is what stops a long command, and it is enforced by the
+diff --git a/.github/atomaton/delegates/delegate_large/tools.yaml b/.github/atomaton/delegates/delegate_large/tools.yaml
+index ad297341..2dfa6003 100644
+--- a/.github/atomaton/delegates/delegate_large/tools.yaml
++++ b/.github/atomaton/delegates/delegate_large/tools.yaml
+@@ -48,8 +48,10 @@ servers:
+     unprefixed: true
+     command: bun
+     args:
++      - --config=/dev/null
++      - --no-env-file
+       - run
+-      - "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton-runtime/tools/mcp/files.ts"
++      - "${ATOMATON_MACHINERY_ROOT}/.github/atomaton-runtime/tools/mcp/files.ts"
+       # This sub-run may change the tree — its caller commits what it writes — so it is
+       # started in the mode that offers `edit` and `write`. The read-only folders name
+       # the same program with `readonly`.
+@@ -61,8 +63,10 @@ servers:
+     unprefixed: true
+     command: bun
+     args:
++      - --config=/dev/null
++      - --no-env-file
+       - run
+-      - "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton-runtime/tools/mcp/shell.ts"
++      - "${ATOMATON_MACHINERY_ROOT}/.github/atomaton-runtime/tools/mcp/shell.ts"
+     env: {}
+     # A backstop for the server itself dying, not a limit on the work: the sub-run's
+     # own ten-minute limit is what stops a long command, and it is enforced by the
+diff --git a/.github/atomaton/delegates/delegate_readonly/tools.yaml b/.github/atomaton/delegates/delegate_readonly/tools.yaml
+index ca917bb5..1c536644 100644
+--- a/.github/atomaton/delegates/delegate_readonly/tools.yaml
++++ b/.github/atomaton/delegates/delegate_readonly/tools.yaml
+@@ -26,8 +26,10 @@ servers:
+     unprefixed: true
+     command: bun
+     args:
++      - --config=/dev/null
++      - --no-env-file
+       - run
+-      - "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton-runtime/tools/mcp/files.ts"
++      - "${ATOMATON_MACHINERY_ROOT}/.github/atomaton-runtime/tools/mcp/files.ts"
+       - --mode
+       - readonly
+     env: {}
+diff --git a/.github/atomaton/delegates/delegate_readonly_large/tools.yaml b/.github/atomaton/delegates/delegate_readonly_large/tools.yaml
+index ca917bb5..1c536644 100644
+--- a/.github/atomaton/delegates/delegate_readonly_large/tools.yaml
++++ b/.github/atomaton/delegates/delegate_readonly_large/tools.yaml
+@@ -26,8 +26,10 @@ servers:
+     unprefixed: true
+     command: bun
+     args:
++      - --config=/dev/null
++      - --no-env-file
+       - run
+-      - "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton-runtime/tools/mcp/files.ts"
++      - "${ATOMATON_MACHINERY_ROOT}/.github/atomaton-runtime/tools/mcp/files.ts"
+       - --mode
+       - readonly
+     env: {}
+diff --git a/.github/atomaton/skills/delivery/pipeline-setup/SKILL.md b/.github/atomaton/skills/delivery/pipeline-setup/SKILL.md
+index 60eb8f94..37a353fa 100644
+--- a/.github/atomaton/skills/delivery/pipeline-setup/SKILL.md
++++ b/.github/atomaton/skills/delivery/pipeline-setup/SKILL.md
+@@ -36,6 +36,7 @@ What the project needs *installed* is separate from what verifies it:
+ 
+ ```yaml
+ environment:
++  system_commands: []
+   setup_commands:
+     - bun install --frozen-lockfile
+ ```
+@@ -47,13 +48,18 @@ shell then has the dependencies and CI installs them again, or the reverse, and
+ two environments drift. A test that passes for the agent and fails in CI comes back
+ to an engineer as a defect that does not reproduce.
+ 
++`system_commands` run first, with `sudo`, in the default branch's tree: system
++packages, global installs, writes to `$HOME`, `$GITHUB_ENV` or `$GITHUB_PATH`.
++`setup_commands` installs what a tree declares and, in an agent run, has none of
++those.
++
+ **A pull request that adds a dependency needs nothing extra.** The setup step runs
+ in the pull request's own tree, from the default branch's `setup_commands`, before
+ that pull request's checks — so a new dependency in the manifest is installed there
+ and the same pull request proves it. Do not add an install command to a check to
+ make this work.
+ 
+-System packages belong here too, and only here. An agent cannot install one during
++System packages belong in `system_commands`, and only there. An agent cannot install one during
+ a run.
+ 
+ ## Verification
+diff --git a/.github/atomaton/skills/design/explainer-video/scripts/deps.mjs b/.github/atomaton/skills/design/explainer-video/scripts/deps.mjs
+index e21cd628..29f50926 100644
+--- a/.github/atomaton/skills/design/explainer-video/scripts/deps.mjs
++++ b/.github/atomaton/skills/design/explainer-video/scripts/deps.mjs
+@@ -115,7 +115,7 @@ export function findPython() {
+  * edge-tts, through the interpreter that can import it.
+  *
+  * `PYTHONPATH` is inherited rather than set: where the package was installed is the
+- * environment's decision (`environment.setup_commands` for a run, `pip --target`
++ * environment's decision (`environment.system_commands` for a run, `pip --target`
+  * for a person), and a skill that guessed would be right on one machine only.
+  */
+ export function findEdgeTts() {
+diff --git a/.github/atomaton/skills/engineering/environment/SKILL.md b/.github/atomaton/skills/engineering/environment/SKILL.md
+index 42e83724..662f4d63 100644
+--- a/.github/atomaton/skills/engineering/environment/SKILL.md
++++ b/.github/atomaton/skills/engineering/environment/SKILL.md
+@@ -54,19 +54,27 @@ When your issue can go on without it, report and stop.
+ 
+ Why an issue rather than a fix on your own branch: a sub-issue's branch merges into
+ its parent's, so a change there reaches the default branch only when the whole tree
+-delivers — and `environment.setup_commands` is read from the default branch. A fix
++delivers — and `environment` is read from the default branch. A fix
+ made on your branch is not in the environment you, your siblings or CI will get.
+ The environment issue's deliverable is a change under `.github/atomaton/**`, a
+ governed path: a person merges it.
+ 
+ ```yaml
+ environment:
+-  setup_commands:
++  system_commands:
+     - sudo apt-get install -y libpq-dev
++  setup_commands:
+     - bun install --frozen-lockfile
+ ```
+ 
+-`setup_commands` run on every job. Something heavy (an Android SDK, an emulator
++The two are separate stages. `system_commands` run first, with `sudo`, in the
++default branch's tree. `setup_commands` run after them in the work tree; in an
++agent run they have no `sudo` and cannot write `$HOME`, `$GITHUB_ENV` or
++`$GITHUB_PATH`. So a system package, a global install, or anything writing those
++goes in `system_commands`. A `setup_commands` line that does one of those is
++moved, not rewritten to get around it.
++
++Both run on every job. Something heavy (an Android SDK, an emulator
+ image) goes under `environment.extras` instead: a named set of `commands` and
+ `cache`, installed only by the checks that list the name in `extras` and the
+ agents whose definition lists it in `extras`.
+@@ -81,8 +89,8 @@ You added a dependency to a manifest and want it installed by the project's own
+ command. Or you deleted `node_modules` and want it back. Or an install left
+ something half-done.
+ 
+-**`reload_environment`.** It re-runs `environment.setup_commands` as a
+-privileged step against your current work tree, then starts a new run.
++**`reload_environment`.** It runs both stages again, `setup_commands` against
++your current work tree, then starts a new run.
+ 
+ The split is what makes it safe and what makes it useful: **the commands come from
+ the default branch, the data from your work tree.** So your edited manifest gets
+@@ -100,7 +108,7 @@ Two things to know before you call it:
+ 
+ **Do not install things ad hoc and carry on.** It works for the rest of your run
+ and for nobody afterwards, including CI. The check job runs
+-`environment.setup_commands` and nothing else, so a passing test in your shell and
++the `environment` commands and nothing else, so a passing test in your shell and
+ a failing one in CI is exactly what that produces — and the failure comes back to
+ an agent that cannot reproduce it.
+ 
 diff --git a/.github/workflows/atomaton-check.yml b/.github/workflows/atomaton-check.yml
 index f95277e7..8c00ab12 100644
 --- a/.github/workflows/atomaton-check.yml
