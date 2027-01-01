@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2027-01-01T15:01:50.762Z",
-  "fullReadAt": "2027-01-01T15:01:50.762Z",
+  "generatedAt": "2027-01-01T16:01:40.805Z",
+  "fullReadAt": "2027-01-01T16:01:40.805Z",
   "truncated": [],
   "issues": [
     {
@@ -543,6 +543,24 @@
     }
   ],
   "unlinkedPrs": [
+    {
+      "number": 128,
+      "title": "Take Atomaton v0.46.1 onto this tree",
+      "url": "https://github.com/yuma-seno/atomaton-template/pull/128",
+      "state": "MERGED",
+      "turnState": "done",
+      "draft": false,
+      "checks": "SUCCESS",
+      "labels": [],
+      "updatedAt": "2027-01-01T15:10:53Z",
+      "author": {
+        "login": "github-actions",
+        "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
+      },
+      "commenters": [],
+      "lastHumanComment": null,
+      "issues": []
+    },
     {
       "number": 127,
       "title": "Take Atomaton v0.46.0 onto this tree",
