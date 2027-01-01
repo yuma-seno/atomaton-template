@@ -1,0 +1,78 @@
+| `validation-not-started` | no validation was ever started for this head commit, so no check will ever land | person: report it and end by calling the person this work belongs to — they must start "Atomaton Validate PR"; do not wait and do not retry the merge |
+| `checks-pending` | a required check has not finished | the same: report which one and end, with `/reviewer` on a line of its own to be called back on the verdict |
+| `checks-failing` | a real defect | return to the agent the body's `Opened by` line names, with the failing check and its location; never retry the merge hoping it passes |
+| `checks-stale` | the mirror the ruleset reads holds an older verdict than CI's own run of the same name — CI has moved on and the check run the merge is judged by has not | person, like `validation-not-started`: report it and end by calling the person this work belongs to — they must start "Atomaton Validate PR" to rewrite the mirror; readiness starts nothing, so do not wait and do not retry the merge. Beside `checks-failing`, that row's return still wins |
+| `conflicting` | the branch and its base changed the same lines | return to whoever opened the pull request, as "A conflict with the base comes first" says |
+| `behind` | the branch is not current with its base | return to the agent `Opened by` names, to call `merge_base_into_branch` (which brings the base in; `sync_branch` only fast-forwards this branch from its own remote branch) |
+| `blocked` | protection refuses for a reason no required check explains | report it and end; do not loop the engineer |
+| `not-open`, `mergeability-unknown` | nothing to fix | report and end |
+| `merge-policy`, `human-authored`, `governance-change` | the merge is a person's, by policy, by authorship, or because it changes how agents themselves run | say it is ready for them to merge; do not retry |
+| `draft` | it is marked as a draft, which no agent tool can undo | person: report it and end by calling the person this work belongs to — they press "Ready for review" once it should be merged; do not retry the merge |
+| `merge-gate` | a condition this project declared in `merge.gates` applies | relay the project's own reason, say it is ready for a person to merge, and never edit `merge.gates` to get past it |
+| `gate-config-invalid` | a declared gate could not be read, so it cannot say yes | report the problem verbatim; the agent `Opened by` names may fix the declaration, but a person merges that fix |
+
+Do not reject for style preference, speculative risk, or unrelated architecture. The exception: in newly written code, a violation of the `object-design` skill and an excessive test as the `testing` skill defines it (one that fails under a behaviour-preserving refactoring) are merge-blocking findings. Do not accept while a known correctness, security, contract, generated-output, or regression-coverage defect remains.
+----
+atomaton/config.yaml:20:  setup_commands: []
+atomaton/skills/design/screenshot/SKILL.md:45:   - Debian/Ubuntu: `sudo apt-get install -y fonts-noto-cjk`
+atomaton/skills/design/screenshot/scripts/shot.mjs:89:    console.error("       - Ubuntu/Debian: sudo apt-get install chromium-browser (or download google-chrome-stable)");
+atomaton/skills/design/screenshot/scripts/shot.mjs:206:            console.error("  Debian/Ubuntu: sudo apt-get install -y fonts-noto-cjk");
+atomaton/skills/design/explainer-video/scripts/check.mjs:145:      "every character renders as an empty box. Install one: `apt-get install fonts-noto-cjk` (Debian/Ubuntu), " +
+atomaton/skills/design/explainer-video/scripts/doctor.mjs:37:    linux: "apt-get install ffmpeg   ·   or npm i @ffmpeg-installer/linux-x64",
+atomaton/skills/design/explainer-video/scripts/doctor.mjs:42:    linux: "pip install edge-tts   (add --target=<dir> and PYTHONPATH=<dir> where site-packages is read-only)",
+atomaton/skills/design/explainer-video/scripts/doctor.mjs:43:    darwin: "pip install edge-tts",
+atomaton/skills/design/explainer-video/scripts/doctor.mjs:44:    win32: "python -m pip install edge-tts",
+atomaton/skills/design/explainer-video/scripts/doctor.mjs:76:          "apt-get install fonts-noto-cjk (Debian/Ubuntu), brew install --cask font-noto-sans-cjk-jp (macOS), " +
+atomaton/skills/design/explainer-video/scripts/deps.mjs:118: * environment's decision (`environment.setup_commands` for a run, `pip --target`
+atomaton/skills/design/explainer-video/scripts/deps.mjs:127:      ? "pip install edge-tts (or --target=<dir> plus PYTHONPATH=<dir>)"
+atomaton/skills/docs/customer-doc/SKILL.md:22:`environment.setup_commands`. `bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/docs/customer-doc/scripts/customer-doc.mjs" deps` installs and reports
+atomaton/skills/docs/customer-doc/scripts/deps.mjs:8: * added to `environment.setup_commands` — and the release tarball is a 213MB
+atomaton/skills/docs/customer-doc/scripts/deps.mjs:201:  const dl = spawnSync("apt-get", ["download", "fonts-noto-cjk"], { cwd: CACHE_DIR, encoding: "utf8" });
+atomaton/skills/docs/customer-doc/scripts/deps.mjs:254:  // The distribution name pip installs is not the name the module imports under,
+atomaton/skills/delivery/pipeline-setup/SKILL.md:39:  setup_commands:
+atomaton/skills/delivery/pipeline-setup/SKILL.md:51:in the pull request's own tree, from the default branch's `setup_commands`, before
+atomaton/skills/engineering/environment/SKILL.md:20:bun add zod          # or cargo add / pip install -r / go get
+atomaton/skills/engineering/environment/SKILL.md:28:`apt-get install`, `npm install -g`, anything that writes outside the repository.
+atomaton/skills/engineering/environment/SKILL.md:30:**You cannot install it.** You have no `sudo`, `/usr/local` is not writable, and
+atomaton/skills/engineering/environment/SKILL.md:57:delivers — and `environment.setup_commands` is read from the default branch. A fix
+atomaton/skills/engineering/environment/SKILL.md:64:  setup_commands:
+atomaton/skills/engineering/environment/SKILL.md:65:    - sudo apt-get install -y libpq-dev
+atomaton/skills/engineering/environment/SKILL.md:69:`setup_commands` run on every job. Something heavy (an Android SDK, an emulator
+atomaton/skills/engineering/environment/SKILL.md:84:**`reload_environment`.** It re-runs `environment.setup_commands` as a
+atomaton/skills/engineering/environment/SKILL.md:103:`environment.setup_commands` and nothing else, so a passing test in your shell and
+----
+#!/usr/bin/env bun
+/**
+ * deps.mjs — the on-demand install that `docs/customer-doc` runs.
+ *
+ * `docs/customer-doc` writes all three Office formats, drives LibreOffice over
+ * UNO and renders pages as images. Every leg of it needs the same LibreOffice
+ * unpacked under a cache directory with `dpkg-deb -x` — no root, and nothing
+ * added to `environment.setup_commands` — and the release tarball is a 213MB
+ * download, so the install is here once and one cache serves every call after it.
+ *
+ * `ensure()` records every step in `deps` and on stderr, and a caller prints that
+ * array as the `deps` of its JSON summary. A failed install is not a failed run:
+ * the caller still produces what it can and says which dependency is missing.
+ */
+import { spawnSync } from "node:child_process";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, realpathSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+
+/**
+ * A directory that survives a run, so "first run installs, later runs skip" holds
+ * across runs too. `XDG_CACHE_HOME` is what a live run sets to a directory it
+ * owns (`atomaton-runner.yml`), and it is also the directory `HOME` is pointed at
+ * during a conversion below, which is why the CJK fonts land inside it.
+ */
+export const CACHE = process.env.XDG_CACHE_HOME ?? join(process.env.HOME ?? tmpdir(), ".cache");
+export const CACHE_DIR = join(CACHE, "atomaton-docgen");
+mkdirSync(CACHE_DIR, { recursive: true });
+
+/** Every dependency step this process took, in order. */
+12:**A change takes effect on the next run.** There is nothing to build, install or
+26:| `models.yaml` | Which provider and model each agent and delegate runs, as rows in priority order; the first row whose provider has its secret set is used. Required and yours: nothing runs without it. A new install receives it from the release archive; an upgrade never writes it. |
+62:| `environment` | `engineering/` | Something needed is not installed, an install fails, or the work tree is broken. |
+131:| `attachments` | The two directions a file moves. `fetch_attachment` saves a file a person attached under /tmp, so a document can be opened and edited — and then published — instead of being pasted into the conversation; it reads only GitHub's two attachment hosts and sends no credential. `publish_draft` puts drafts on a branch and returns a blob URL for each — plus, for an image, a raw URL and the `![alt](raw_url)` markdown that a comment renders in place, and, for a video, a thumbnail of its first frame with a play button on it and the markdown that shows it and links the video. The thumbnail is made with ffmpeg, which the runner installs with the other packages the shipped servers need; where it is missing the video is published alone and its answer says so. It is the whole delivery path for a file a run produces: GitHub's own upload endpoint refuses the token a run holds — `uploads.github.com` answers 404 to every POST from an Actions installation token, which is measured — so nothing is uploaded. |
+186:in the config is where you name what to install for it. The shipped servers' own

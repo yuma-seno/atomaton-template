@@ -1,0 +1,47 @@
+974ca38 agent-definitions/designer.md
+79a419b agent-definitions/reviewer.md
+b1f362e config.yaml
+ad29734 delegates/delegate/tools.yaml
+ad29734 delegates/delegate_large/tools.yaml
+ca917bb delegates/delegate_readonly/tools.yaml
+ca917bb delegates/delegate_readonly_large/tools.yaml
+60eb8f9 skills/delivery/pipeline-setup/SKILL.md
+e21cd62 skills/design/explainer-video/scripts/deps.mjs
+42e8372 skills/engineering/environment/SKILL.md
+---
+./agent-definitions/designer.md:37:  # spends is the one `actions/checkout` left in the checkout's own `.git/config`.
+./delegates/delegate_readonly/tools.yaml:27:    command: bun
+./delegates/delegate_readonly_large/tools.yaml:27:    command: bun
+./delegates/delegate_large/tools.yaml:49:    command: bun
+./delegates/delegate_large/tools.yaml:62:    command: bun
+./delegates/delegate/tools.yaml:49:    command: bun
+./delegates/delegate/tools.yaml:62:    command: bun
+---
+./delegates/delegate_readonly/tools.yaml:30:      - "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton-runtime/tools/mcp/files.ts"
+./delegates/delegate_readonly_large/tools.yaml:30:      - "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton-runtime/tools/mcp/files.ts"
+./delegates/delegate_large/tools.yaml:52:      - "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton-runtime/tools/mcp/files.ts"
+./delegates/delegate_large/tools.yaml:65:      - "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton-runtime/tools/mcp/shell.ts"
+./delegates/delegate/tools.yaml:52:      - "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton-runtime/tools/mcp/files.ts"
+./delegates/delegate/tools.yaml:65:      - "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton-runtime/tools/mcp/shell.ts"
+./config.yaml:54:        - bun run "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton-runtime/scripts/scan-secrets.ts"
+./skills/design/screenshot/SKILL.md:18:   bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/design/screenshot/scripts/shot.mjs" card.html card.png --wi
+./skills/design/diagram/SKILL.md:37:   bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/design/diagram/scripts/render.mjs" spec.json -o out.svg
+./skills/design/diagram/scripts/spec.schema.md:6:bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/design/diagram/scripts/render.mjs" spec.json -o out.
+./skills/design/diagram/scripts/spec.schema.md:7:bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/design/diagram/scripts/render.mjs" spec.json        
+./skills/design/explainer-video/SKILL.md:106:`${ATOMATON_MACHINERY_ROOT:-.}` is where a run's copy of the machinery lives; the
+./skills/design/explainer-video/SKILL.md:117:bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/design/explainer-video/scripts/doctor.mjs"
+./skills/design/explainer-video/SKILL.md:118:bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/design/explainer-video/scripts/check.mjs" out/page.html 
+./skills/design/explainer-video/SKILL.md:119:bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/design/explainer-video/scripts/make-video.mjs" out/page.
+./skills/design/explainer-video/scripts/deps.mjs:31:  const machinery = process.env.ATOMATON_MACHINERY_ROOT;
+./skills/docs/customer-doc/SKILL.md:22:`environment.setup_commands`. `bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/docs/customer-doc/scripts/custo
+./skills/docs/customer-doc/SKILL.md:37:bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/docs/customer-doc/scripts/customer-doc.mjs" fill --template do
+./skills/docs/customer-doc/SKILL.md:38:bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/docs/customer-doc/scripts/customer-doc.mjs" fill --template /p
+./skills/docs/customer-doc/SKILL.md:39:bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/docs/customer-doc/scripts/customer-doc.mjs" render out/report.
+./skills/docs/customer-doc/SKILL.md:43:example spells the shipped location — `${ATOMATON_MACHINERY_ROOT:-.}` is where the
+./skills/docs/customer-doc/SKILL.md:182:bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/docs/customer-doc/scripts/customer-doc.mjs" fill --template c
+./skills/docs/customer-doc/SKILL.md:202:`bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/docs/customer-doc/scripts/customer-doc.mjs" uno --script <fi
+./skills/docs/customer-doc/SKILL.md:208:bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/docs/customer-doc/scripts/customer-doc.mjs" render out/report
+./skills/docs/customer-doc/SKILL.md:209:bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/docs/customer-doc/scripts/customer-doc.mjs" render out/deck.p
+./skills/docs/customer-doc/SKILL.md:261:| dependencies | `bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/docs/customer-doc/scripts/customer-doc.mjs"
+./skills/docs/customer-doc/SKILL.md:262:| fill | `bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/docs/customer-doc/scripts/customer-doc.mjs" fill …`
+./skills/docs/customer-doc/SKILL.md:263:| render | `bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/docs/customer-doc/scripts/customer-doc.mjs" rende

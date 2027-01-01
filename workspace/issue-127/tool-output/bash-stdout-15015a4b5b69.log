@@ -1,0 +1,31 @@
+-    environment: { children: { setup_commands: null, extras: null, max_reloads: null } },
+-    description: "Rebuild this project's environment and restart your run. Use it when something you need is missing " + "and you cannot install it yourself: a system package (you have no sudo), a globally installed CLI, or " + "a work tree you broke. YOUR SESSION ENDS IMMEDIATELY and a new run starts, so finish anything you were " + "part-way through first -- commit what is worth keeping and leave notes in /tmp/atomaton-workspace, which " + "survives into the next run. " + "What it does: re-runs `environment.setup_commands` as a privileged workflow step, against the CURRENT " + "work tree. So a dependency you added to package.json, Cargo.toml or requirements.txt gets installed by " + "the project's own trusted command -- you do not edit that command, and cannot. " + "What it does NOT do: install a system package the setup does not already ask for. Those commands come " + "from the default branch, so a package you decided you need is not in them yet; add it to " + "`environment.setup_commands` in .github/atomaton/config.yaml, say so in your report, and a person merges " + "it. Reloading first will hand you the same environment back and cost a run. " + "There is a limit on how many times one piece of work may do this, because each reload starts a new run " + "and resets the run's time budget. The tool tells you where you stand.",
+-    cmd: ["git", ...args],
+-    stdout: "pipe",
+-    stderr: "pipe",
+-    env: { ...process.env, ...options.env }
+-    code: proc.exitCode ?? 1,
+-    stdout: proc.stdout ? proc.stdout.toString("utf8").trim() : "",
+-    stderr: proc.stderr ? proc.stderr.toString("utf8").trim() : ""
+-    environment: { children: { setup_commands: null, extras: null, max_reloads: null } },
+-    environment: { children: { setup_commands: null, extras: null, max_reloads: null } },
+-    cmd: ["git", ...args],
+-    stdout: "pipe",
+-    stderr: "pipe",
+-    env: { ...process.env, ...options.env }
+-    code: proc.exitCode ?? 1,
+-    stdout: proc.stdout ? proc.stdout.toString("utf8").trim() : "",
+-    stderr: proc.stderr ? proc.stderr.toString("utf8").trim() : ""
+-    environment: { children: { setup_commands: null, extras: null, max_reloads: null } },
+-    code: proc.exitCode ?? 1,
+-    stdout: proc.stdout ? proc.stdout.toString("utf8") : "",
+-    stderr: proc.stderr ? proc.stderr.toString("utf8") : ""
+-    environment: { children: { setup_commands: null, extras: null, max_reloads: null } },
+-    code: proc.exitCode ?? 1,
+-    stdout: proc.stdout ? proc.stdout.toString("utf8").trim() : "",
+-    stderr: proc.stderr ? proc.stderr.toString("utf8").trim() : ""
+-  limit: positiveInt("How many files to return. Defaults to 3. Each carries a line range, so three of them is three places to read rather than three files to open.").optional()
+-    description: "Find the code that answers a question about what this project does, by meaning rather than by matching text. " + "Ask a whole question \u2014 'how does a run decide the base branch for a stacked pull request' \u2014 " + "and the files that answer it come back, most relevant first, each with the line range and an excerpt, so the next step is reading forty lines rather than a whole file. Use it when you do not know where something lives or what it is called; use a `grep` when you know the exact string and want every place it appears. Read `query` before calling: how the question is phrased decides whether the answer comes back at all, and listing synonyms because you do not know the name is the one phrasing that fails. " + "The corpus is THIS REPOSITORY'S TRACKED FILES, and nothing else \u2014 a checkout, a dependency or a download " + "somewhere else on the disk is invisible here and returns nothing rather than saying so. Searching outside the repository means `grep` through the shell. The index is built from the tracked files at the moment you call, so a file this run has already edited is current.",
+-    description: "Execute one foreground bash command and return its exit code, the directory it ran in, stdout, stderr, and a coarse duration bucket (`duration_bucket`: <1s, 1-10s, 10s-1m, 1m+). Use this for tests, builds, linting, and focused read-only inspection. Set timeout_seconds for commands that may run longer than five minutes. Commands run on the same machine and with the same filesystem as every other tool: a file you write in the repository is the same file `github` commits and the files server reads, at the same path. Writes OUTSIDE the repository mostly fail rather than silently not persisting: $HOME is not writable and system packages cannot be installed. $HOME itself also cannot be LISTED -- `ls ~` is refused -- while paths under it can be read and executed, so use `command -v` or a direct path rather than listing the home directory to find a toolchain. /tmp is writable. Within it, `/tmp/atomaton-workspace` is the one place that SURVIVES: anything you leave there is restored on the next run on this issue and is shared with the other agents working on it. Put notes, scratch scripts and intermediate output there rather than in the repository, where they would be committed as part of the work. Elsewhere under /tmp is fine for scratch that does not need to outlive the run. That is a real error you can read, not a write that looks like it worked. If something must persist, add it to `environment.setup_commands` in .github/atomaton/config.yaml and say so in your report; a person merges that and the next run has it. Some commands are routed to MCP tools instead of running here -- Git mutations, `gh`, `curl`, `wget`, `ssh`, `scp`, `rsync` -- and the set may grow, so read the refusal rather than assuming a fixed list: each one names the tool to use in its place. Read-only Git inspection (status, diff, log) runs normally. A long output is not returned whole: stdout over 4,000 characters or stderr over 2,000 is saved (after redaction) to a file under /tmp/atomaton-workspace/tool-output, and the result carries its beginning and END, with a marker naming the file, its line and byte counts, and `output_truncated` set. When you need what was left out, `read` or `grep` that file rather than running the command again.",
+---
+128

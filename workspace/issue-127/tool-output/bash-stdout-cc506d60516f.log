@@ -1,0 +1,99 @@
+8:// src/entrypoints/machinery/verify-followed-definitions.ts
+9-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "fs";
+10-import { tmpdir } from "os";
+11-import { join, relative, resolve } from "path";
+12-import { parseArgs } from "util";
+13-
+14-// src/entrypoints/machinery/lib/script-ref.ts
+15-import { basename } from "path";
+16-import { fileURLToPath } from "url";
+17-
+18-// src/domain/machinery/machinery-layout.ts
+19-var USER_ROOT = ".github/atomaton";
+20-var RUNTIME_ROOT = ".github/atomaton-runtime";
+21-var CONFIG_FILE = `${USER_ROOT}/config.yaml`;
+22-var MODELS_FILE = `${USER_ROOT}/models.yaml`;
+23-var AGENT_DEFINITIONS_DIR = `${USER_ROOT}/agent-definitions`;
+24-var PROMPT_TEMPLATE = `${USER_ROOT}/prompt-template.md`;
+25-var SKILLS_DIR = `${USER_ROOT}/skills`;
+26-var USER_README = `${USER_ROOT}/README.md`;
+27-var TOOLS_DIR = `${RUNTIME_ROOT}/tools`;
+28-var DEFAULTS_FILE = `${RUNTIME_ROOT}/defaults.yaml`;
+29-var DELEGATES_DIR = `${USER_ROOT}/delegates`;
+30-var DELEGATES_FILE = `${DELEGATES_DIR}/delegates.yaml`;
+31-var TOOL_HOOKS_DIR = `${TOOLS_DIR}/hooks`;
+32-var TOOL_PACKAGES_FILE = `${TOOLS_DIR}/packages.json`;
+33-var RULESETS_DIR = `${USER_ROOT}/rulesets`;
+34-var SCRIPTS_DIR = `${RUNTIME_ROOT}/scripts`;
+35-var LOCAL_SCRIPTS_DIR = `${RUNTIME_ROOT}/local-scripts`;
+36-var RELEASE_VERIFY_ENTRY = `${SCRIPTS_DIR}/validate-deliverable.ts`;
+37-var CONFIG_DECLARATION = `${RUNTIME_ROOT}/config-declaration.json`;
+38-
+39-// src/entrypoints/machinery/lib/script-ref.ts
+40-function defineScript(importMetaUrl) {
+41-  return { runtimePath: `${SCRIPTS_DIR}/${basename(fileURLToPath(importMetaUrl))}` };
+42-}
+43-
+44:// src/entrypoints/machinery/verify-followed-definitions.ts
+45-var ref = defineScript(import.meta.url);
+46-function lines(text) {
+47-  return text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+48-}
+49-var readOrNull = (path) => existsSync(path) ? readFileSync(path, "utf8") : null;
+50-function followedDefinitions(root, entry, releaseDir, run) {
+51-  if (entry === "") {
+52-    return {
+53-      problems: ["no verification entry was named for this tree, so the definitions it carries were not judged"]
+54-    };
+55-  }
+56-  if (releaseDir === "") {
+57-    return {
+58-      problems: ["no directory holding the release's program was named, so the release's verifier was not run"]
+59-    };
+60-  }
+61-  const ran = run(entry, root, releaseDir);
+62-  if (ran.refused !== undefined)
+63-    return { problems: [ran.refused] };
+64-  const said = lines(ran.reported ?? "");
+65-  if (ran.status === 0) {
+66-    return ran.reported === null ? {
+67-      problems: [
+68-        "the release's verification entry exited 0 without writing its answer, so nothing says the definitions were judged"
+69-      ]
+70-    } : { problems: said };
+71-  }
+72-  if (ran.status === 1) {
+73-    const found = said.length > 0 ? said : lines(ran.stderr).map((line) => `the release's check reports: ${line}`);
+74-    return { problems: found.length > 0 ? found : ["the release's check exited 1 without saying what it found"] };
+75-  }
+76-  if (ran.status === 2) {
+77-    const reason = lines(ran.cannotCheck ?? "").join(" ") || lines(ran.stderr).join(" ") || "no reason given";
+78-    return { problems: [`the release's own check could not judge this tree: ${reason}`] };
+79-  }
+80-  const detail = lines(`${ran.stderr}
+81-${ran.stdout}`).slice(0, 5).join(" / ");
+82-  return {
+83-    problems: [
+84-      `the release's verification entry exited ${ran.status ?? "on a signal"} without a verdict` + `${detail ? `: ${detail}` : ""}`
+85-    ]
+86-  };
+87-}
+88-function spawnFromRelease(entry, root, releaseDir) {
+89-  const refuse = (refused) => ({ refused, status: null, stdout: "", stderr: "", reported: null, cannotCheck: null });
+90-  const program = resolve(releaseDir, entry);
+91-  if (relative(resolve(releaseDir), program).startsWith("..")) {
+92-    return refuse(`the verification entry ${entry} is outside the release directory, so it is not the release's program`);
+93-  }
+94-  if (!existsSync(program)) {
+95-    return refuse(`the release directory does not carry ${entry}, so the release's verifier cannot be run`);
+96-  }
+97-  const out = mkdtempSync(join(tmpdir(), "atomaton-followed-"));
+ M .github/atomaton/agent-definitions/designer.md
+ M .github/atomaton/agent-definitions/reviewer.md
+ M .github/atomaton/delegates/delegate/tools.yaml
+ M .github/atomaton/delegates/delegate_large/tools.yaml
+ M .github/atomaton/delegates/delegate_readonly/tools.yaml
+ M .github/atomaton/delegates/delegate_readonly_large/tools.yaml
+ M .github/atomaton/skills/delivery/pipeline-setup/SKILL.md
+ M .github/atomaton/skills/design/explainer-video/scripts/deps.mjs
+ M .github/atomaton/skills/engineering/environment/SKILL.md

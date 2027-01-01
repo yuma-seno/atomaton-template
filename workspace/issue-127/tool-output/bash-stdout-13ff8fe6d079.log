@@ -1,0 +1,49 @@
+bc68338 Take Atomaton v0.46.0 onto this tree
+---
+.github/atomaton/agent-definitions/reviewer.md:239:| `checks-missing` | a required check has not run on the head commit | report which one and end — you cannot wait for it inside your turn, and retryi
+.github/atomaton/agent-definitions/designer.md:37:  # spends is the one `actions/checkout` left in the checkout's own `.git/config`.
+.github/atomaton/delegates/delegate_readonly/tools.yaml:27:    command: bun
+.github/atomaton/delegates/delegate_readonly/tools.yaml:30:      - "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton-runtime/tools/mcp/files.ts"
+.github/atomaton/delegates/delegate_readonly_large/tools.yaml:27:    command: bun
+.github/atomaton/delegates/delegate_readonly_large/tools.yaml:30:      - "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton-runtime/tools/mcp/files.ts"
+.github/atomaton/delegates/delegate_large/tools.yaml:49:    command: bun
+.github/atomaton/delegates/delegate_large/tools.yaml:52:      - "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton-runtime/tools/mcp/files.ts"
+.github/atomaton/delegates/delegate_large/tools.yaml:62:    command: bun
+.github/atomaton/delegates/delegate_large/tools.yaml:65:      - "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton-runtime/tools/mcp/shell.ts"
+.github/atomaton/delegates/delegate/tools.yaml:49:    command: bun
+.github/atomaton/delegates/delegate/tools.yaml:52:      - "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton-runtime/tools/mcp/files.ts"
+.github/atomaton/delegates/delegate/tools.yaml:62:    command: bun
+.github/atomaton/delegates/delegate/tools.yaml:65:      - "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton-runtime/tools/mcp/shell.ts"
+.github/atomaton/config.yaml:20:  setup_commands: []
+.github/atomaton/config.yaml:54:        - bun run "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton-runtime/scripts/scan-secrets.ts"
+.github/atomaton/skills/design/screenshot/SKILL.md:18:   bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/design/screenshot/scripts/shot.mjs" card.html card.png --width 1200 --height 630
+.github/atomaton/skills/design/diagram/SKILL.md:37:   bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/design/diagram/scripts/render.mjs" spec.json -o out.svg
+.github/atomaton/skills/design/diagram/scripts/spec.schema.md:6:bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/design/diagram/scripts/render.mjs" spec.json -o out.svg   # ファイルに書き出す
+.github/atomaton/skills/design/diagram/scripts/spec.schema.md:7:bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/design/diagram/scripts/render.mjs" spec.json              # stdout に出す
+.github/atomaton/skills/design/explainer-video/SKILL.md:106:`${ATOMATON_MACHINERY_ROOT:-.}` is where a run's copy of the machinery lives; the
+.github/atomaton/skills/design/explainer-video/SKILL.md:117:bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/design/explainer-video/scripts/doctor.mjs"
+.github/atomaton/skills/design/explainer-video/SKILL.md:118:bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/design/explainer-video/scripts/check.mjs" out/page.html --sheet
+.github/atomaton/skills/design/explainer-video/SKILL.md:119:bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/design/explainer-video/scripts/make-video.mjs" out/page.html
+.github/atomaton/skills/design/explainer-video/scripts/deps.mjs:31:  const machinery = process.env.ATOMATON_MACHINERY_ROOT;
+.github/atomaton/skills/design/explainer-video/scripts/deps.mjs:118: * environment's decision (`environment.setup_commands` for a run, `pip --target`
+.github/atomaton/skills/docs/customer-doc/SKILL.md:22:`environment.setup_commands`. `bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/docs/customer-doc/scripts/customer-doc.mjs" deps` instal
+.github/atomaton/skills/docs/customer-doc/SKILL.md:37:bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/docs/customer-doc/scripts/customer-doc.mjs" fill --template docx --data data.json --out
+.github/atomaton/skills/docs/customer-doc/SKILL.md:38:bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/docs/customer-doc/scripts/customer-doc.mjs" fill --template /path/to/customer-form.docx
+.github/atomaton/skills/docs/customer-doc/SKILL.md:39:bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/docs/customer-doc/scripts/customer-doc.mjs" render out/report.docx --outdir out/render 
+.github/atomaton/skills/docs/customer-doc/SKILL.md:43:example spells the shipped location — `${ATOMATON_MACHINERY_ROOT:-.}` is where the
+.github/atomaton/skills/docs/customer-doc/SKILL.md:182:bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/docs/customer-doc/scripts/customer-doc.mjs" fill --template customer-form.docx --data 
+.github/atomaton/skills/docs/customer-doc/SKILL.md:202:`bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/docs/customer-doc/scripts/customer-doc.mjs" uno --script <file.py>` runs any UNO prog
+.github/atomaton/skills/docs/customer-doc/SKILL.md:208:bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/docs/customer-doc/scripts/customer-doc.mjs" render out/report.docx --outdir out/render
+.github/atomaton/skills/docs/customer-doc/SKILL.md:209:bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/docs/customer-doc/scripts/customer-doc.mjs" render out/deck.pptx --outdir out/render -
+.github/atomaton/skills/docs/customer-doc/SKILL.md:261:| dependencies | `bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/docs/customer-doc/scripts/customer-doc.mjs" deps` | 46 s first run, 
+.github/atomaton/skills/docs/customer-doc/SKILL.md:262:| fill | `bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/docs/customer-doc/scripts/customer-doc.mjs" fill …` | about 0.3 s flat, 0.5–
+.github/atomaton/skills/docs/customer-doc/SKILL.md:263:| render | `bun "${ATOMATON_MACHINERY_ROOT:-.}/.github/atomaton/skills/docs/customer-doc/scripts/customer-doc.mjs" render …` | 0.6–0.8 s for 3–4 
+.github/atomaton/skills/docs/customer-doc/scripts/deps.mjs:8: * added to `environment.setup_commands` — and the release tarball is a 213MB
+.github/atomaton/skills/delivery/pipeline-setup/SKILL.md:39:  setup_commands:
+.github/atomaton/skills/delivery/pipeline-setup/SKILL.md:51:in the pull request's own tree, from the default branch's `setup_commands`, before
+.github/atomaton/skills/delivery/pipeline-setup/SKILL.md:228:      command: mcp-server-slack
+.github/atomaton/skills/engineering/environment/SKILL.md:57:delivers — and `environment.setup_commands` is read from the default branch. A fix
+.github/atomaton/skills/engineering/environment/SKILL.md:64:  setup_commands:
+.github/atomaton/skills/engineering/environment/SKILL.md:69:`setup_commands` run on every job. Something heavy (an Android SDK, an emulator
+.github/atomaton/skills/engineering/environment/SKILL.md:84:**`reload_environment`.** It re-runs `environment.setup_commands` as a
+.github/atomaton/skills/engineering/environment/SKILL.md:103:`environment.setup_commands` and nothing else, so a passing test in your shell and
