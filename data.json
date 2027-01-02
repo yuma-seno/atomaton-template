@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "repo": "yuma-seno/atomaton-template",
-  "generatedAt": "2027-01-02T16:02:15.102Z",
-  "fullReadAt": "2027-01-02T16:02:15.102Z",
+  "generatedAt": "2027-01-02T17:01:40.166Z",
+  "fullReadAt": "2027-01-02T17:01:40.166Z",
   "truncated": [],
   "issues": [
     {
@@ -391,59 +391,6 @@
       },
       "updatedAt": "2026-12-19T17:55:24Z",
       "prs": []
-    },
-    {
-      "number": 62,
-      "title": "Atomaton 動作確認（全リポ入れ替え後）",
-      "url": "https://github.com/yuma-seno/atomaton-template/issues/62",
-      "state": "done",
-      "subtreeState": "done",
-      "labels": [],
-      "author": {
-        "login": "yuma-seno",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/118330057?u=21aaa84b2d2c2c5de74ac83557d30c7a94fff204&v=4"
-      },
-      "commenters": [
-        {
-          "login": "github-actions",
-          "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
-        }
-      ],
-      "lastHumanComment": {
-        "login": "yuma-seno",
-        "at": "2026-12-19T16:05:08Z"
-      },
-      "agent": "atomaton",
-      "parent": null,
-      "children": [],
-      "progress": {
-        "done": 0,
-        "total": 0
-      },
-      "updatedAt": "2026-12-19T16:05:46Z",
-      "prs": [
-        {
-          "number": 63,
-          "title": "README.md にリポジトリ名を追記（Issue #62）",
-          "url": "https://github.com/yuma-seno/atomaton-template/pull/63",
-          "state": "MERGED",
-          "turnState": "done",
-          "draft": false,
-          "checks": "SUCCESS",
-          "labels": [],
-          "updatedAt": "2026-12-19T15:22:50Z",
-          "author": {
-            "login": "github-actions",
-            "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4"
-          },
-          "commenters": [],
-          "lastHumanComment": null,
-          "agent": "reviewer",
-          "issues": [
-            62
-          ]
-        }
-      ]
     },
     {
       "number": 8,
