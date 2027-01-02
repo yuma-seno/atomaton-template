@@ -1,0 +1,56 @@
+5284:diff --git a/.github/atomaton-runtime/tools/mcp/atomaton.ts b/.github/atomaton-runtime/tools/mcp/atomaton.ts
+5420:diff --git a/.github/atomaton-runtime/tools/mcp/attachments.ts b/.github/atomaton-runtime/tools/mcp/attachments.ts
+5477:diff --git a/.github/atomaton-runtime/tools/mcp/github-public.ts b/.github/atomaton-runtime/tools/mcp/github-public.ts
+5534:diff --git a/.github/atomaton-runtime/tools/mcp/github.ts b/.github/atomaton-runtime/tools/mcp/github.ts
+5817:diff --git a/.github/atomaton-runtime/tools/mcp/search.ts b/.github/atomaton-runtime/tools/mcp/search.ts
+diff --git a/.github/atomaton-runtime/tools/mcp/atomaton.ts b/.github/atomaton-runtime/tools/mcp/atomaton.ts
+@@ -7376,12 +7376,13 @@ function explainRefusal(result, env) {
+@@ -7489,18 +7490,18 @@ function refuseDispatch(args) {
+@@ -7510,11 +7511,11 @@ function runCounted(args, env) {
+@@ -11960,7 +11961,9 @@ function closeAskOf(d, closing) {
+@@ -11978,10 +11981,11 @@ function postDispatchMarker(seen, d) {
+@@ -12040,21 +12044,21 @@ function refuseOutstandingRequest(d, markerId, ownMarker, started) {
+@@ -12387,12 +12391,23 @@ function dispatchRunner(d) {
+diff --git a/.github/atomaton-runtime/tools/mcp/attachments.ts b/.github/atomaton-runtime/tools/mcp/attachments.ts
+@@ -18466,12 +18466,13 @@ function explainRefusal(result, env) {
+@@ -18579,18 +18580,18 @@ function refuseDispatch(args) {
+@@ -18600,11 +18601,11 @@ function runCounted(args, env) {
+diff --git a/.github/atomaton-runtime/tools/mcp/github-public.ts b/.github/atomaton-runtime/tools/mcp/github-public.ts
+@@ -18441,12 +18441,13 @@ function explainRefusal(result, env) {
+@@ -18554,18 +18555,18 @@ function refuseDispatch(args) {
+@@ -18575,11 +18576,11 @@ function runCounted(args, env) {
+diff --git a/.github/atomaton-runtime/tools/mcp/github.ts b/.github/atomaton-runtime/tools/mcp/github.ts
+@@ -18631,12 +18631,13 @@ function explainRefusal(result, env) {
+@@ -18735,6 +18736,9 @@ function refuseWriteInRead(args) {
+@@ -18744,18 +18748,18 @@ function refuseDispatch(args) {
+@@ -18765,11 +18769,11 @@ function runCounted(args, env) {
+@@ -23253,6 +23257,12 @@ var NO_PATCH = "[diff not shown: GitHub sent no patch for this file, which it do
++  let omittedPatches = 0;
++  let unreadableEntries = 0;
+@@ -23261,15 +23271,35 @@ function diffFromFiles(stdout) {
++      unreadableEntries += 1;
++      omittedPatches += 1;
++  const omitted = omittedPatches > 0 || unreadableEntries > 0 ? { omittedPatches, unreadableEntries } : undefined;
++    ...omitted ? { omitted } : {},
+@@ -23284,7 +23314,7 @@ function readPullRequestDiff(repo, number) {
+@@ -23608,11 +23638,23 @@ function autoMergeEligibility(facts) {
+@@ -24603,7 +24645,9 @@ function closeAskOf(d, closing) {
+@@ -24621,10 +24665,11 @@ function postDispatchMarker(seen, d) {
+@@ -24683,21 +24728,21 @@ function refuseOutstandingRequest(d, markerId, ownMarker, started) {
+@@ -25030,12 +25075,23 @@ function dispatchRunner(d) {
+@@ -28729,7 +28785,7 @@ function prDiffSummary(diff) {
+@@ -28738,11 +28794,18 @@ function savePrDiff(repo, number, diff) {
++  const omittedPatches = options?.omitted?.omittedPatches ?? 0;
++  const unreadableEntries = options?.omitted?.unreadableEntries ?? 0;
++    truncated: kept.dropped > 0 || omittedPatches > 0 || unreadableEntries > 0,
++    ...omittedPatches > 0 ? { omitted_patches: omittedPatches } : {},
++    ...unreadableEntries > 0 ? { unreadable_entries: unreadableEntries } : {}
+@@ -29110,7 +29173,7 @@ function getPrDiff(a) {
++  return JSON.stringify(savePrDiff(REPO, number, read.diff, { omitted: read.omitted, lineCounts: read.lineCounts }));
+@@ -30004,7 +30067,7 @@ var { tools: TOOLS, dispatch: rawDispatch } = buildMcpTools([
+-  defineMcpTool({ name: "get_pr_diff", description: "Save PR unified diff to a file (overwrites previous; read-only). Returns `{saved_to, files_changed, insertions, deletions, truncated, dropped}`.", schema: PR_CONTEXT_NUMBER_ARG_SCHEMA, handler: getPrDiff }),
++  defineMcpTool({ name: "get_pr_diff", description: "Save PR unified diff to a file (overwrites previous; read-only). Returns `{saved_to, files_changed, insertions, deletions, truncated, dropped, omitted_patches?, unreadable_entries?}`; `truncated` covers file budget cuts and missing/unreadable file-list entries.", schema: PR_CONTEXT_NUMBER_ARG_SCHEMA, handler: getPrDiff }),
+diff --git a/.github/atomaton-runtime/tools/mcp/search.ts b/.github/atomaton-runtime/tools/mcp/search.ts
+@@ -19749,12 +19749,13 @@ function explainRefusal(result, env) {
+@@ -19862,18 +19863,18 @@ function refuseDispatch(args) {
+@@ -19883,11 +19884,11 @@ function runCounted(args, env) {
